@@ -191,7 +191,7 @@ export function HeroSection() {
 
               {/* Floating Pill Top Right */}
               <div className="hidden sm:inline-flex absolute -top-4 right-4 z-20 items-center gap-1.5 rounded-full border border-[#F7D29E] bg-white px-3.5 py-1.5 text-xs font-bold text-[#0A3A23] shadow-lg">
-                <Sparkles className="h-3.5 w-3.5 text-[#D9822B]" />
+
                 <span>24/7 Live File Tracking</span>
               </div>
 
