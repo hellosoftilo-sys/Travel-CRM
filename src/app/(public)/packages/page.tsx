@@ -8,7 +8,11 @@ import { getPackages } from '@/services/packages/packages.service';
 import { getLiveBrandInfo } from '@/services/settings/settings.service';
 import { PackagePreviewCard } from '@/components/common/PackagePreviewCard';
 import { JsonLd } from '@/components/shared/JsonLd';
-import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
+import {
+  buildBreadcrumbJsonLd,
+  buildItemListJsonLd,
+  buildPageMetadata,
+} from '@/lib/seo';
 import {
   isPackageCategory,
   PACKAGE_CATEGORIES,
@@ -32,22 +36,26 @@ export async function generateMetadata({
   searchParams,
 }: PublicPackagesPageProps): Promise<Metadata> {
   const [resolved, brand] = await Promise.all([
-    searchParams ?? Promise.resolve({} as { category?: ServiceCategory }),
+    searchParams ??
+      Promise.resolve({} as { category?: ServiceCategory; search?: string }),
     getLiveBrandInfo(),
   ]);
   const category = resolved?.category;
+  const hasSearchQuery = Boolean(resolved?.search?.trim());
 
   if (category === 'HAJJ_UMRAH') {
     return buildPageMetadata({
-      title: 'Hajj & Umrah Packages',
+      title: 'Hajj & Umrah Packages in Bangladesh',
       description: `Explore VIP & economy Hajj and Umrah packages with hotel distance details, guided Ziyarat, airfare, and transparent pricing from ${brand.agencyName} (${brand.cityLabel}).`,
       path: '/packages?category=HAJJ_UMRAH',
       ogImage: '/images/packages-hero-bg.jpg',
       siteName: brand.agencyName,
+      noIndex: hasSearchQuery,
       keywords: [
         'Hajj Packages Bangladesh',
         `Umrah Packages ${brand.cityLabel}`,
         'VIP Umrah Package',
+        'Best Hajj Umrah Agency Bangladesh',
         brand.agencyName,
       ],
     });
@@ -60,8 +68,10 @@ export async function generateMetadata({
       path: '/packages?category=TOUR',
       ogImage: '/images/packages-hero-bg.jpg',
       siteName: brand.agencyName,
+      noIndex: hasSearchQuery,
       keywords: [
         'Holiday Tour Packages Bangladesh',
+        'Best Travel Agency Tour Packages',
         "Cox's Bazar Tour Package",
         'Dubai Tour Package Bangladesh',
         brand.agencyName,
@@ -75,6 +85,7 @@ export async function generateMetadata({
     path: '/packages',
     ogImage: '/images/packages-hero-bg.jpg',
     siteName: brand.agencyName,
+    noIndex: hasSearchQuery,
   });
 }
 
@@ -114,6 +125,18 @@ export default async function PublicPackagesPage({
           { name: 'Tour & Hajj Packages', path: '/packages' },
         ])}
       />
+      {filteredPackages.length > 0 && (
+        <JsonLd
+          data={buildItemListJsonLd(
+            'Tour & Hajj Packages Catalog',
+            filteredPackages.slice(0, 20).map((pkg) => ({
+              name: pkg.title,
+              path: `/packages/${pkg.id}`,
+              description: `${pkg.durationDays} Days in ${pkg.destination}`,
+            })),
+          )}
+        />
+      )}
       {/* Compact Photographic Packages Banner */}
       <section className="relative overflow-hidden border-b border-[#062416] bg-[#062416] pt-8 pb-12 text-white sm:pt-10 sm:pb-14">
         <Image
@@ -208,11 +231,16 @@ export default async function PublicPackagesPage({
         </div>
 
         {filteredPackages.length > 0 ? (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {filteredPackages.map((pkg) => (
-              <PackagePreviewCard key={pkg.id} pkg={pkg} />
-            ))}
-          </div>
+          <section aria-labelledby="packages-catalog-heading">
+            <h2 id="packages-catalog-heading" className="sr-only">
+              Tour &amp; Hajj Packages Catalog
+            </h2>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {filteredPackages.map((pkg) => (
+                <PackagePreviewCard key={pkg.id} pkg={pkg} />
+              ))}
+            </div>
+          </section>
         ) : (
           <div className="space-y-3 rounded-2xl border border-dashed border-[#0A3A23]/25 bg-white p-12 text-center">
             <p className="text-lg font-bold text-[#0A3A23]">

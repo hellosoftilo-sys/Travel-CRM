@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Plus_Jakarta_Sans, Playfair_Display, Geist_Mono } from 'next/font/google';
 import { brandConfig } from '@/config/brand.config';
-import { getSiteUrl } from '@/lib/seo';
+import { getSiteUrl, INDEX_ROBOTS } from '@/lib/seo';
 import './globals.css';
 
 const jakarta = Plus_Jakarta_Sans({
@@ -38,49 +38,41 @@ export const metadata: Metadata = {
   description: brandConfig.seo.description,
   keywords: brandConfig.seo.keywords,
   applicationName: brandConfig.agencyName,
-  authors: [{ name: brandConfig.agencyName }],
+  authors: [{ name: brandConfig.agencyName, url: getSiteUrl() }],
   creator: brandConfig.agencyName,
   publisher: brandConfig.agencyName,
   category: 'Travel & Tourism',
+  alternates: {
+    canonical: '/',
+  },
   formatDetection: {
     telephone: true,
     email: true,
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-      'max-video-preview': -1,
-    },
-  },
+  robots: INDEX_ROBOTS,
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? {
+        verification: {
+          google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION.trim(),
+        },
+      }
+    : {}),
   icons: {
     icon: '/favicon.ico',
-    apple: '/favicon.ico',
+    apple: '/logo.png',
   },
   openGraph: {
     title: brandConfig.seo.defaultTitle,
     description: brandConfig.seo.description,
     siteName: brandConfig.agencyName,
+    url: '/',
     locale: 'en_BD',
-    images: [
-      {
-        url: '/logo.png',
-        width: 800,
-        height: 800,
-        alt: `${brandConfig.agencyName} Logo`,
-      },
-    ],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: brandConfig.seo.defaultTitle,
     description: brandConfig.seo.description,
-    images: ['/logo.png'],
   },
 };
 

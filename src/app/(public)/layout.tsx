@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const brand = await getLiveBrandInfo();
   return {
     title: {
-      default: `${brand.agencyName} | ${brand.tagline}`,
+      default: `${brand.agencyName} — Best Travel Agency in Bangladesh | Air Tickets, Tours & Visas`,
       template: `%s | ${brand.agencyName}`,
     },
   };

@@ -3,28 +3,41 @@ import { brandConfig, SECTOR_CATALOG } from '@/config/brand.config';
 import type { LiveBrandInfo } from '@/lib/brand';
 import type { TourPackage, VisaService } from '@/types/api';
 
+export const PRODUCTION_SITE_URL = 'https://www.daily-fly.com';
+
+function normalizeSiteUrl(raw: string): string {
+  const withProto = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+  const cleaned = withProto.replace(/\/+$/, '');
+  try {
+    const parsed = new URL(cleaned);
+    if (parsed.hostname.toLowerCase() === 'daily-fly.com') {
+      parsed.hostname = 'www.daily-fly.com';
+    }
+    return parsed.origin;
+  } catch {
+    return PRODUCTION_SITE_URL;
+  }
+}
+
 export function getSiteUrl(): string {
   const explicit =
     process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
     process.env.SITE_URL?.trim();
   if (explicit) {
-    const withProto = explicit.startsWith('http')
-      ? explicit
-      : `https://${explicit}`;
-    return withProto.replace(/\/+$/, '');
+    return normalizeSiteUrl(explicit);
   }
 
   const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
   if (vercelProd) {
-    return `https://${vercelProd.replace(/\/+$/, '')}`;
+    return normalizeSiteUrl(vercelProd);
   }
 
   const vercelPreview = process.env.VERCEL_URL?.trim();
   if (vercelPreview) {
-    return `https://${vercelPreview.replace(/\/+$/, '')}`;
+    return normalizeSiteUrl(vercelPreview);
   }
 
-  return 'http://localhost:3000';
+  return PRODUCTION_SITE_URL;
 }
 
 export function toAbsoluteUrl(pathOrUrl: string): string {
@@ -52,6 +65,18 @@ export const NO_INDEX_ROBOTS: NonNullable<Metadata['robots']> = {
   },
 };
 
+export const INDEX_ROBOTS: NonNullable<Metadata['robots']> = {
+  index: true,
+  follow: true,
+  googleBot: {
+    index: true,
+    follow: true,
+    'max-image-preview': 'large',
+    'max-snippet': -1,
+    'max-video-preview': -1,
+  },
+};
+
 export interface PageMetadataOptions {
   title: string;
   absoluteTitle?: string;
@@ -70,7 +95,7 @@ export function buildPageMetadata({
   description,
   path,
   keywords,
-  ogImage = '/logo.png',
+  ogImage,
   imageAlt,
   noIndex = false,
   siteName = brandConfig.agencyName,
@@ -78,6 +103,7 @@ export function buildPageMetadata({
   const fullTitle = absoluteTitle || `${title} | ${siteName}`;
   const canonicalPath = path.startsWith('/') ? path : `/${path}`;
   const alt = imageAlt || fullTitle;
+  const resolvedOgImage = ogImage || '/opengraph-image';
 
   return {
     title: absoluteTitle ? { absolute: absoluteTitle } : title,
@@ -86,19 +112,7 @@ export function buildPageMetadata({
     alternates: {
       canonical: canonicalPath,
     },
-    robots: noIndex
-      ? NO_INDEX_ROBOTS
-      : {
-          index: true,
-          follow: true,
-          googleBot: {
-            index: true,
-            follow: true,
-            'max-image-preview': 'large',
-            'max-snippet': -1,
-            'max-video-preview': -1,
-          },
-        },
+    robots: noIndex ? NO_INDEX_ROBOTS : INDEX_ROBOTS,
     openGraph: {
       title: fullTitle,
       description,
@@ -108,7 +122,7 @@ export function buildPageMetadata({
       type: 'website',
       images: [
         {
-          url: ogImage,
+          url: resolvedOgImage,
           width: 1200,
           height: 630,
           alt,
@@ -119,7 +133,7 @@ export function buildPageMetadata({
       card: 'summary_large_image',
       title: fullTitle,
       description,
-      images: [ogImage],
+      images: [resolvedOgImage === '/opengraph-image' ? '/twitter-image' : resolvedOgImage],
     },
   };
 }
@@ -128,7 +142,13 @@ export function buildTravelAgencyJsonLd(brand: LiveBrandInfo) {
   const siteUrl = getSiteUrl();
   const sameAs = Object.values(brandConfig.socials).filter(
     (url): url is string =>
-      Boolean(url && !url.endsWith('.com') && url.startsWith('http')),
+      Boolean(
+        url &&
+          url.startsWith('http') &&
+          !/^https?:\/\/(www\.)?(facebook|instagram|youtube|linkedin)\.com\/?$/i.test(
+            url,
+          ),
+      ),
   );
 
   return {
@@ -137,21 +157,104 @@ export function buildTravelAgencyJsonLd(brand: LiveBrandInfo) {
     '@id': `${siteUrl}/#organization`,
     name: brand.agencyName,
     legalName: brand.legalName,
-    description: `${brand.agencyName} — Trusted travel agency for Air Ticket Booking, Visa Assistance, Europe Work Permits, Student Visas, and Hajj & Umrah packages. Office: ${brand.address}.`,
+    alternateName: [
+      'Daily Fly',
+      'Daily Fly Tours',
+      'Daily Fly Travel Agency',
+    ],
+    slogan: brand.tagline,
+    description: `${brand.agencyName} is a trusted travel agency in Bangladesh providing International & Domestic Air Ticket Booking, Holiday Tour Packages, VIP & Economy Hajj & Umrah Packages, Student Visa Consultancy, and Europe Work Permits.`,
     url: siteUrl,
-    logo: toAbsoluteUrl(brand.logoUrl || '/logo.png'),
-    image: toAbsoluteUrl('/images/packages-hero-bg.jpg'),
+    logo: {
+      '@type': 'ImageObject',
+      url: toAbsoluteUrl(brand.logoUrl || '/logo.png'),
+    },
+    image: [
+      toAbsoluteUrl('/opengraph-image'),
+      toAbsoluteUrl('/images/packages-hero-bg.jpg'),
+      toAbsoluteUrl('/images/visa-hero-bg.jpg'),
+    ],
     telephone: brand.phone,
     email: brand.email,
     priceRange: '$$',
+    currenciesAccepted: brand.defaultCurrency || 'BDT',
+    paymentAccepted: 'Cash, Bank Transfer, Mobile Banking',
     address: {
       '@type': 'PostalAddress',
       streetAddress: brand.address,
       addressLocality: brand.cityLabel,
       addressCountry: 'BD',
     },
-    areaServed: ['Bangladesh', 'Worldwide'],
-    openingHours: brand.officeHours,
+    areaServed: [
+      { '@type': 'Country', name: 'Bangladesh' },
+      { '@type': 'Place', name: 'Worldwide' },
+    ],
+    knowsAbout: [
+      'Travel Agency',
+      'Daily Fly',
+      'Daily Fly Travel and Tours',
+      'Travel Agency Services',
+      'International Air Ticket Booking',
+      'Holiday & Group Tour Packages',
+      'Hajj and Umrah Packages',
+      'Student Visa Assistance',
+      'Europe Work Permit Consultancy',
+      'Tourist & Business Visa Processing',
+    ],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: brand.phone,
+      email: brand.email,
+      contactType: 'customer service',
+      areaServed: 'BD',
+      availableLanguage: ['English', 'Bengali'],
+    },
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: [
+          'Saturday',
+          'Sunday',
+          'Monday',
+          'Tuesday',
+          'Wednesday',
+          'Thursday',
+        ],
+        opens: '09:30',
+        closes: '20:00',
+      },
+    ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: `${brand.agencyName} Travel & Visa Services`,
+      itemListElement: [
+        {
+          '@type': 'OfferCatalog',
+          name: 'Holiday & Group Tour Packages',
+          url: `${siteUrl}/packages?category=TOUR`,
+        },
+        {
+          '@type': 'OfferCatalog',
+          name: 'Hajj & Umrah Packages',
+          url: `${siteUrl}/packages?category=HAJJ_UMRAH`,
+        },
+        {
+          '@type': 'OfferCatalog',
+          name: 'Student Visa Consultancy',
+          url: `${siteUrl}/visa-services?category=STUDENT_VISA`,
+        },
+        {
+          '@type': 'OfferCatalog',
+          name: 'Europe & Global Work Permits',
+          url: `${siteUrl}/visa-services?category=WORK_PERMIT`,
+        },
+        {
+          '@type': 'OfferCatalog',
+          name: 'Tourist & Business Visa Assistance',
+          url: `${siteUrl}/visa-services?category=TOURIST_VISA`,
+        },
+      ],
+    },
     ...(sameAs.length > 0 ? { sameAs } : {}),
   };
 }
@@ -164,6 +267,7 @@ export function buildWebSiteJsonLd(brand: LiveBrandInfo) {
     '@id': `${siteUrl}/#website`,
     name: brand.agencyName,
     url: siteUrl,
+    inLanguage: 'en-BD',
     publisher: {
       '@id': `${siteUrl}/#organization`,
     },
@@ -193,6 +297,42 @@ export function buildBreadcrumbJsonLd(
   };
 }
 
+export function buildFaqJsonLd(
+  faqs: Array<{ question: string; answer: string }>,
+) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  };
+}
+
+export function buildItemListJsonLd(
+  name: string,
+  items: Array<{ name: string; path: string; description?: string }>,
+) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      url: toAbsoluteUrl(item.path),
+      ...(item.description ? { description: item.description } : {}),
+    })),
+  };
+}
+
 export function buildPackageJsonLd(pkg: TourPackage, brand: LiveBrandInfo) {
   const siteUrl = getSiteUrl();
   const sectorMeta =
@@ -209,6 +349,7 @@ export function buildPackageJsonLd(pkg: TourPackage, brand: LiveBrandInfo) {
     image: toAbsoluteUrl('/images/packages-hero-bg.jpg'),
     provider: {
       '@type': 'TravelAgency',
+      '@id': `${siteUrl}/#organization`,
       name: brand.agencyName,
       url: siteUrl,
       telephone: brand.phone,
@@ -223,6 +364,9 @@ export function buildPackageJsonLd(pkg: TourPackage, brand: LiveBrandInfo) {
       url: `${siteUrl}/packages/${pkg.id}`,
       priceCurrency: pkg.currency || brand.defaultCurrency || 'BDT',
       price: Number.isFinite(priceNumber) ? priceNumber : 0,
+      ...(pkg.validUntil
+        ? { priceValidUntil: pkg.validUntil.slice(0, 10) }
+        : {}),
       availability: 'https://schema.org/InStock',
     },
   };
@@ -250,6 +394,7 @@ export function buildVisaServiceJsonLd(
     areaServed: countryName,
     provider: {
       '@type': 'TravelAgency',
+      '@id': `${siteUrl}/#organization`,
       name: brand.agencyName,
       url: siteUrl,
       telephone: brand.phone,

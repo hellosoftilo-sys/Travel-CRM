@@ -3,7 +3,13 @@ import Link from 'next/link';
 import { getPackages } from '@/services/packages/packages.service';
 import { getPublicCountriesAction } from '@/services/visa/visa.service';
 import { getLiveBrandInfo } from '@/services/settings/settings.service';
-import { buildPageMetadata } from '@/lib/seo';
+import {
+  buildFaqJsonLd,
+  buildItemListJsonLd,
+  buildPageMetadata,
+} from '@/lib/seo';
+import { JsonLd } from '@/components/shared/JsonLd';
+import { publicContentConfig } from '@/config/public-content.config';
 import { HeroSection } from '@/components/module/Home/HeroSection';
 import { FeaturesSection } from '@/components/module/Home/FeaturesSection';
 import { PackagePreviewCard } from '@/components/common/PackagePreviewCard';
@@ -18,8 +24,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const brand = await getLiveBrandInfo();
   return buildPageMetadata({
     title: brand.agencyName,
-    absoluteTitle: `${brand.agencyName} | ${brand.tagline}`,
-    description: `${brand.agencyName} — Trusted agency for Air Ticket Booking, Visa Assistance, Europe Work Permits, Student Visas, and Hajj & Umrah packages. Located at ${brand.address}. Call ${brand.phone}.`,
+    absoluteTitle: `${brand.agencyName} — Best Travel Agency in Bangladesh | Air Tickets, Tours & Visas`,
+    description: `${brand.agencyName} is a trusted & leading travel agency in Bangladesh for International Air Ticket Booking, Holiday Tour Packages, VIP Hajj & Umrah, Europe Work Permits, and Student Visas. Office: ${brand.address}. Call ${brand.phone}.`,
     path: '/',
     siteName: brand.agencyName,
   });
@@ -38,6 +44,19 @@ export default async function PublicHomePage() {
 
   return (
     <div>
+      <JsonLd data={buildFaqJsonLd(publicContentConfig.faqs)} />
+      {packages.length > 0 && (
+        <JsonLd
+          data={buildItemListJsonLd(
+            'Featured Tour & Hajj Packages',
+            packages.map((pkg) => ({
+              name: pkg.title,
+              path: `/packages/${pkg.id}`,
+              description: `${pkg.durationDays} Days in ${pkg.destination}`,
+            })),
+          )}
+        />
+      )}
       <HeroSection />
 
       {/* Featured Tour & Hajj Packages */}
@@ -113,9 +132,9 @@ export default async function PublicHomePage() {
                           {country.isoCode || country.name.slice(0, 2)}
                         </span>
                         <div className="min-w-0">
-                          <p className="truncate text-base font-bold text-[#0A3A23] group-hover:text-[#D9822B]">
+                          <h3 className="truncate text-base font-bold text-[#0A3A23] group-hover:text-[#D9822B]">
                             {country.name}
-                          </p>
+                          </h3>
                           <p className="text-xs text-gray-500">
                             {svcCount} Visa Program{svcCount === 1 ? '' : 's'} Available
                           </p>

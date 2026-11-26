@@ -42,9 +42,9 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-white">
               Travel &amp; Visa Services
-            </h4>
+            </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <Link
@@ -86,9 +86,9 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-white">
               Applicant Self-Service
-            </h4>
+            </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <Link
@@ -130,9 +130,9 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-white">
               Direct Office Support
-            </h4>
+            </h2>
             <ul className="mt-4 space-y-2.5 text-sm text-slate-300">
               <li>
                 <a

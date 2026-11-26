@@ -63,9 +63,22 @@ export function FeaturesSection() {
       {/* Why Choose Us */}
       <section className="border-t border-gray-200/80 bg-[#F9FAFB] py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="mb-8 text-2xl font-extrabold tracking-tight text-[#0A3A23]">
-            Why Choose Us
-          </h2>
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className="inline-block rounded-full bg-[#edf7f1] px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-[#0A3A23]">
+                Trusted Travel Agency in Bangladesh
+              </span>
+              <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#0A3A23]">
+                Why Travelers Choose Daily Fly Travel &amp; Tours
+              </h2>
+            </div>
+            <Link
+              href="/visa-services"
+              className="text-xs font-bold text-[#0A3A23] hover:text-[#D9822B] hover:underline"
+            >
+              Explore Visa &amp; Immigration Services →
+            </Link>
+          </div>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {publicContentConfig.features.map((feat, idx) => (
@@ -82,6 +95,44 @@ export function FeaturesSection() {
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-gray-600">
                   {feat.description}
+                </p>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Frequently Asked Questions (Matching FAQPage JSON-LD for Rich Snippets) */}
+      <section className="border-t border-gray-200/80 bg-white py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className="inline-block rounded-full bg-[#FEF3E2] px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-[#BF6F1E]">
+                Traveler Help &amp; Answers
+              </span>
+              <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#0A3A23]">
+                Frequently Asked Questions
+              </h2>
+            </div>
+            <Link
+              href="/track-status"
+              className="text-xs font-bold text-[#0A3A23] hover:text-[#D9822B] hover:underline"
+            >
+              Track Existing Application →
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            {publicContentConfig.faqs.map((faq) => (
+              <Card
+                key={faq.question}
+                className="border-gray-200/90 bg-[#F9FAFB]/70 p-6 transition hover:border-[#0A3A23]/30 hover:bg-white"
+              >
+                <h3 className="text-base font-bold leading-snug text-[#0A3A23]">
+                  {faq.question}
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-gray-600">
+                  {faq.answer}
                 </p>
               </Card>
             ))}

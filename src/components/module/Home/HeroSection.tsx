@@ -101,7 +101,7 @@ export function HeroSection() {
               <span className="flex h-2 w-2 rounded-full bg-[#D9822B] animate-ping" />
               <span className="flex h-2 w-2 rounded-full bg-[#0A3A23]" />
               <span>
-                Certified &amp; Trusted Travel Agency in {brand.cityLabel}
+                Trusted Travel Agency in {brand.cityLabel}, Bangladesh
               </span>
             </div>
 

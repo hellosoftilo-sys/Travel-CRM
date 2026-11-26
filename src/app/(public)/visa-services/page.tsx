@@ -17,7 +17,11 @@ import {
 } from '@/services/visa/visa.service';
 import { getLiveBrandInfo } from '@/services/settings/settings.service';
 import { JsonLd } from '@/components/shared/JsonLd';
-import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
+import {
+  buildBreadcrumbJsonLd,
+  buildItemListJsonLd,
+  buildPageMetadata,
+} from '@/lib/seo';
 import {
   AgencyServiceStatusBadge,
   CountryCoverageBadge,
@@ -51,6 +55,9 @@ export async function generateMetadata({
   const [params, brand] = await Promise.all([searchParams, getLiveBrandInfo()]);
   const category = params.category || '';
   const categoryLabel = VISA_CATEGORY_LABELS[category];
+  const hasSearchOrStatusFilter = Boolean(
+    params.search?.trim() || params.serviceStatus?.trim(),
+  );
 
   if (categoryLabel) {
     return buildPageMetadata({
@@ -59,10 +66,12 @@ export async function generateMetadata({
       path: `/visa-services?category=${category}`,
       ogImage: '/images/visa-hero-bg.jpg',
       siteName: brand.agencyName,
+      noIndex: hasSearchOrStatusFilter,
       keywords: [
         `${categoryLabel} Bangladesh`,
         `${categoryLabel} Checklist`,
         'Visa Assistance Bangladesh',
+        'Best Travel & Visa Agency Bangladesh',
         brand.agencyName,
       ],
     });
@@ -74,6 +83,7 @@ export async function generateMetadata({
     path: '/visa-services',
     ogImage: '/images/visa-hero-bg.jpg',
     siteName: brand.agencyName,
+    noIndex: hasSearchOrStatusFilter,
   });
 }
 
@@ -117,6 +127,18 @@ export default async function PublicVisaServicesPage({
           { name: 'Visa & Immigration Services', path: '/visa-services' },
         ])}
       />
+      {countries.length > 0 && (
+        <JsonLd
+          data={buildItemListJsonLd(
+            'Visa & Work Permit Destination Countries',
+            countries.slice(0, 20).map((c: Country) => ({
+              name: `${c.name} Visa Services`,
+              path: `/visa-services/${c.slug}`,
+              description: c.shortIntro || undefined,
+            })),
+          )}
+        />
+      )}
       {/* Compact Photographic Visa & Immigration Banner */}
       <section className="relative overflow-hidden border-b border-[#062416] bg-[#062416] pt-8 pb-12 text-white sm:pt-10 sm:pb-14">
         <Image

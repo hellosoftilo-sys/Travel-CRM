@@ -41,8 +41,11 @@ export async function generateMetadata({
   }
 
   return buildPageMetadata({
-    title: `${country.name} Visa & Work Permit Services`,
+    title:
+      country.seoTitle?.trim() ||
+      `${country.name} Visa & Work Permit Services`,
     description:
+      country.seoDescription?.trim() ||
       country.shortIntro ||
       `Explore verified visa categories, document checklists, and immigration consultancy services for ${country.name} with ${brand.agencyName}.`,
     path: `/visa-services/${country.slug}`,

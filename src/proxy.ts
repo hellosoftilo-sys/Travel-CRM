@@ -200,6 +200,24 @@ export async function proxy(request: NextRequest) {
     );
   }
 
+  // 2a. Canonicalize bare apex daily-fly.com GET/HEAD traffic to https://www.daily-fly.com
+  const hostHeader = (
+    request.headers.get('x-forwarded-host') ||
+    request.headers.get('host') ||
+    ''
+  )
+    .split(':')[0]
+    .toLowerCase();
+  if (
+    hostHeader === 'daily-fly.com' &&
+    (request.method === 'GET' || request.method === 'HEAD')
+  ) {
+    return NextResponse.redirect(
+      new URL(`${pathname}${search}`, 'https://www.daily-fly.com'),
+      308,
+    );
+  }
+
   const staffPortalPath = getStaffPortalPath();
   const isSecretPortal =
     pathname === staffPortalPath || pathname.startsWith(`${staffPortalPath}/`);

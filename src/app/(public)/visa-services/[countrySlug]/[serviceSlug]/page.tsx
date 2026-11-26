@@ -46,8 +46,11 @@ export async function generateMetadata({
   }
 
   return buildPageMetadata({
-    title: `${service.title} — ${service.country.name}`,
+    title:
+      service.seoTitle?.trim() ||
+      `${service.title} — ${service.country.name}`,
     description:
+      service.seoDescription?.trim() ||
       service.shortDescription ||
       `View document requirements, processing timeline, and apply for ${service.title} in ${service.country.name} via ${brand.agencyName}.`,
     path: `/visa-services/${service.country.slug}/${service.slug}`,

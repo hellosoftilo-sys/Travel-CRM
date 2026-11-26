@@ -184,10 +184,10 @@ export default async function PublicPackageDetailsPage({
 
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <Card className="p-5">
-                <h3 className="mb-3 flex items-center gap-1.5 text-sm font-bold uppercase text-[#0A3A23]">
+                <h2 className="mb-3 flex items-center gap-1.5 text-sm font-bold uppercase text-[#0A3A23]">
                   <Check className="h-4 w-4 text-[#0A3A23]" />
                   What Is Included
-                </h3>
+                </h2>
                 <ul className="space-y-2 text-sm text-gray-700">
                   {pkg.inclusions.map((inc, i) => (
                     <li key={i}>• {inc}</li>
@@ -195,10 +195,10 @@ export default async function PublicPackageDetailsPage({
                 </ul>
               </Card>
               <Card className="p-5">
-                <h3 className="mb-3 flex items-center gap-1.5 text-sm font-bold uppercase text-rose-700">
+                <h2 className="mb-3 flex items-center gap-1.5 text-sm font-bold uppercase text-rose-700">
                   <X className="h-4 w-4 text-rose-600" />
                   What Is Excluded
-                </h3>
+                </h2>
                 <ul className="space-y-2 text-sm text-gray-700">
                   {pkg.exclusions.map((exc, i) => (
                     <li key={i}>• {exc}</li>
