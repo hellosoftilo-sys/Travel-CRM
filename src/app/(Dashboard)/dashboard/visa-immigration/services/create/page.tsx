@@ -1,8 +1,9 @@
 import React from 'react';
+import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
 import { requireStaffSession } from '@/services/auth/getMe';
 import { getAdminCountriesAction } from '@/services/visa/visa.service';
 import VisaServiceForm from '@/components/module/visa/VisaServiceForm';
-
 
 export const instant = false;
 
@@ -12,14 +13,26 @@ export default async function CreateVisaServicePage() {
   const countries = countriesRes?.data || [];
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 p-6">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900">Create Visa or Immigration Service</h1>
-        <p className="text-sm text-slate-600">
-          Define a destination visa service, required documents checklist, fees, and compliance
-          disclaimers.
-        </p>
+    <div className="w-full space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="space-y-1.5">
+          <Link
+            href="/dashboard/visa-immigration/services"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0A3A23] transition-colors hover:text-[#062416]"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Back to Visa Services
+          </Link>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+            Create Visa or Immigration Service
+          </h1>
+          <p className="text-sm sm:text-base text-slate-600">
+            Define a destination visa service, required documents checklist, step-by-step assistance,
+            fees, and compliance disclaimers.
+          </p>
+        </div>
       </div>
+
       <VisaServiceForm countries={countries} />
     </div>
   );

@@ -105,3 +105,54 @@ select:not(:disabled),
 ::-webkit-scrollbar-thumb:hover {
   background: #d9822b;
 }
+
+@layer utilities {
+  :where(.dashboard-shell) {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  :where(.dashboard-shell) .text-\[10px\] {
+    font-size: 0.75rem;
+    line-height: 1.15rem;
+  }
+
+  :where(.dashboard-shell) .text-\[11px\] {
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+  }
+
+  :where(.dashboard-shell) .text-xs {
+    font-size: 0.875rem;
+    line-height: 1.35rem;
+  }
+
+  :where(.dashboard-shell) .text-sm {
+    font-size: 0.96875rem;
+    line-height: 1.45rem;
+  }
+
+  :where(.dashboard-main) .text-gray-400,
+  :where(.dashboard-main) .text-slate-400,
+  :where(.dashboard-main) .text-stone-400 {
+    color: #475569;
+  }
+
+  :where(.dashboard-main) .text-gray-500,
+  :where(.dashboard-main) .text-slate-500,
+  :where(.dashboard-main) .text-stone-500 {
+    color: #334155;
+  }
+
+  :where(.dashboard-main) .text-gray-600,
+  :where(.dashboard-main) .text-slate-600,
+  :where(.dashboard-main) .text-stone-600 {
+    color: #1e293b;
+  }
+
+  :where(.dashboard-main) input::placeholder,
+  :where(.dashboard-main) textarea::placeholder {
+    color: #64748b;
+    opacity: 1;
+  }
+}

@@ -66,7 +66,7 @@ export function DashboardSidebar({ role }: { role: StaffRole }) {
   );
 
   return (
-    <aside className="z-20 hidden bg-[#062416] text-slate-300 md:fixed md:inset-y-0 md:flex md:w-64 md:flex-col">
+    <aside className="z-20 hidden bg-[#062416] text-emerald-50 md:fixed md:inset-y-0 md:flex md:w-68 md:flex-col">
       <div className="flex min-h-16 items-center justify-between gap-2 border-b border-white/10 px-4 py-2.5">
         <Logo href="/dashboard" variant="sidebar" size="sm" />
       </div>
@@ -74,21 +74,21 @@ export function DashboardSidebar({ role }: { role: StaffRole }) {
       <div className="px-3.5 pt-4 pb-2">
         <Link
           href="/dashboard/leads/create"
-          className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#D9822B] px-3 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#BF6F1E]"
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#D9822B] px-3.5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#BF6F1E]"
         >
-          <Plus className="h-3.5 w-3.5" />
+          <Plus className="h-4 w-4" />
           <span>New Customer Inquiry</span>
         </Link>
       </div>
 
-      <div className="no-scrollbar flex-1 space-y-3.5 overflow-y-auto px-3 py-2.5">
+      <div className="no-scrollbar flex-1 space-y-4 overflow-y-auto px-3 py-3">
         {groups.map((groupName) => {
           const groupItems = visibleItems.filter(
             (i) => (i.group || 'General') === groupName,
           );
           return (
-            <div key={groupName} className="space-y-0.5">
-              <p className="mb-1 px-3 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+            <div key={groupName} className="space-y-1">
+              <p className="mb-1.5 px-3 text-xs font-bold uppercase tracking-wider text-emerald-200/85">
                 {groupName}
               </p>
               {groupItems.map((item) => {
@@ -115,19 +115,20 @@ export function DashboardSidebar({ role }: { role: StaffRole }) {
                     href={item.href}
                     title={item.description}
                     className={cn(
-                      'group flex items-center justify-between gap-2 rounded-xl px-3 py-1.5 text-xs font-medium transition-colors',
+                      'group flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-sm font-medium transition-colors',
                       isActive
-                        ? 'bg-[#0A3A23] font-semibold text-[#F7D29E]'
-                        : 'text-slate-300 hover:bg-white/10 hover:text-white',
+                        ? 'bg-[#0D4A2D] font-semibold text-[#FDE6BD]'
+                        : 'text-white/95 hover:bg-white/10 hover:text-white',
                     )}
                   >
                     <span className="flex min-w-0 items-center gap-3">
                       <NavIcon
                         name={item.icon}
                         className={cn(
+                          'h-4.5 w-4.5',
                           isActive
-                            ? 'text-[#D9822B]'
-                            : 'text-slate-400 group-hover:text-white',
+                            ? 'text-[#F59E0B]'
+                            : 'text-emerald-200/90 group-hover:text-white',
                         )}
                       />
                       <span className="truncate">{item.title}</span>
@@ -135,10 +136,10 @@ export function DashboardSidebar({ role }: { role: StaffRole }) {
                     {badgeCount > 0 && (
                       <span
                         className={cn(
-                          'shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none tabular-nums',
+                          'shrink-0 rounded-full px-2 py-0.5 text-xs font-bold leading-none tabular-nums',
                           isWebBadge
                             ? 'bg-[#D9822B] text-white'
-                            : 'bg-white/15 text-[#F7D29E]',
+                            : 'bg-white/20 text-[#FDE6BD]',
                         )}
                       >
                         {badgeCount > 99 ? '99+' : badgeCount}
@@ -156,24 +157,24 @@ export function DashboardSidebar({ role }: { role: StaffRole }) {
         <Link
           href="/track-status"
           target="_blank"
-          className="flex items-center justify-between rounded-xl px-3 py-2 text-xs font-medium text-slate-300 transition hover:bg-white/10 hover:text-white"
+          className="flex items-center justify-between rounded-xl px-3 py-2 text-sm font-medium text-white/95 transition hover:bg-white/10 hover:text-white"
         >
-          <span className="flex items-center gap-2">
-            <SearchCheck className="h-3.5 w-3.5 text-[#D9822B]" />
+          <span className="flex items-center gap-2.5">
+            <SearchCheck className="h-4 w-4 text-[#F59E0B]" />
             Public File Tracker
           </span>
-          <ExternalLink className="h-3 w-3 text-slate-400" />
+          <ExternalLink className="h-3.5 w-3.5 text-emerald-200/85" />
         </Link>
         <Link
           href="/"
           target="_blank"
-          className="flex items-center justify-between rounded-xl px-3 py-2 text-xs font-medium text-slate-300 transition hover:bg-white/10 hover:text-white"
+          className="flex items-center justify-between rounded-xl px-3 py-2 text-sm font-medium text-white/95 transition hover:bg-white/10 hover:text-white"
         >
-          <span className="flex items-center gap-2">
-            <Globe className="h-3.5 w-3.5 text-slate-400" />
+          <span className="flex items-center gap-2.5">
+            <Globe className="h-4 w-4 text-emerald-200/90" />
             Public Website
           </span>
-          <ExternalLink className="h-3 w-3 text-slate-400" />
+          <ExternalLink className="h-3.5 w-3.5 text-emerald-200/85" />
         </Link>
       </div>
     </aside>

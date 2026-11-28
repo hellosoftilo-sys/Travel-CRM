@@ -48,11 +48,11 @@ export default async function DashboardLayout({
           initialAccessExpiresAtMs={accessTiming.expiresAtMs}
           initialAccessIssuedAtMs={accessTiming.issuedAtMs}
         />
-        <div className="min-h-screen bg-[#FAF9F6]">
+        <div className="dashboard-shell min-h-screen bg-[#FAF9F6] text-slate-900">
           <DashboardSidebar role={user.role} />
-          <div className="md:pl-64 flex flex-col min-h-screen">
+          <div className="md:pl-68 flex flex-col min-h-screen">
             <DashboardNavbar user={user} />
-            <main className="flex-1 p-5 sm:p-7 lg:p-8 max-w-7xl w-full mx-auto">
+            <main className="dashboard-main flex-1 p-5 sm:p-7 lg:p-8 w-full">
               {children}
             </main>
           </div>

@@ -25,9 +25,9 @@ export function StatusBadge({ status }: { status?: string | null }) {
   };
 
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-2.5 py-0.5 text-[11px] font-medium text-slate-700 shadow-2xs whitespace-nowrap">
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-800 shadow-2xs whitespace-nowrap">
       <span
-        className={`h-1.5 w-1.5 rounded-full shrink-0 ${dotColors[safeStatus] ?? 'bg-stone-400'}`}
+        className={`h-2 w-2 rounded-full shrink-0 ${dotColors[safeStatus] ?? 'bg-slate-500'}`}
       />
       <span>{safeStatus.replace(/_/g, ' ')}</span>
     </span>
