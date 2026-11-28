@@ -1,5 +1,6 @@
 'use server';
 
+import { io } from 'next/cache';
 import { serverFetch } from '@/lib/serverFetch';
 import { DashboardSummary } from '@/types/api';
 
@@ -20,6 +21,15 @@ const EMPTY_SUMMARY: DashboardSummary = {
     draft: 0,
     approved: 0,
     wonRevenue: '0',
+  },
+  finances: {
+    totalBilled: 0,
+    totalCollected: 0,
+    totalDue: 0,
+    confirmedPaymentsCount: 0,
+    paidFilesCount: 0,
+    partialFilesCount: 0,
+    unpaidFilesCount: 0,
   },
   followUps: {
     openCount: 0,
@@ -44,6 +54,15 @@ interface RawDashboardSummary {
     approvedCount?: number;
     wonRevenue?: string | number;
   };
+  finances?: {
+    totalBilled?: number;
+    totalCollected?: number;
+    totalDue?: number;
+    confirmedPaymentsCount?: number;
+    paidFilesCount?: number;
+    partialFilesCount?: number;
+    unpaidFilesCount?: number;
+  };
   followUps?: {
     openCount?: number;
     overdueCount?: number;
@@ -65,6 +84,8 @@ export async function getDashboardSummary(): Promise<DashboardSummary> {
     const approved = Number(raw?.quotations?.approved ?? raw?.quotations?.approvedCount ?? 0);
     const totalQuotations = Number(raw?.quotations?.total ?? (draft + approved));
     const wonRevenue = raw?.quotations?.wonRevenue ?? '0';
+    await io();
+    const nowMs = Date.now();
 
     return {
       leads: {
@@ -85,6 +106,15 @@ export async function getDashboardSummary(): Promise<DashboardSummary> {
         approved,
         wonRevenue,
       },
+      finances: {
+        totalBilled: Number(raw?.finances?.totalBilled ?? 0),
+        totalCollected: Number(raw?.finances?.totalCollected ?? 0),
+        totalDue: Number(raw?.finances?.totalDue ?? 0),
+        confirmedPaymentsCount: Number(raw?.finances?.confirmedPaymentsCount ?? 0),
+        paidFilesCount: Number(raw?.finances?.paidFilesCount ?? 0),
+        partialFilesCount: Number(raw?.finances?.partialFilesCount ?? 0),
+        unpaidFilesCount: Number(raw?.finances?.unpaidFilesCount ?? 0),
+      },
       followUps: {
         openCount: Number(raw?.followUps?.openCount ?? 0),
         overdueCount: Number(raw?.followUps?.overdueCount ?? 0),
@@ -92,7 +122,7 @@ export async function getDashboardSummary(): Promise<DashboardSummary> {
           ? raw.followUps.upcomingTasks.map((task) => ({
               ...task,
               isOverdue: Boolean(
-                task.dueAt && new Date(task.dueAt).getTime() < Date.now(),
+                task.dueAt && new Date(task.dueAt).getTime() < nowMs,
               ),
             }))
           : [],

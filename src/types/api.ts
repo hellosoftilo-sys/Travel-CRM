@@ -143,30 +143,142 @@ export interface FollowUpTask {
   };
 }
 
+export type PaymentMethod =
+  | 'CASH'
+  | 'BANK_TRANSFER'
+  | 'BKASH'
+  | 'NAGAD'
+  | 'ROCKET'
+  | 'CARD'
+  | 'OTHER';
+
+export type PaymentStatus = 'CONFIRMED' | 'VOID';
+
+export type LeadPaymentState = 'NO_BILL' | 'UNPAID' | 'PARTIAL' | 'PAID';
+
+export interface LeadFinancialSummary {
+  activeQuotationId: string | null;
+  activeQuoteNumber: string | null;
+  activeRevision: number | null;
+  totalBilled: number;
+  totalPaid: number;
+  dueAmount: number;
+  confirmedCount: number;
+  paymentStatus: LeadPaymentState;
+  currency: string;
+}
+
+export interface PaymentRecord {
+  id: string;
+  receiptNumber: string;
+  leadId: string;
+  quotationId: string;
+  amount: string | number;
+  currency: string;
+  method: PaymentMethod;
+  reference?: string | null;
+  note?: string | null;
+  paidAt: string;
+  status: PaymentStatus;
+  recordedById: string;
+  voidedById?: string | null;
+  voidReason?: string | null;
+  voidedAt?: string | null;
+  createdAt: string;
+  recordedBy?: {
+    id: string;
+    name: string;
+    email?: string;
+  } | null;
+  voidedBy?: {
+    id: string;
+    name: string;
+    email?: string;
+  } | null;
+  quotation?: {
+    id: string;
+    quoteNumber: string;
+    revision: number;
+    grandTotal?: string | number;
+    currency?: string;
+  } | null;
+  lead?: {
+    id: string;
+    trackingCode?: string | null;
+    customerName: string;
+    customerPhone?: string | null;
+    destination?: string | null;
+    stage: LeadStage;
+  } | null;
+}
+
+export interface FinanceReceivableRow {
+  leadId: string;
+  trackingCode?: string | null;
+  customerName: string;
+  customerPhone?: string | null;
+  destination?: string | null;
+  stage: LeadStage;
+  assignedTo?: {
+    id: string;
+    name: string;
+  } | null;
+  activeQuotationId: string | null;
+  activeQuoteNumber: string | null;
+  activeRevision: number | null;
+  totalBilled: number;
+  totalPaid: number;
+  dueAmount: number;
+  paymentStatus: LeadPaymentState;
+  currency: string;
+  paymentsCount: number;
+  lastPaidAt: string | null;
+}
+
+export interface FinanceOverview {
+  totals: {
+    totalBilled: number;
+    totalCollected: number;
+    totalDue: number;
+    todayCollected: number;
+    monthCollected: number;
+    confirmedPaymentsCount: number;
+    paidFilesCount: number;
+    partialFilesCount: number;
+    unpaidFilesCount: number;
+  };
+  byMethod: Record<string, number>;
+  receivables: FinanceReceivableRow[];
+}
+
 export interface QuotationItem {
   id?: string;
   packageId?: string | null;
-  label: string;
+  title?: string;
+  label?: string;
   description?: string | null;
   quantity: number;
   unitPrice: string | number;
-  total: string | number;
+  totalPrice?: string | number;
+  total?: string | number;
   currency: string;
 }
 
 export interface Quotation {
   id: string;
   leadId: string;
+  quoteNumber?: string;
   revision: number;
   status: QuotationStatus;
   currency: string;
   subtotal: string | number;
   discount: string | number;
-  taxRate: string | number;
+  taxRate?: string | number;
   taxAmount: string | number;
   grandTotal: string | number;
   validUntil?: string | null;
   terms?: string | null;
+  termsAndConditions?: string | null;
   notes?: string | null;
   createdById: string;
   approvedById?: string | null;
@@ -175,6 +287,7 @@ export interface Quotation {
   createdAt: string;
   updatedAt: string;
   items: QuotationItem[];
+  payments?: PaymentRecord[];
   lead?: {
     id: string;
     customerName: string;
@@ -223,9 +336,22 @@ export interface Lead {
     name: string;
     email: string;
   } | null;
+  visaService?: {
+    id: string;
+    title: string;
+    category: VisaCategory;
+    agencyServiceFee?: string | number | null;
+    currency: string;
+    country?: {
+      id: string;
+      name: string;
+    } | null;
+  } | null;
   notes?: LeadNote[];
   followUpTasks?: FollowUpTask[];
   quotations?: Quotation[];
+  payments?: PaymentRecord[];
+  financialSummary?: LeadFinancialSummary;
   _count?: {
     notes: number;
     quotations: number;
@@ -243,6 +369,15 @@ export interface DashboardSummary {
     draft: number;
     approved: number;
     wonRevenue: string | number;
+  };
+  finances?: {
+    totalBilled: number;
+    totalCollected: number;
+    totalDue: number;
+    confirmedPaymentsCount: number;
+    paidFilesCount: number;
+    partialFilesCount: number;
+    unpaidFilesCount: number;
   };
   followUps: {
     openCount: number;

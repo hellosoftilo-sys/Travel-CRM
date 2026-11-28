@@ -1,4 +1,5 @@
 import { cache } from 'react';
+import { io } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { extractStaffUserPayload } from '@/lib/auth-cookies';
 import { getJwtSecrets, inspectJwtToken } from '@/lib/jwtHandler';
@@ -14,6 +15,8 @@ export const getMe = cache(async (): Promise<StaffUser | null> => {
   if (!accessToken && !refreshToken) {
     return null;
   }
+
+  await io();
 
   const accessInspect = accessToken
     ? inspectJwtToken(accessToken, getJwtSecrets('access'))
@@ -76,6 +79,8 @@ export const getCurrentAccessTiming = cache(
     if (!accessToken) {
       return { expiresAtMs: null, issuedAtMs: null };
     }
+
+    await io();
 
     const inspect = inspectJwtToken(accessToken, getJwtSecrets('access'), {
       requireIdentity: false,

@@ -18,6 +18,7 @@ import {
   ShieldCheck,
   UserCheck,
   Users,
+  Wallet,
 } from 'lucide-react';
 import { DASHBOARD_NAV_ITEMS } from '@/lib/navItem.config';
 import { StaffRole } from '@/types/api';
@@ -48,6 +49,8 @@ export function NavIcon({ name, className }: { name: string; className?: string 
       return <Settings className={cls} strokeWidth={1.8} />;
     case 'Activity':
       return <Activity className={cls} strokeWidth={1.8} />;
+    case 'Wallet':
+      return <Wallet className={cls} strokeWidth={1.8} />;
     default:
       return <UserCheck className={cls} strokeWidth={1.8} />;
   }

@@ -1,4 +1,5 @@
 import { getAuditLogs } from '@/services/audit/audit.service';
+import { io } from 'next/cache';
 import { getDashboardSummary } from '@/services/dashboard/dashboard.service';
 import { getLeads } from '@/services/leads/leads.service';
 import { getPackages } from '@/services/packages/packages.service';
@@ -104,6 +105,7 @@ export async function getDashboardNotifications({
   userId: string;
   role: StaffRole;
 }): Promise<DashboardNotificationsPayload> {
+  await io();
   const nowMs = Date.now();
   const oneDayAheadMs = nowMs + 24 * 60 * 60 * 1000;
   const sevenDaysAheadMs = nowMs + 7 * 24 * 60 * 60 * 1000;

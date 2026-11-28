@@ -630,10 +630,13 @@ export default function VisaServiceForm({ countries, initialData }: VisaServiceF
             </div>
             <div>
               <h2 className="text-base font-bold text-slate-900">
-                Application Assistance Steps ({steps.length})
+                Application Assistance Steps (
+                {steps.filter((s) => s.trim().length > 0).length})
               </h2>
               <p className="text-sm text-slate-600">
-                Add each workflow step individually in the order applicants go through it
+                {steps.some((s) => s.trim().length > 0)
+                  ? 'Add or reorder workflow steps shown to applicants and lead checklists'
+                  : 'No steps saved for this service yet — type Step 1 below or click + Add Step'}
               </p>
             </div>
           </div>

@@ -68,12 +68,16 @@ export default async function DashboardOverviewPage() {
           href="/dashboard/leads?stage=QUOTED"
         />
         <StatCard
-          title="Confirmed Won Revenue"
-          value={formatCurrency(summary?.quotations?.wonRevenue ?? '0')}
-          subtitle={`${byStage.WON || 0} won files`}
+          title="Collected Cash Revenue"
+          value={formatCurrency(
+            summary?.finances?.totalCollected ??
+              summary?.quotations?.wonRevenue ??
+              '0',
+          )}
+          subtitle={`${formatCurrency(summary?.finances?.totalDue ?? 0)} due`}
           trend="up"
           iconName="revenue"
-          href="/dashboard/leads?stage=WON"
+          href="/dashboard/finances"
         />
         <StatCard
           title="Pending Follow-Ups"

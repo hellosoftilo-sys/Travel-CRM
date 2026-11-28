@@ -232,9 +232,36 @@ export default async function DashboardLeadsPage({
                         </div>
                       </td>
 
-                      {/* 4. Budget */}
-                      <td className="py-3.5 px-3 whitespace-nowrap font-semibold text-slate-900 tabular-nums">
-                        {formatCurrency(lead.budget)}
+                      {/* 4. Budget & Billing */}
+                      <td className="py-3.5 px-3 whitespace-nowrap tabular-nums">
+                        {lead.financialSummary && lead.financialSummary.totalBilled > 0 ? (
+                          <div>
+                            <div className="font-semibold text-slate-900">
+                              {formatCurrency(
+                                lead.financialSummary.totalBilled,
+                                lead.financialSummary.currency,
+                              )}
+                            </div>
+                            <div
+                              className={`text-xs font-medium ${
+                                lead.financialSummary.dueAmount > 0
+                                  ? 'text-amber-700'
+                                  : 'text-emerald-700'
+                              }`}
+                            >
+                              {lead.financialSummary.dueAmount > 0
+                                ? `Due ${formatCurrency(
+                                    lead.financialSummary.dueAmount,
+                                    lead.financialSummary.currency,
+                                  )}`
+                                : 'Paid ✓'}
+                            </div>
+                          </div>
+                        ) : (
+                          <span className="font-semibold text-slate-900">
+                            {formatCurrency(lead.budget)}
+                          </span>
+                        )}
                       </td>
 
                       {/* 5. Stage */}

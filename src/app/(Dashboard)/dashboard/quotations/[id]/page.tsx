@@ -67,14 +67,17 @@ export default async function QuotationDetailPage({
               {quotation.items.map((item, idx) => (
                 <tr key={item.id || idx}>
                   <td className="py-3 font-medium text-slate-900">
-                    {item.label}
+                    <div>{item.title || item.label || 'Bill Item'}</div>
+                    {item.description && (
+                      <div className="text-xs text-stone-500">{item.description}</div>
+                    )}
                   </td>
                   <td className="py-3 text-right tabular-nums">{item.quantity}</td>
                   <td className="py-3 text-right tabular-nums">
                     {formatCurrency(item.unitPrice, quotation.currency)}
                   </td>
                   <td className="py-3 text-right font-semibold tabular-nums">
-                    {formatCurrency(item.total, quotation.currency)}
+                    {formatCurrency(item.totalPrice ?? item.total ?? 0, quotation.currency)}
                   </td>
                 </tr>
               ))}
@@ -97,7 +100,7 @@ export default async function QuotationDetailPage({
               </div>
               <div className="flex justify-between">
                 <span className="text-stone-500">
-                  Tax ({Number(quotation.taxRate)}%):
+                  Tax ({Number(quotation.taxRate ?? 0)}%):
                 </span>
                 <span className="tabular-nums">
                   {formatCurrency(quotation.taxAmount, quotation.currency)}
@@ -109,15 +112,41 @@ export default async function QuotationDetailPage({
                   {formatCurrency(quotation.grandTotal, quotation.currency)}
                 </span>
               </div>
+              {quotation.payments && quotation.payments.length > 0 && (() => {
+                const confirmed = quotation.payments.filter(
+                  (p) => p.status === 'CONFIRMED',
+                );
+                const paid = confirmed.reduce(
+                  (s, p) => s + Number(p.amount || 0),
+                  0,
+                );
+                const due = Math.max(0, Number(quotation.grandTotal || 0) - paid);
+                return (
+                  <>
+                    <div className="flex justify-between text-emerald-700 font-semibold">
+                      <span>Paid ({confirmed.length}x):</span>
+                      <span className="tabular-nums">
+                        {formatCurrency(paid, quotation.currency)}
+                      </span>
+                    </div>
+                    <div className="flex justify-between font-bold text-amber-700">
+                      <span>Remaining Due:</span>
+                      <span className="tabular-nums">
+                        {formatCurrency(due, quotation.currency)}
+                      </span>
+                    </div>
+                  </>
+                );
+              })()}
             </div>
           </div>
 
-          {quotation.terms && (
+          {(quotation.terms || quotation.termsAndConditions) && (
             <div className="rounded-xl border border-stone-200/80 bg-[#FAF9F6] p-4 text-xs text-stone-600 whitespace-pre-line">
               <strong className="block text-slate-800 mb-1">
                 Terms & Conditions Snapshot:
               </strong>
-              {quotation.terms}
+              {quotation.terms || quotation.termsAndConditions}
             </div>
           )}
         </CardContent>

@@ -23,7 +23,8 @@ export async function createQuotation(
   payload: {
     items: Array<{
       packageId?: string;
-      label: string;
+      title?: string;
+      label?: string;
       description?: string;
       quantity: number;
       unitPrice: number;
@@ -33,19 +34,36 @@ export async function createQuotation(
     currency?: string;
     validUntil?: string;
     terms?: string;
+    termsAndConditions?: string;
     notes?: string;
   },
 ): Promise<{ success: boolean; message: string; data?: Quotation }> {
+  const normalizedPayload = {
+    ...payload,
+    items: payload.items.map((item) => ({
+      packageId: item.packageId || undefined,
+      title: (item.title || item.label || '').trim(),
+      description: item.description?.trim() || undefined,
+      quantity: item.quantity,
+      unitPrice: item.unitPrice,
+    })),
+  };
+
   const res = await serverFetch.post(`/leads/${leadId}/quotations`, {
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
+    body: JSON.stringify(normalizedPayload),
   });
 
   const body = await res.json().catch(() => null);
   if (!res.ok) {
+    const details = Array.isArray(body?.details)
+      ? body.details.filter((d: unknown) => typeof d === 'string').join(' • ')
+      : '';
     return {
       success: false,
-      message: body?.message || 'Failed to create quotation',
+      message: details
+        ? `${body?.message || 'Failed to create quotation'}: ${details}`
+        : body?.message || 'Failed to create quotation',
     };
   }
 
@@ -56,11 +74,12 @@ export async function createQuotation(
   ) as Quotation;
 
   revalidatePath(`/dashboard/leads/${leadId}`);
+  revalidatePath('/dashboard/finances');
   revalidatePath('/dashboard');
 
   return {
     success: true,
-    message: 'Quotation draft created with deterministic server pricing',
+    message: 'Bill/quotation created with server-verified pricing',
     data: created,
   };
 }
@@ -90,6 +109,7 @@ export async function approveQuotation(
     revalidatePath(`/dashboard/leads/${leadId}`);
   }
   revalidatePath('/dashboard/leads');
+  revalidatePath('/dashboard/finances');
   revalidatePath('/dashboard');
 
   return {

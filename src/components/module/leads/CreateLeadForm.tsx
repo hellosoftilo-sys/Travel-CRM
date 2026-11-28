@@ -129,20 +129,36 @@ export function CreateLeadForm({
           }
         : undefined;
 
+    const rawStartDate = String(formData.get('travelStartDate') || '').trim();
+    const parsedStartDate =
+      rawStartDate && /^\d{4}-\d{2}-\d{2}$/.test(rawStartDate)
+        ? new Date(`${rawStartDate}T00:00:00.000Z`)
+        : null;
+    const travelStartDateIso =
+      parsedStartDate && !Number.isNaN(parsedStartDate.getTime())
+        ? parsedStartDate.toISOString()
+        : undefined;
+
     startTransition(async () => {
       const res = await createLead({
         category: derivedCategory,
-        customerName: String(formData.get('customerName') || ''),
-        customerPhone: String(formData.get('customerPhone') || '') || undefined,
-        customerEmail: String(formData.get('customerEmail') || '') || undefined,
+        customerName: String(formData.get('customerName') || '').trim(),
+        customerPhone:
+          String(formData.get('customerPhone') || '').trim() || undefined,
+        customerEmail:
+          String(formData.get('customerEmail') || '').trim() || undefined,
         source: (formData.get('source') as LeadSource) || 'WHATSAPP',
         destination: isCustom
-          ? String(formData.get('destination') || '') || undefined
+          ? String(formData.get('destination') || '').trim() || undefined
           : derivedDestination || undefined,
         travelerCount: pax,
-        budget: derivedFeeAmount,
-        travelStartDate: String(formData.get('travelStartDate') || '') || undefined,
-        requirements: String(formData.get('requirements') || '') || undefined,
+        budget:
+          derivedFeeAmount !== undefined && Number.isFinite(derivedFeeAmount)
+            ? derivedFeeAmount
+            : undefined,
+        travelStartDate: travelStartDateIso,
+        requirements:
+          String(formData.get('requirements') || '').trim() || undefined,
         visaServiceId: selectedVisa?.id,
         metadata,
       });

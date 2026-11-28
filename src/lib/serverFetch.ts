@@ -1,3 +1,4 @@
+import { io } from 'next/cache';
 import { parseCookieString } from '@/lib/auth-cookies';
 import { buildBackendUrl, refreshBackendSession } from '@/lib/auth-refresh';
 import { getJwtSecrets, inspectJwtToken } from '@/lib/jwtHandler';
@@ -42,6 +43,9 @@ const serverFetchHelper = async (
 
   let { accessToken, refreshToken } = await getAuthTokenPairFromCookies();
   const isBootstrap = isAuthBootstrapEndpoint(endpoint);
+
+  // Advance past ShellRuntime before Date.now()-based JWT/refresh inspection
+  await io();
 
   // Enforce strict token validation & 2-minute pre-expiry proactive refresh on protected calls
   if (!isBootstrap && (accessToken || refreshToken)) {

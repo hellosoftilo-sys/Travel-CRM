@@ -1,8 +1,7 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useEffect, useState, useTransition } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import {
   addLeadNote,
   createFollowUpTask,
@@ -10,10 +9,7 @@ import {
   updateLeadChecklists,
   updateLeadStage,
 } from '@/services/leads/leads.service';
-import {
-  approveQuotation,
-  createQuotation,
-} from '@/services/quotations/quotations.service';
+import { LeadBillingPaymentsSection } from './LeadBillingPaymentsSection';
 import {
   DocumentItemStatus,
   Lead,
@@ -27,29 +23,24 @@ import {
 } from '@/types/api';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input, Label } from '@/components/ui/input';
+import { Input } from '@/components/ui/input';
 import { StatusBadge } from '@/components/shared/StatusBadge';
-import { useBrand } from '@/components/providers/BrandProvider';
-import { isPackageCategory, SECTOR_CATALOG } from '@/config/brand.config';
+import { SECTOR_CATALOG } from '@/config/brand.config';
 import { formatCurrency, formatDate } from '@/lib/utils';
 import {
-  AlertTriangle,
   Calendar,
   Check,
   ClipboardCheck,
   Clock,
   Copy,
-  Download,
   ExternalLink,
   FileText,
   Layers,
-  Lock,
   MapPin,
   MessageSquare,
   Phone,
   Rocket,
   StickyNote,
-  Unlock,
   Users,
   Wallet,
   X,
@@ -105,10 +96,15 @@ export function LeadWorkspaceClient({
   visaServices?: VisaService[];
   userRole?: StaffRole;
 }) {
-  const router = useRouter();
-  const brand = useBrand();
   const [isPending, startTransition] = useTransition();
-  const [renderedAtMs] = useState(() => Date.now());
+  const [renderedAtMs, setRenderedAtMs] = useState(0);
+
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      setRenderedAtMs(Date.now());
+    }, 0);
+    return () => window.clearTimeout(id);
+  }, []);
   const [activeTab, setActiveTab] = useState<
     'ALL' | 'CHECKLISTS' | 'QUOTATIONS' | 'NOTES'
   >('CHECKLISTS');
@@ -154,82 +150,6 @@ export function LeadWorkspaceClient({
       }),
     ),
   );
-
-  // Quick Quotation state (auto-preselect linked Visa Service or Package if set on lead)
-  const isOwner = userRole === 'OWNER_ADMIN';
-  const isTourOrHajjLead = isPackageCategory(lead.category);
-  const linkedVisaId =
-    typeof lead.metadata?.visaServiceId === 'string'
-      ? lead.metadata.visaServiceId
-      : '';
-  const linkedPackageId =
-    typeof lead.metadata?.packageId === 'string'
-      ? lead.metadata.packageId
-      : '';
-  const linkedVisa = linkedVisaId
-    ? visaServices.find((v) => v.id === linkedVisaId)
-    : undefined;
-  const linkedPkg = linkedPackageId
-    ? packages.find((p) => p.id === linkedPackageId)
-    : isTourOrHajjLead
-      ? packages[0]
-      : undefined;
-
-  const initialCatalogKey = linkedVisa
-    ? `visa:${linkedVisa.id}`
-    : linkedPkg
-      ? `pkg:${linkedPkg.id}`
-      : '';
-  const initialItemLabel = linkedVisa
-    ? `${linkedVisa.title}${linkedVisa.country?.name ? ` (${linkedVisa.country.name})` : ''}`
-    : linkedPkg
-      ? `${linkedPkg.title} (${linkedPkg.destination})`
-      : isTourOrHajjLead
-        ? `${lead.destination || 'Tour'} Package`
-        : `${lead.destination || 'Visa'} Consultancy & Processing`;
-  const initialUnitPrice = linkedVisa
-    ? Number(linkedVisa.agencyServiceFee || lead.budget || 20000)
-    : linkedPkg
-      ? Number(linkedPkg.basePrice || 20000)
-      : Number(lead.budget || 20000);
-
-  const [selectedCatalogKey, setSelectedCatalogKey] = useState<string>(
-    initialCatalogKey,
-  );
-  const [selectedPkgId, setSelectedPkgId] = useState<string>(
-    linkedPkg?.id || '',
-  );
-  const [allowCustomOverride, setAllowCustomOverride] = useState(false);
-  const [quoteError, setQuoteError] = useState<string | null>(null);
-  const [itemLabel, setItemLabel] = useState<string>(initialItemLabel);
-  const [qty, setQty] = useState<number>(lead.travelerCount || 1);
-  const [unitPrice, setUnitPrice] = useState<number>(initialUnitPrice);
-  const [discount, setDiscount] = useState<number>(0);
-
-  const hasCatalogPrice =
-    selectedCatalogKey.startsWith('pkg:') ||
-    (selectedCatalogKey.startsWith('visa:') &&
-      Boolean(
-        visaServices.find((v) => v.id === selectedCatalogKey.slice(5))
-          ?.agencyServiceFee,
-      ));
-  const isPriceLocked = hasCatalogPrice && !allowCustomOverride;
-
-  const safeQty = Math.max(1, Math.floor(qty || 1));
-  const safeUnitPrice = Math.max(0, Number(unitPrice) || 0);
-  const rawSubtotal = safeQty * safeUnitPrice;
-  const isDiscountTooHigh = (Number(discount) || 0) > rawSubtotal;
-  const clampedDiscount = Math.max(
-    0,
-    Math.min(Number(discount) || 0, rawSubtotal),
-  );
-  const netSubtotal = Math.max(0, rawSubtotal - clampedDiscount);
-  const taxRate = Number(brand.taxRate || 0);
-  const estimatedTax = Math.round((netSubtotal * taxRate) / 100);
-  const estimatedGrandTotal = netSubtotal + estimatedTax;
-  const leadBudgetNum = lead.budget ? Number(lead.budget) : 0;
-  const exceedsBudget =
-    leadBudgetNum > 0 && estimatedGrandTotal > leadBudgetNum;
 
   const sectorMeta =
     SECTOR_CATALOG[lead.category ?? 'TOUR'] ?? SECTOR_CATALOG.TOUR;
@@ -338,102 +258,6 @@ export function LeadWorkspaceClient({
     });
   };
 
-  const handlePackageSelect = (catalogKey: string) => {
-    setSelectedCatalogKey(catalogKey);
-    setAllowCustomOverride(false);
-    setQuoteError(null);
-    setDiscount(0);
-
-    if (catalogKey.startsWith('pkg:')) {
-      const id = catalogKey.slice(4);
-      const found = packages.find((p) => p.id === id);
-      if (found) {
-        setSelectedPkgId(found.id);
-        setItemLabel(`${found.title} (${found.destination})`);
-        setUnitPrice(Number(found.basePrice));
-      }
-      return;
-    }
-
-    setSelectedPkgId('');
-    if (catalogKey.startsWith('visa:')) {
-      const id = catalogKey.slice(5);
-      const foundVisa = visaServices.find((v) => v.id === id);
-      if (foundVisa) {
-        setItemLabel(
-          `${foundVisa.title}${foundVisa.country?.name ? ` (${foundVisa.country.name})` : ''}`,
-        );
-        setUnitPrice(Number(foundVisa.agencyServiceFee || 0));
-      }
-    }
-  };
-
-  const submitQuotation = (approveImmediately = false) => {
-    setQuoteError(null);
-
-    if (!itemLabel.trim()) {
-      setQuoteError('Please provide a line item description.');
-      return;
-    }
-    if (safeUnitPrice <= 0) {
-      setQuoteError('Unit price must be greater than 0.');
-      return;
-    }
-    if (isDiscountTooHigh) {
-      setQuoteError('Discount cannot be greater than the subtotal.');
-      return;
-    }
-
-    startTransition(async () => {
-      const res = await createQuotation(lead.id, {
-        items: [
-          {
-            packageId: selectedPkgId || undefined,
-            label: itemLabel.trim(),
-            quantity: safeQty,
-            unitPrice: safeUnitPrice,
-          },
-        ],
-        discount: clampedDiscount,
-      });
-
-      if (!res.success || !res.data) {
-        setQuoteError(res.message || 'Could not create quotation.');
-        return;
-      }
-
-      if (approveImmediately && isOwner && res.data.id) {
-        const approveRes = await approveQuotation(res.data.id, lead.id);
-        if (approveRes.success) {
-          showToast('Quotation created, approved, and ready for PDF download');
-        } else {
-          showToast('Draft created, but auto-approval failed — review below');
-        }
-      } else {
-        showToast('Quotation draft created & added to history');
-      }
-
-      router.refresh();
-    });
-  };
-
-  const handleCreateQuotation = (e: React.FormEvent) => {
-    e.preventDefault();
-    submitQuotation(false);
-  };
-
-  const handleInlineApprove = (quotationId: string) => {
-    startTransition(async () => {
-      const res = await approveQuotation(quotationId, lead.id);
-      if (res.success) {
-        showToast('Quotation approved and ready for PDF export');
-        router.refresh();
-      } else {
-        setQuoteError(res.message || 'Unable to approve quotation.');
-      }
-    });
-  };
-
   const handleCopyTrackerLink = () => {
     if (!lead.trackingCode || typeof window === 'undefined') return;
     const url = `${window.location.origin}/track-status?code=${lead.trackingCode}`;
@@ -462,9 +286,24 @@ export function LeadWorkspaceClient({
       : 0;
 
   const quotations = lead.quotations || [];
+  const payments = lead.payments || [];
+  const confirmedPayments = payments.filter((p) => p.status === 'CONFIRMED');
   const approvedQuote = quotations.find((q) => q.status === 'APPROVED');
   const draftQuotes = quotations.filter((q) => q.status === 'DRAFT');
   const latestQuote = approvedQuote || draftQuotes[0] || quotations[0];
+  const totalBilled = Number(
+    lead.financialSummary?.totalBilled ?? approvedQuote?.grandTotal ?? 0,
+  );
+  const totalPaid = Number(
+    lead.financialSummary?.totalPaid ??
+      confirmedPayments.reduce((sum, p) => sum + Number(p.amount || 0), 0),
+  );
+  const remainingDue = Math.max(
+    0,
+    Number(lead.financialSummary?.dueAmount ?? totalBilled - totalPaid),
+  );
+  const billingCurrency =
+    lead.financialSummary?.currency || approvedQuote?.currency || 'BDT';
 
   const followUps = lead.followUpTasks || [];
   const openTasks = followUps.filter((t) => t.status === 'OPEN');
@@ -674,7 +513,7 @@ export function LeadWorkspaceClient({
             </p>
           </button>
 
-          {/* State 4: Quotes & Follow-Ups */}
+          {/* State 4: Billing, Due & Follow-Ups */}
           <button
             type="button"
             onClick={() =>
@@ -684,23 +523,30 @@ export function LeadWorkspaceClient({
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-semibold text-slate-600">
-                Quotes &amp; Reminders
+                Billing &amp; Due
               </span>
               <span className="text-xs font-semibold text-slate-600">
-                {notesCount} Notes
+                {confirmedPayments.length} Paid
               </span>
             </div>
-            <p className="mt-1.5 text-base font-bold text-slate-900 truncate">
-              {approvedQuote
-                ? `Approved · ${formatCurrency(approvedQuote.grandTotal, approvedQuote.currency)}`
+            <p className="mt-1.5 text-base font-bold text-slate-900 truncate tabular-nums">
+              {totalBilled > 0
+                ? remainingDue > 0
+                  ? `Due ${formatCurrency(remainingDue, billingCurrency)}`
+                  : `Settled · ${formatCurrency(totalPaid, billingCurrency)}`
                 : draftQuotes.length > 0
-                  ? `${draftQuotes.length} Draft Quote`
-                  : 'No Quote Yet'}
+                  ? `${draftQuotes.length} Draft Bill`
+                  : 'No Bill Yet'}
             </p>
             <p className="mt-1 text-xs truncate">
               {overdueTasks.length > 0 ? (
                 <span className="font-semibold text-rose-700">
                   {overdueTasks.length} Overdue Follow-Up
+                </span>
+              ) : totalBilled > 0 ? (
+                <span className="text-[#0A3A23] font-medium tabular-nums">
+                  Bill {formatCurrency(totalBilled, billingCurrency)} · Paid{' '}
+                  {formatCurrency(totalPaid, billingCurrency)}
                 </span>
               ) : openTasks.length > 0 ? (
                 <span className="text-amber-800 font-medium">
@@ -709,10 +555,10 @@ export function LeadWorkspaceClient({
                 </span>
               ) : latestQuote?.status === 'APPROVED' ? (
                 <span className="text-[#0A3A23] font-medium">
-                  PDF ready · No open reminders
+                  Bill ready · Click to record payment
                 </span>
               ) : (
-                <span className="text-slate-600">No open reminders</span>
+                <span className="text-slate-600">{notesCount} Notes · Set bill</span>
               )}
             </p>
           </button>
@@ -806,7 +652,10 @@ export function LeadWorkspaceClient({
             },
             {
               id: 'QUOTATIONS',
-              label: `Quotations (${quotations.length})`,
+              label:
+                totalBilled > 0
+                  ? `Billing & Payments (${remainingDue > 0 ? `Due ${formatCurrency(remainingDue, billingCurrency)}` : 'Paid ✓'})`
+                  : `Billing & Payments (${quotations.length})`,
               Icon: FileText,
             },
             {
@@ -1048,302 +897,15 @@ export function LeadWorkspaceClient({
           </div>
         )}
 
-      {/* SECTION 2: Quotations Builder & History */}
+      {/* SECTION 2: Billing, Installments & Quotation History */}
       {(activeTab === 'ALL' || activeTab === 'QUOTATIONS') && (
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-          {/* Deterministic Quotation Builder */}
-          <Card className="border-0 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
-            <CardHeader>
-              <div className="flex items-center justify-between gap-2">
-                <CardTitle className="flex items-center gap-2 text-base">
-                  <FileText className="h-4 w-4 text-[#0A3A23]" />
-                  Quick Quotation Builder
-                </CardTitle>
-                {hasCatalogPrice && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#edf7f1] px-2.5 py-0.5 text-xs font-semibold text-[#0A3A23]">
-                    <Lock className="h-3 w-3" />
-                    Catalog Rate
-                  </span>
-                )}
-              </div>
-            </CardHeader>
-            <CardContent>
-              <form onSubmit={handleCreateQuotation} className="space-y-3.5">
-                <div>
-                  <Label>1. Choose Package / Visa Service (or Custom)</Label>
-                  <select
-                    value={selectedCatalogKey}
-                    onChange={(e) => handlePackageSelect(e.target.value)}
-                    className="flex h-10 w-full rounded-xl border border-slate-200 bg-slate-50/90 px-3 py-2 text-sm text-slate-900 focus:border-[#0A3A23] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0A3A23]/20"
-                  >
-                    <option value="">-- Custom Line Item (Manual Rate) --</option>
-                    {packages.length > 0 && (
-                      <optgroup label="Tour & Hajj Packages">
-                        {packages.map((p) => (
-                          <option key={p.id} value={`pkg:${p.id}`}>
-                            [{p.category === 'HAJJ_UMRAH' ? 'HAJJ & UMRAH' : 'TOUR'}] {p.title} —{' '}
-                            {formatCurrency(p.basePrice, p.currency)}
-                          </option>
-                        ))}
-                      </optgroup>
-                    )}
-                    {visaServices.length > 0 && (
-                      <optgroup label="Visa & Immigration Services">
-                        {visaServices.map((svc) => (
-                          <option key={svc.id} value={`visa:${svc.id}`}>
-                            [{svc.country?.name || 'VISA'}] {svc.title} —{' '}
-                            {svc.agencyServiceFee
-                              ? formatCurrency(svc.agencyServiceFee, svc.currency)
-                              : 'Fee TBD'}
-                          </option>
-                        ))}
-                      </optgroup>
-                    )}
-                  </select>
-                </div>
-
-                <div>
-                  <Label>2. Line Item Description *</Label>
-                  <Input
-                    value={itemLabel}
-                    onChange={(e) => setItemLabel(e.target.value)}
-                    required
-                  />
-                </div>
-
-                <div className="grid grid-cols-3 gap-3">
-                  <div>
-                    <Label>Pax / Qty</Label>
-                    <Input
-                      type="number"
-                      min={1}
-                      max={100}
-                      value={qty}
-                      onChange={(e) =>
-                        setQty(Math.max(1, Number(e.target.value) || 1))
-                      }
-                      required
-                    />
-                  </div>
-                  <div>
-                    <div className="flex items-center justify-between mb-1.5">
-                      <Label className="mb-0">
-                        Unit Price ({brand.defaultCurrency})
-                      </Label>
-                      {hasCatalogPrice && isOwner && (
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setAllowCustomOverride((prev) => !prev)
-                          }
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#0A3A23] hover:underline"
-                        >
-                          {allowCustomOverride ? (
-                            <>
-                              <Lock className="h-3 w-3" /> Lock
-                            </>
-                          ) : (
-                            <>
-                              <Unlock className="h-3 w-3" /> Edit
-                            </>
-                          )}
-                        </button>
-                      )}
-                    </div>
-                    <Input
-                      type="number"
-                      min={0}
-                      value={unitPrice}
-                      readOnly={isPriceLocked}
-                      onChange={(e) =>
-                        setUnitPrice(Math.max(0, Number(e.target.value) || 0))
-                      }
-                      className={
-                        isPriceLocked
-                          ? 'bg-slate-100 text-slate-700 cursor-not-allowed'
-                          : ''
-                      }
-                      required
-                    />
-                  </div>
-                  <div>
-                    <Label>Discount ({brand.defaultCurrency})</Label>
-                    <Input
-                      type="number"
-                      min={0}
-                      max={rawSubtotal}
-                      value={discount}
-                      onChange={(e) =>
-                        setDiscount(Math.max(0, Number(e.target.value) || 0))
-                      }
-                    />
-                  </div>
-                </div>
-
-                <div className="rounded-xl bg-slate-50/90 p-3.5 space-y-1.5 text-xs">
-                  <div className="flex items-center justify-between text-slate-700">
-                    <span>
-                      Subtotal ({safeQty} × {formatCurrency(safeUnitPrice, brand.defaultCurrency)})
-                    </span>
-                    <span className="tabular-nums font-medium">
-                      {formatCurrency(rawSubtotal, brand.defaultCurrency)}
-                    </span>
-                  </div>
-                  {clampedDiscount > 0 && (
-                    <div className="flex items-center justify-between text-[#0A3A23]">
-                      <span>Discount Applied</span>
-                      <span className="tabular-nums font-medium">
-                        - {formatCurrency(clampedDiscount, brand.defaultCurrency)}
-                      </span>
-                    </div>
-                  )}
-                  {taxRate > 0 && (
-                    <div className="flex items-center justify-between text-slate-700">
-                      <span>Tax / VAT ({taxRate}%)</span>
-                      <span className="tabular-nums font-medium">
-                        + {formatCurrency(estimatedTax, brand.defaultCurrency)}
-                      </span>
-                    </div>
-                  )}
-                  <div className="flex items-center justify-between border-t border-slate-200 pt-2 text-sm">
-                    <span className="font-semibold text-slate-800">
-                      Final Total (Matches PDF)
-                    </span>
-                    <strong className="text-slate-900 tabular-nums">
-                      {formatCurrency(estimatedGrandTotal, brand.defaultCurrency)}
-                    </strong>
-                  </div>
-                </div>
-
-                {exceedsBudget && (
-                  <div className="flex items-start gap-2 rounded-xl bg-amber-50/90 px-3 py-2.5 text-xs text-amber-950">
-                    <AlertTriangle className="h-4 w-4 text-[#D9822B] shrink-0 mt-0.5" />
-                    <span>
-                      Quote total ({formatCurrency(estimatedGrandTotal, brand.defaultCurrency)}) exceeds customer budget ({formatCurrency(leadBudgetNum, brand.defaultCurrency)}) by{' '}
-                      <strong>
-                        {formatCurrency(estimatedGrandTotal - leadBudgetNum, brand.defaultCurrency)}
-                      </strong>.
-                    </span>
-                  </div>
-                )}
-
-                {(quoteError || isDiscountTooHigh) && (
-                  <p className="rounded-xl bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700">
-                    {quoteError ||
-                      `Discount cannot exceed subtotal (${formatCurrency(rawSubtotal, brand.defaultCurrency)}).`}
-                  </p>
-                )}
-
-                <div className="flex flex-wrap items-center gap-2 pt-1">
-                  {isOwner ? (
-                    <>
-                      <Button
-                        type="button"
-                        variant="secondary"
-                        size="sm"
-                        disabled={isPending || isDiscountTooHigh}
-                        onClick={() => submitQuotation(true)}
-                      >
-                        {isPending ? 'Processing...' : 'Create & Approve (Ready for PDF)'}
-                      </Button>
-                      <Button
-                        type="submit"
-                        variant="outline"
-                        size="sm"
-                        disabled={isPending || isDiscountTooHigh}
-                      >
-                        Save as Draft
-                      </Button>
-                    </>
-                  ) : (
-                    <Button
-                      type="submit"
-                      variant="secondary"
-                      size="sm"
-                      disabled={isPending || isDiscountTooHigh}
-                    >
-                      {isPending ? 'Creating...' : '+ Submit Draft for Owner Approval'}
-                    </Button>
-                  )}
-                </div>
-              </form>
-            </CardContent>
-          </Card>
-
-          {/* Existing Quotations List */}
-          <Card className="border-0 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-base">
-                <FileText className="h-4 w-4 text-slate-600" />
-                Quotation History ({quotations.length})
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-2.5">
-              {quotations.length > 0 ? (
-                quotations.map((q) => (
-                  <div
-                    key={q.id}
-                    className="flex flex-col justify-between gap-3 rounded-xl bg-slate-50/90 p-3.5 text-sm transition hover:bg-slate-100/80 sm:flex-row sm:items-center"
-                  >
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-semibold text-slate-900">
-                          Rev #{q.revision}
-                        </span>
-                        <span className="text-slate-400">•</span>
-                        <span className="font-bold text-slate-900 tabular-nums">
-                          {formatCurrency(q.grandTotal, q.currency)}
-                        </span>
-                        <StatusBadge status={q.status} />
-                      </div>
-                      <p className="mt-1 text-xs text-slate-600 truncate">
-                        {q.items?.[0]?.label || 'Custom Quote'} •{' '}
-                        {formatDate(q.createdAt)}
-                      </p>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-2 shrink-0">
-                      {q.status === 'DRAFT' && isOwner && (
-                        <Button
-                          type="button"
-                          size="sm"
-                          variant="secondary"
-                          disabled={isPending}
-                          onClick={() => handleInlineApprove(q.id)}
-                          className="gap-1"
-                        >
-                          <Check className="h-3.5 w-3.5" />
-                          Approve
-                        </Button>
-                      )}
-                      {q.status === 'APPROVED' && (
-                        <a
-                          href={`/api/quotations/${q.id}/pdf`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <Button size="sm" variant="secondary" className="gap-1">
-                            <Download className="h-3.5 w-3.5" />
-                            PDF
-                          </Button>
-                        </a>
-                      )}
-                      <Link href={`/dashboard/quotations/${q.id}`}>
-                        <Button variant="outline" size="sm">
-                          View →
-                        </Button>
-                      </Link>
-                    </div>
-                  </div>
-                ))
-              ) : (
-                <div className="rounded-xl bg-slate-50/90 p-8 text-center text-sm text-slate-600">
-                  No quotations issued for this customer yet. Create a quotation on the left to generate an official price proposal.
-                </div>
-              )}
-            </CardContent>
-          </Card>
-        </div>
+        <LeadBillingPaymentsSection
+          lead={lead}
+          packages={packages}
+          visaServices={visaServices}
+          userRole={userRole}
+          onShowToast={showToast}
+        />
       )}
 
       {/* SECTION 3: Notes & Manual Follow-Up Tasks */}

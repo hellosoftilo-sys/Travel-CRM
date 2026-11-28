@@ -19,6 +19,14 @@ export const DASHBOARD_NAV_ITEMS: NavItem[] = [
     description: 'Customer inquiries, checklists, quotations & follow-ups',
   },
   {
+    title: 'Finances & Due Ledger',
+    href: '/dashboard/finances',
+    icon: 'Wallet',
+    roles: ['OWNER_ADMIN', 'SALES_AGENT'],
+    group: 'Core CRM & Pipeline',
+    description: 'Collected payments, due balances & installment receipts',
+  },
+  {
     title: 'Tour Package Catalog',
     href: '/dashboard/packages',
     icon: 'Compass',

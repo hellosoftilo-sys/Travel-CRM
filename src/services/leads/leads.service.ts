@@ -262,6 +262,7 @@ function normalizeLead(raw: unknown): Lead {
     notes: Array.isArray(unwrapped.notes) ? unwrapped.notes : [],
     followUpTasks: Array.isArray(unwrapped.followUpTasks) ? unwrapped.followUpTasks : [],
     quotations: Array.isArray(unwrapped.quotations) ? unwrapped.quotations : [],
+    payments: Array.isArray(unwrapped.payments) ? unwrapped.payments : [],
   };
 }
 
@@ -340,6 +341,59 @@ export async function getSingleLead(id: string): Promise<Lead | null> {
   return normalizeLead(raw);
 }
 
+const normalizeIsoDate = (raw?: string): string | undefined => {
+  const trimmed = raw?.trim();
+  if (!trimmed) return undefined;
+  const parsed = /^\d{4}-\d{2}-\d{2}$/.test(trimmed)
+    ? new Date(`${trimmed}T00:00:00.000Z`)
+    : new Date(trimmed);
+  return Number.isNaN(parsed.getTime()) ? undefined : parsed.toISOString();
+};
+
+const extractLeadErrorMessage = (
+  body: Record<string, unknown> | null,
+  fallback: string,
+): string => {
+  const baseMessage =
+    typeof body?.message === 'string' && body.message.trim()
+      ? body.message.trim()
+      : fallback;
+
+  const listCandidates = [
+    body?.details,
+    body?.errorSources,
+    body?.errors,
+    body?.issues,
+  ];
+  for (const candidate of listCandidates) {
+    if (!Array.isArray(candidate) || candidate.length === 0) continue;
+    const parts = candidate
+      .map((item) => {
+        if (typeof item === 'string') return item.trim();
+        if (item && typeof item === 'object') {
+          const rec = item as Record<string, unknown>;
+          const pathVal =
+            typeof rec.path === 'string'
+              ? rec.path
+              : Array.isArray(rec.path)
+                ? rec.path.join('.')
+                : typeof rec.field === 'string'
+                  ? rec.field
+                  : '';
+          const msgVal = typeof rec.message === 'string' ? rec.message.trim() : '';
+          if (pathVal && msgVal) return `${pathVal}: ${msgVal}`;
+          if (msgVal) return msgVal;
+        }
+        return '';
+      })
+      .filter(Boolean);
+    if (parts.length > 0) {
+      return `${baseMessage}: ${parts.join(' • ')}`;
+    }
+  }
+  return baseMessage;
+};
+
 export async function createLead(payload: {
   category?: ServiceCategory;
   customerName: string;
@@ -356,16 +410,31 @@ export async function createLead(payload: {
   visaServiceId?: string;
   metadata?: Record<string, unknown>;
 }): Promise<{ success: boolean; message: string; data?: Lead }> {
+  const sanitizedPayload = {
+    ...payload,
+    customerName: payload.customerName.trim(),
+    customerPhone: payload.customerPhone?.trim() || undefined,
+    customerEmail: payload.customerEmail?.trim() || undefined,
+    destination: payload.destination?.trim() || undefined,
+    requirements: payload.requirements?.trim() || undefined,
+    travelStartDate: normalizeIsoDate(payload.travelStartDate),
+    travelEndDate: normalizeIsoDate(payload.travelEndDate),
+    budget:
+      payload.budget !== undefined && Number.isFinite(payload.budget)
+        ? payload.budget
+        : undefined,
+  };
+
   const res = await serverFetch.post('/leads', {
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
+    body: JSON.stringify(sanitizedPayload),
   });
 
-  const body = await res.json().catch(() => null);
+  const body = (await res.json().catch(() => null)) as Record<string, unknown> | null;
   if (!res.ok) {
     return {
       success: false,
-      message: body?.message || 'Failed to create lead',
+      message: extractLeadErrorMessage(body, 'Failed to create lead'),
     };
   }
 
@@ -380,7 +449,7 @@ export async function createLead(payload: {
   return {
     success: true,
     message: 'Lead created successfully',
-    data: body as Lead,
+    data: normalizeLead(body),
   };
 }
 
@@ -560,11 +629,11 @@ export async function submitPublicInquiry(payload: {
     body: JSON.stringify(payload),
   });
 
-  const body = await res.json().catch(() => null);
+  const body = (await res.json().catch(() => null)) as Record<string, unknown> | null;
   if (!res.ok) {
     return {
       success: false,
-      message: body?.message || 'Failed to submit inquiry',
+      message: extractLeadErrorMessage(body, 'Failed to submit inquiry'),
     };
   }
 
@@ -574,7 +643,18 @@ export async function submitPublicInquiry(payload: {
   return {
     success: true,
     message: 'Assessment & inquiry submitted!',
-    data: body,
+    data: body as {
+      trackingCode: string;
+      category: ServiceCategory;
+      customerName: string;
+      destination?: string;
+      eligibility: {
+        status: string;
+        score: number;
+        summary: string;
+        reasons: string[];
+      };
+    },
   };
 }
 
