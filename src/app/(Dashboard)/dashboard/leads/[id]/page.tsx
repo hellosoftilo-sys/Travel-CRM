@@ -29,10 +29,16 @@ export default async function LeadDetailsPage({
     notFound();
   }
 
-  const tourPackages = (packagesRes?.data || []).filter((pkg) =>
-    isPackageCategory(pkg.category),
+  const tourPackages = (packagesRes?.data || []).filter(
+    (pkg) => !pkg.isArchived && isPackageCategory(pkg.category),
   );
-  const visaServices = visaServicesRes?.data || [];
+  const visaServices = (visaServicesRes?.data || []).filter(
+    (svc) =>
+      svc.publicationStatus === 'PUBLISHED' &&
+      (svc.serviceStatus === 'ACCEPTING_INQUIRIES' ||
+        svc.serviceStatus === 'LIMITED') &&
+      svc.availableQuantity > 0,
+  );
 
   return (
     <div className="space-y-4">

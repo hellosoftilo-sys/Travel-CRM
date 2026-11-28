@@ -67,6 +67,7 @@ export default function VisaServiceForm({ countries, initialData }: VisaServiceF
     informationSourceUrl: initialData?.informationSourceUrl || '',
     publicationStatus: (initialData?.publicationStatus || 'DRAFT') as VisaPublicationStatus,
     serviceStatus: (initialData?.serviceStatus || 'ACCEPTING_INQUIRIES') as AgencyServiceStatus,
+    availableQuantity: String(initialData?.availableQuantity ?? 1),
     isFeatured: initialData?.isFeatured ?? false,
     displayOrder: initialData?.displayOrder ?? 0,
   });
@@ -141,10 +142,33 @@ export default function VisaServiceForm({ countries, initialData }: VisaServiceF
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
     setError(null);
 
+    const minQty = initialData ? 0 : 1;
+    const rawQty = formData.availableQuantity.trim();
+    const parsedQty = Number(rawQty);
+
+    if (!rawQty || !Number.isInteger(parsedQty) || parsedQty < minQty) {
+      setError(
+        initialData
+          ? 'Available visa quantity cannot be negative or blank.'
+          : 'Available visa quantity is required and must be at least 1.',
+      );
+      return;
+    }
+
+    if (formData.publicationStatus === 'PUBLISHED' && parsedQty <= 0) {
+      setError(
+        'Cannot publish a visa service with 0 available slots. Increase available quantity to at least 1 first.',
+      );
+      return;
+    }
+
+    setLoading(true);
+
     const cleanedSteps = steps.map((s) => s.trim()).filter(Boolean);
+    const shouldAutoPause =
+      parsedQty <= 0 && formData.publicationStatus !== 'ARCHIVED';
 
     const payload: Parameters<typeof createVisaServiceAction>[0] = {
       countryId: formData.countryId,
@@ -158,20 +182,24 @@ export default function VisaServiceForm({ countries, initialData }: VisaServiceF
       eligibilityInfo: formData.eligibilityInfo || undefined,
       applicationProcessSteps: cleanedSteps,
       estimatedProcessingTime: formData.estimatedProcessingTime || undefined,
-      agencyServiceFee: formData.agencyServiceFee ? Number(formData.agencyServiceFee) : undefined,
+      agencyServiceFee:
+        formData.agencyServiceFee.trim() !== ''
+          ? Number(formData.agencyServiceFee)
+          : undefined,
       governmentFeeInfo: formData.governmentFeeInfo || undefined,
       currency: formData.currency || 'BDT',
       disclaimer: formData.disclaimer || undefined,
       informationSourceUrl: formData.informationSourceUrl || undefined,
-      publicationStatus: formData.publicationStatus,
-      serviceStatus: formData.serviceStatus,
-      isFeatured: formData.isFeatured,
+      availableQuantity: parsedQty,
+      publicationStatus: shouldAutoPause ? 'DRAFT' : formData.publicationStatus,
+      serviceStatus: shouldAutoPause
+        ? 'TEMPORARILY_PAUSED'
+        : formData.serviceStatus,
+      isFeatured: shouldAutoPause ? false : formData.isFeatured,
       displayOrder: Number(formData.displayOrder) || 0,
       requirements: requirements
         .filter((r) => r.title.trim().length > 0)
         .map((r, index) => ({
-          id: `draft-${index}`,
-          visaServiceId: initialData?.id || '',
           title: r.title.trim(),
           description: r.description.trim() || undefined,
           isMandatory: r.isMandatory,
@@ -355,7 +383,7 @@ export default function VisaServiceForm({ countries, initialData }: VisaServiceF
           </div>
         </div>
 
-        <div className="grid gap-4 rounded-2xl bg-[#F4F9F6] p-4 sm:p-5 md:grid-cols-3">
+        <div className="grid gap-4 rounded-2xl bg-[#F4F9F6] p-4 sm:p-5 md:grid-cols-2 xl:grid-cols-4">
           <div>
             <label className="mb-1 block text-sm font-bold text-slate-900">
               1. Publication Status
@@ -372,7 +400,14 @@ export default function VisaServiceForm({ countries, initialData }: VisaServiceF
               className="w-full rounded-xl bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-2xs transition-all focus:outline-none focus:ring-2 focus:ring-[#0A3A23]/25"
             >
               <option value="DRAFT">DRAFT (Internal Only)</option>
-              <option value="PUBLISHED">PUBLISHED (Live on Website)</option>
+              <option
+                value="PUBLISHED"
+                disabled={Number(formData.availableQuantity) <= 0}
+              >
+                {Number(formData.availableQuantity) <= 0
+                  ? 'PUBLISHED (Requires >= 1 slot)'
+                  : 'PUBLISHED (Live on Website)'}
+              </option>
               <option value="ARCHIVED">ARCHIVED (Hidden)</option>
             </select>
           </div>
@@ -401,7 +436,42 @@ export default function VisaServiceForm({ countries, initialData }: VisaServiceF
 
           <div>
             <label className="mb-1 block text-sm font-bold text-slate-900">
-              Display Order & Featured
+              3. Available Visa Quota <span className="text-rose-500">*</span>
+            </label>
+            <p className="mb-2 text-xs text-slate-600">
+              {initialData
+                ? `Total capacity: ${initialData.totalQuantity} • Auto-pauses at 0`
+                : 'Required (min 1) • Auto-unpublishes at 0'}
+            </p>
+            <input
+              type="number"
+              required
+              min={initialData ? 0 : 1}
+              step={1}
+              value={formData.availableQuantity}
+              onChange={(e) => {
+                const val = e.target.value;
+                const parsed = Number(val);
+                if (val.trim() !== '' && Number.isFinite(parsed) && parsed <= 0 && initialData) {
+                  setFormData((prev) => ({
+                    ...prev,
+                    availableQuantity: val,
+                    publicationStatus:
+                      prev.publicationStatus === 'ARCHIVED' ? 'ARCHIVED' : 'DRAFT',
+                    serviceStatus: 'TEMPORARILY_PAUSED',
+                    isFeatured: false,
+                  }));
+                } else {
+                  setFormData((prev) => ({ ...prev, availableQuantity: val }));
+                }
+              }}
+              className="w-full rounded-xl bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 shadow-2xs tabular-nums transition-all focus:outline-none focus:ring-2 focus:ring-[#0A3A23]/25"
+            />
+          </div>
+
+          <div>
+            <label className="mb-1 block text-sm font-bold text-slate-900">
+              4. Display Order & Featured
             </label>
             <p className="mb-2 text-xs text-slate-600">Sorting priority on public pages</p>
             <div className="flex flex-wrap items-center gap-3">
@@ -424,6 +494,12 @@ export default function VisaServiceForm({ countries, initialData }: VisaServiceF
             </div>
           </div>
         </div>
+        {Number(formData.availableQuantity) <= 0 && formData.availableQuantity.trim() !== '' && (
+          <div className="mt-3 rounded-xl bg-amber-50/90 px-4 py-2.5 text-xs font-medium text-amber-800">
+            Available quota is 0 — saving keeps this service in{' '}
+            <strong>DRAFT + TEMPORARILY_PAUSED</strong> and hides it from the public website and Lead Creation form until restocked.
+          </div>
+        )}
       </section>
 
       {/* Section 3: Detailed Descriptions */}

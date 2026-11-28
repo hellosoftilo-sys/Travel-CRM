@@ -111,6 +111,7 @@ export default async function AdminVisaServicesListPage({
               <th className="px-4 py-3">Category</th>
               <th className="px-4 py-3">Publication</th>
               <th className="px-4 py-3">Agency Availability</th>
+              <th className="px-4 py-3">Quota</th>
               <th className="px-4 py-3">Fee & Docs</th>
               <th className="px-4 py-3 text-right">Actions</th>
             </tr>
@@ -118,7 +119,7 @@ export default async function AdminVisaServicesListPage({
           <tbody className="divide-y divide-stone-100">
             {services.length === 0 ? (
               <tr>
-                <td colSpan={6} className="px-4 py-8 text-center text-sm text-stone-500">
+                <td colSpan={7} className="px-4 py-8 text-center text-sm text-stone-500">
                   No visa services found.
                 </td>
               </tr>
@@ -143,6 +144,21 @@ export default async function AdminVisaServicesListPage({
                   <td className="px-4 py-3">
                     <AgencyServiceStatusBadge status={svc.serviceStatus} />
                   </td>
+                  <td className="px-4 py-3 tabular-nums">
+                    {svc.availableQuantity <= 0 ? (
+                      <span className="inline-flex items-center rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-700">
+                        0 / {svc.totalQuantity} · Auto-Paused
+                      </span>
+                    ) : svc.availableQuantity <= 2 ? (
+                      <span className="inline-flex items-center rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
+                        {svc.availableQuantity} / {svc.totalQuantity} left
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
+                        {svc.availableQuantity} / {svc.totalQuantity} left
+                      </span>
+                    )}
+                  </td>
                   <td className="px-4 py-3 text-xs text-stone-600 tabular-nums">
                     <div className="font-semibold text-slate-800">
                       {svc.agencyServiceFee
@@ -165,6 +181,7 @@ export default async function AdminVisaServicesListPage({
                         serviceId={svc.id}
                         publicationStatus={svc.publicationStatus}
                         serviceStatus={svc.serviceStatus}
+                        availableQuantity={svc.availableQuantity}
                       />
                     </div>
                   </td>

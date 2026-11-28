@@ -1,6 +1,6 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, updateTag } from 'next/cache';
 import { serverFetch } from '@/lib/serverFetch';
 import {
   FollowUpStatus,
@@ -353,6 +353,7 @@ export async function createLead(payload: {
   budget?: number;
   requirements?: string;
   stage?: LeadStage;
+  visaServiceId?: string;
   metadata?: Record<string, unknown>;
 }): Promise<{ success: boolean; message: string; data?: Lead }> {
   const res = await serverFetch.post('/leads', {
@@ -369,7 +370,12 @@ export async function createLead(payload: {
   }
 
   revalidatePath('/dashboard/leads');
+  revalidatePath('/dashboard/leads/create');
   revalidatePath('/dashboard');
+  revalidatePath('/dashboard/visa-immigration');
+  revalidatePath('/dashboard/visa-immigration/services');
+  revalidatePath('/visa-services', 'layout');
+  updateTag('visa-catalog');
 
   return {
     success: true,

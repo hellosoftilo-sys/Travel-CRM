@@ -1,6 +1,6 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, updateTag } from 'next/cache';
 import { serverFetch } from '@/lib/serverFetch';
 import {
   PaginatedResponse,
@@ -98,6 +98,8 @@ export interface UpsertPackagePayload {
 
 function revalidatePackageRoutes(id?: string): void {
   revalidatePath('/dashboard/packages');
+  revalidatePath('/dashboard/leads/create');
+  revalidatePath('/dashboard/leads');
   revalidatePath('/packages');
   if (id) {
     revalidatePath(`/packages/${id}`);
@@ -105,6 +107,7 @@ function revalidatePackageRoutes(id?: string): void {
   }
   revalidatePath('/');
   revalidatePath('/sitemap.xml');
+  updateTag('visa-catalog');
 }
 
 export async function createPackage(

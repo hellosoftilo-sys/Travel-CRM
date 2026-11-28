@@ -1,6 +1,6 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, updateTag } from 'next/cache';
 import { serverFetch } from '@/lib/serverFetch';
 import {
   AgencyServiceStatus,
@@ -12,8 +12,22 @@ import {
   VisaInquiry,
   VisaPublicationStatus,
   VisaService,
-  VisaServiceRequirement,
 } from '@/types/api';
+
+function extractApiError(
+  body: { message?: string; details?: unknown } | null,
+  fallback: string,
+): string {
+  if (Array.isArray(body?.details) && body.details.length > 0) {
+    const detailsText = body.details
+      .filter((item): item is string => typeof item === 'string' && item.trim().length > 0)
+      .join(' • ');
+    if (detailsText) {
+      return `${body?.message || fallback}: ${detailsText}`;
+    }
+  }
+  return body?.message || fallback;
+}
 
 // ============================================================================
 // PUBLIC VISA & IMMIGRATION SERVICES API
@@ -133,8 +147,12 @@ export async function submitVisaInquiry(payload: {
 
   revalidatePath('/dashboard');
   revalidatePath('/dashboard/visa-immigration');
+  revalidatePath('/dashboard/visa-immigration/services');
   revalidatePath('/dashboard/visa-immigration/inquiries');
   revalidatePath('/dashboard/leads');
+  revalidatePath('/dashboard/leads/create');
+  revalidatePath('/visa-services', 'layout');
+  updateTag('visa-catalog');
 
   return {
     success: true,
@@ -330,7 +348,12 @@ export async function createAdminVisaService(payload: {
   shortDescription: string;
   fullDescription: string;
   eligibilityInfo?: string;
-  requirements?: VisaServiceRequirement[];
+  requirements?: Array<{
+    title: string;
+    description?: string;
+    isMandatory?: boolean;
+    displayOrder?: number;
+  }>;
   applicationProcessSteps?: string[];
   estimatedProcessingTime?: string;
   agencyServiceFee?: number;
@@ -339,6 +362,8 @@ export async function createAdminVisaService(payload: {
   importantNotes?: string;
   disclaimer?: string;
   informationSourceUrl?: string;
+  availableQuantity?: number;
+  totalQuantity?: number;
   displayOrder?: number;
   isFeatured?: boolean;
   publicationStatus?: VisaPublicationStatus;
@@ -352,12 +377,14 @@ export async function createAdminVisaService(payload: {
   if (!res.ok) {
     return {
       success: false,
-      message: body?.message || 'Failed to create visa service',
+      message: extractApiError(body, 'Failed to create visa service'),
     };
   }
   revalidatePath('/dashboard/visa-immigration');
   revalidatePath('/dashboard/visa-immigration/services');
-  revalidatePath('/visa-services');
+  revalidatePath('/dashboard/leads/create');
+  revalidatePath('/visa-services', 'layout');
+  updateTag('visa-catalog');
   return {
     success: true,
     message: 'Visa service created successfully',
@@ -376,7 +403,12 @@ export async function updateAdminVisaService(
     shortDescription: string;
     fullDescription: string;
     eligibilityInfo: string;
-    requirements: VisaServiceRequirement[];
+    requirements: Array<{
+      title: string;
+      description?: string;
+      isMandatory?: boolean;
+      displayOrder?: number;
+    }>;
     applicationProcessSteps: string[];
     estimatedProcessingTime: string;
     agencyServiceFee: number | null;
@@ -385,6 +417,8 @@ export async function updateAdminVisaService(
     importantNotes: string;
     disclaimer: string;
     informationSourceUrl: string;
+    availableQuantity: number;
+    totalQuantity: number;
     displayOrder: number;
     isFeatured: boolean;
     publicationStatus: VisaPublicationStatus;
@@ -399,13 +433,15 @@ export async function updateAdminVisaService(
   if (!res.ok) {
     return {
       success: false,
-      message: body?.message || 'Failed to update visa service',
+      message: extractApiError(body, 'Failed to update visa service'),
     };
   }
   revalidatePath('/dashboard/visa-immigration');
   revalidatePath('/dashboard/visa-immigration/services');
   revalidatePath(`/dashboard/visa-immigration/services/${id}`);
-  revalidatePath('/visa-services');
+  revalidatePath('/dashboard/leads/create');
+  revalidatePath('/visa-services', 'layout');
+  updateTag('visa-catalog');
   return { success: true, message: 'Visa service updated' };
 }
 
@@ -422,7 +458,9 @@ export async function archiveAdminVisaService(
   }
   revalidatePath('/dashboard/visa-immigration');
   revalidatePath('/dashboard/visa-immigration/services');
-  revalidatePath('/visa-services');
+  revalidatePath('/dashboard/leads/create');
+  revalidatePath('/visa-services', 'layout');
+  updateTag('visa-catalog');
   return { success: true, message: 'Visa service soft-archived' };
 }
 

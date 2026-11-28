@@ -213,6 +213,8 @@ export interface Lead {
   documentChecklist?: LeadDocumentChecklistItem[] | null;
   milestoneChecklist?: LeadMilestoneItem[] | null;
   metadata?: Record<string, unknown> | null;
+  visaServiceId?: string | null;
+  allocatedSlots?: number;
   assignedToId?: string | null;
   createdAt: string;
   updatedAt: string;
@@ -362,6 +364,8 @@ export interface VisaService {
   disclaimer: string;
   informationSourceUrl?: string | null;
   lastVerifiedAt?: string | null;
+  totalQuantity: number;
+  availableQuantity: number;
   displayOrder: number;
   isFeatured: boolean;
   publicationStatus: VisaPublicationStatus;

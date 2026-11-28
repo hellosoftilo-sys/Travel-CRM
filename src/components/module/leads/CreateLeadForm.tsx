@@ -10,7 +10,7 @@ import {
   VisaCategory,
   VisaService,
 } from '@/types/api';
-import { SECTOR_CATALOG } from '@/config/brand.config';
+import { isPackageCategory, SECTOR_CATALOG } from '@/config/brand.config';
 import { formatCurrency } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Input, Label, Textarea } from '@/components/ui/input';
@@ -45,10 +45,21 @@ export function CreateLeadForm({
   const [error, setError] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
 
-  const defaultCatalogSelection = visaServices[0]
-    ? `visa:${visaServices[0].id}`
-    : packages[0]
-      ? `pkg:${packages[0].id}`
+  const activeVisaServices = visaServices.filter(
+    (svc) =>
+      svc.publicationStatus === 'PUBLISHED' &&
+      (svc.serviceStatus === 'ACCEPTING_INQUIRIES' ||
+        svc.serviceStatus === 'LIMITED') &&
+      svc.availableQuantity > 0,
+  );
+  const activePackages = packages.filter(
+    (pkg) => !pkg.isArchived && isPackageCategory(pkg.category),
+  );
+
+  const defaultCatalogSelection = activeVisaServices[0]
+    ? `visa:${activeVisaServices[0].id}`
+    : activePackages[0]
+      ? `pkg:${activePackages[0].id}`
       : 'custom';
 
   const [selectedOffering, setSelectedOffering] = useState<string>(
@@ -59,10 +70,10 @@ export function CreateLeadForm({
   const [travelerCount, setTravelerCount] = useState<number>(1);
 
   const selectedVisa = selectedOffering.startsWith('visa:')
-    ? visaServices.find((v) => v.id === selectedOffering.slice(5))
+    ? activeVisaServices.find((v) => v.id === selectedOffering.slice(5))
     : undefined;
   const selectedPackage = selectedOffering.startsWith('pkg:')
-    ? packages.find((p) => p.id === selectedOffering.slice(4))
+    ? activePackages.find((p) => p.id === selectedOffering.slice(4))
     : undefined;
   const isCustom = !selectedVisa && !selectedPackage;
 
@@ -96,6 +107,13 @@ export function CreateLeadForm({
     const formData = new FormData(e.currentTarget);
     const pax = Math.max(1, Number(formData.get('travelerCount')) || 1);
 
+    if (selectedVisa && pax > selectedVisa.availableQuantity) {
+      setError(
+        `Only ${selectedVisa.availableQuantity} slot(s) remaining for ${selectedVisa.title}. Reduce applicant count or restock visa quota first.`,
+      );
+      return;
+    }
+
     const metadata = selectedVisa
       ? {
           visaServiceId: selectedVisa.id,
@@ -125,6 +143,7 @@ export function CreateLeadForm({
         budget: derivedFeeAmount,
         travelStartDate: String(formData.get('travelStartDate') || '') || undefined,
         requirements: String(formData.get('requirements') || '') || undefined,
+        visaServiceId: selectedVisa?.id,
         metadata,
       });
 
@@ -177,9 +196,9 @@ export function CreateLeadForm({
                 onChange={(e) => setSelectedOffering(e.target.value)}
                 className="flex h-11 w-full rounded-xl bg-white px-3.5 py-2 text-sm font-medium text-slate-900 shadow-2xs ring-1 ring-inset ring-slate-200/80 transition focus:outline-none focus:ring-2 focus:ring-[#0A3A23]/30"
               >
-                {visaServices.length > 0 && (
+                {activeVisaServices.length > 0 && (
                   <optgroup label="Visa & Immigration Services">
-                    {visaServices.map((svc) => (
+                    {activeVisaServices.map((svc) => (
                       <option key={svc.id} value={`visa:${svc.id}`}>
                         {svc.country?.flagEmoji ? `${svc.country.flagEmoji} ` : ''}
                         {svc.title}
@@ -187,13 +206,14 @@ export function CreateLeadForm({
                         {svc.agencyServiceFee
                           ? ` — ${formatCurrency(svc.agencyServiceFee, svc.currency)}`
                           : ''}
+                        {` · ${svc.availableQuantity} left`}
                       </option>
                     ))}
                   </optgroup>
                 )}
-                {packages.length > 0 && (
+                {activePackages.length > 0 && (
                   <optgroup label="Tour & Hajj Packages">
-                    {packages.map((pkg) => (
+                    {activePackages.map((pkg) => (
                       <option key={pkg.id} value={`pkg:${pkg.id}`}>
                         [{pkg.category === 'HAJJ_UMRAH' ? 'Hajj & Umrah' : 'Tour'}] {pkg.title} (
                         {pkg.destination}) — {formatCurrency(pkg.basePrice, pkg.currency)}
@@ -205,6 +225,11 @@ export function CreateLeadForm({
                   Custom / Other Inquiry (Enter sector &amp; destination manually)
                 </option>
               </select>
+              {activeVisaServices.length === 0 && activePackages.length === 0 && (
+                <p className="mt-1.5 text-xs font-medium text-amber-700">
+                  No published Visa Services (with quota &gt; 0) or Tour/Hajj Packages are active right now — using Custom Inquiry mode.
+                </p>
+              )}
             </div>
 
             {/* Auto-derived info summary from selected Visa / Package */}
@@ -227,6 +252,14 @@ export function CreateLeadForm({
                       : 'Fee TBD'}
                   </strong>
                 </span>
+                {selectedVisa && (
+                  <span>
+                    Available Quota:{' '}
+                    <strong className="text-emerald-700 tabular-nums">
+                      {selectedVisa.availableQuantity} / {selectedVisa.totalQuantity} slots
+                    </strong>
+                  </span>
+                )}
                 {selectedVisa?._count?.requirements ? (
                   <span>
                     Checklist:{' '}
@@ -328,18 +361,28 @@ export function CreateLeadForm({
               />
             </div>
             <div>
-              <Label htmlFor="travelerCount">Applicant / Traveler Count</Label>
+              <Label htmlFor="travelerCount">
+                Applicant / Traveler Count
+                {selectedVisa ? ` (Max ${selectedVisa.availableQuantity})` : ''}
+              </Label>
               <Input
                 id="travelerCount"
                 name="travelerCount"
                 type="number"
                 min={1}
+                max={selectedVisa ? selectedVisa.availableQuantity : undefined}
                 value={travelerCount}
                 onChange={(e) =>
                   setTravelerCount(Math.max(1, Number(e.target.value) || 1))
                 }
                 className="bg-slate-50/95"
               />
+              {selectedVisa && travelerCount > selectedVisa.availableQuantity && (
+                <p className="mt-1 text-xs font-medium text-rose-600">
+                  Exceeds remaining quota ({selectedVisa.availableQuantity} slot
+                  {selectedVisa.availableQuantity === 1 ? '' : 's'} left).
+                </p>
+              )}
             </div>
           </div>
 

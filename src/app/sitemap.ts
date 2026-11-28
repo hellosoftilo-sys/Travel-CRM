@@ -1,7 +1,8 @@
 import type { MetadataRoute } from 'next';
-import { cacheLife } from 'next/cache';
+import { cacheLife, cacheTag } from 'next/cache';
 import { buildBackendUrl } from '@/lib/auth-refresh';
 import { getSiteUrl } from '@/lib/seo';
+import { isPackageCategory } from '@/config/brand.config';
 import type { Country, PaginationMeta, TourPackage, VisaService } from '@/types/api';
 
 const FALLBACK_LAST_MODIFIED = new Date('2026-11-26T00:00:00.000Z');
@@ -50,6 +51,7 @@ async function getCachedSitemapEntries(
 ): Promise<MetadataRoute.Sitemap> {
   'use cache';
   cacheLife('hours');
+  cacheTag('visa-catalog');
 
   const [packages, countries, services] = await Promise.all([
     fetchAllPublicItems<TourPackage>('/packages'),
@@ -124,7 +126,7 @@ async function getCachedSitemapEntries(
   ];
 
   const packageRoutes: MetadataRoute.Sitemap = packages
-    .filter((pkg) => !pkg.isArchived)
+    .filter((pkg) => !pkg.isArchived && isPackageCategory(pkg.category))
     .map((pkg) => ({
       url: `${baseUrl}/packages/${pkg.id}`,
       lastModified: pkg.updatedAt ? new Date(pkg.updatedAt) : FALLBACK_LAST_MODIFIED,
