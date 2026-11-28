@@ -38,18 +38,13 @@ export default async function LeadDetailsPage({
     <div className="space-y-4">
       <MarkLeadNotificationsRead leadId={lead.id} />
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <Link
-            href="/dashboard/leads"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-500 hover:text-teal-700 transition mb-1"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Back to Leads & Visa Files
-          </Link>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            {lead.customerName}
-          </h1>
-        </div>
+        <Link
+          href="/dashboard/leads"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0A3A23] transition hover:text-[#062416]"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Back to Leads &amp; Visa Files
+        </Link>
       </div>
 
       <LeadWorkspaceClient

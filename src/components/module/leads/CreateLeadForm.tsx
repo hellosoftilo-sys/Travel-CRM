@@ -3,35 +3,129 @@
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { createLead } from '@/services/leads/leads.service';
-import { LeadSource, ServiceCategory } from '@/types/api';
+import {
+  LeadSource,
+  ServiceCategory,
+  TourPackage,
+  VisaCategory,
+  VisaService,
+} from '@/types/api';
+import { SECTOR_CATALOG } from '@/config/brand.config';
+import { formatCurrency } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Input, Label, Textarea } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
-export function CreateLeadForm({ redirectPath = '/dashboard/leads' }: { redirectPath?: string }) {
+function mapVisaCategoryToSector(visaCategory: VisaCategory): ServiceCategory {
+  switch (visaCategory) {
+    case 'WORK_VISA':
+    case 'WORK_PERMIT':
+      return 'WORK_PERMIT';
+    case 'STUDENT_VISA':
+      return 'STUDENT_VISA';
+    case 'TOURIST_VISA':
+    case 'BUSINESS_VISA':
+    case 'OTHER':
+    default:
+      return 'TOUR';
+  }
+}
+
+export function CreateLeadForm({
+  visaServices = [],
+  packages = [],
+  redirectPath = '/dashboard/leads',
+}: {
+  visaServices?: VisaService[];
+  packages?: TourPackage[];
+  redirectPath?: string;
+}) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
+
+  const defaultCatalogSelection = visaServices[0]
+    ? `visa:${visaServices[0].id}`
+    : packages[0]
+      ? `pkg:${packages[0].id}`
+      : 'custom';
+
+  const [selectedOffering, setSelectedOffering] = useState<string>(
+    defaultCatalogSelection,
+  );
+  const [customCategory, setCustomCategory] =
+    useState<ServiceCategory>('WORK_PERMIT');
+  const [travelerCount, setTravelerCount] = useState<number>(1);
+
+  const selectedVisa = selectedOffering.startsWith('visa:')
+    ? visaServices.find((v) => v.id === selectedOffering.slice(5))
+    : undefined;
+  const selectedPackage = selectedOffering.startsWith('pkg:')
+    ? packages.find((p) => p.id === selectedOffering.slice(4))
+    : undefined;
+  const isCustom = !selectedVisa && !selectedPackage;
+
+  const derivedCategory: ServiceCategory = selectedVisa
+    ? mapVisaCategoryToSector(selectedVisa.category)
+    : selectedPackage
+      ? selectedPackage.category || 'TOUR'
+      : customCategory;
+  const sectorLabel =
+    SECTOR_CATALOG[derivedCategory]?.shortLabel || derivedCategory;
+
+  const derivedDestination = selectedVisa
+    ? selectedVisa.country?.name
+    : selectedPackage?.destination;
+
+  const derivedFeeAmount = selectedVisa
+    ? selectedVisa.agencyServiceFee
+      ? Number(selectedVisa.agencyServiceFee) * Math.max(1, travelerCount)
+      : undefined
+    : selectedPackage
+      ? Number(selectedPackage.basePrice) * Math.max(1, travelerCount)
+      : undefined;
+
+  const derivedCurrency =
+    selectedVisa?.currency || selectedPackage?.currency || 'BDT';
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError('');
     setSuccessMsg('');
     const formData = new FormData(e.currentTarget);
+    const pax = Math.max(1, Number(formData.get('travelerCount')) || 1);
+
+    const metadata = selectedVisa
+      ? {
+          visaServiceId: selectedVisa.id,
+          visaServiceTitle: selectedVisa.title,
+          countryId: selectedVisa.countryId,
+          countryName: selectedVisa.country?.name ?? null,
+          visaCategory: selectedVisa.category,
+        }
+      : selectedPackage
+        ? {
+            packageId: selectedPackage.id,
+            packageTitle: selectedPackage.title,
+          }
+        : undefined;
 
     startTransition(async () => {
       const res = await createLead({
-        category: (formData.get('category') as ServiceCategory) || 'TOUR',
+        category: derivedCategory,
         customerName: String(formData.get('customerName') || ''),
         customerPhone: String(formData.get('customerPhone') || '') || undefined,
         customerEmail: String(formData.get('customerEmail') || '') || undefined,
-        source: (formData.get('source') as LeadSource) || 'PHONE',
-        destination: String(formData.get('destination') || '') || undefined,
-        travelerCount: Number(formData.get('travelerCount')) || undefined,
-        budget: Number(formData.get('budget')) || undefined,
+        source: (formData.get('source') as LeadSource) || 'WHATSAPP',
+        destination: isCustom
+          ? String(formData.get('destination') || '') || undefined
+          : derivedDestination || undefined,
+        travelerCount: pax,
+        budget: derivedFeeAmount,
         travelStartDate: String(formData.get('travelStartDate') || '') || undefined,
         requirements: String(formData.get('requirements') || '') || undefined,
+        metadata,
       });
 
       if (!res.success) {
@@ -48,45 +142,144 @@ export function CreateLeadForm({ redirectPath = '/dashboard/leads' }: { redirect
     });
   };
 
+  const selectClass =
+    'flex h-10.5 w-full rounded-xl bg-slate-50/95 px-3.5 py-2 text-sm text-slate-900 ring-1 ring-inset ring-slate-200/80 transition focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0A3A23]/30';
+
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Record Customer Travel Inquiry</CardTitle>
+    <Card className="border-0 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+      <CardHeader className="pb-4">
+        <CardTitle className="text-lg font-bold text-slate-900">
+          Customer Inquiry Details
+        </CardTitle>
       </CardHeader>
       <CardContent>
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-5">
           {error && (
-            <div className="rounded-lg bg-rose-50 border border-rose-200 p-3 text-sm text-rose-700">
+            <div className="rounded-xl bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700">
               {error}
             </div>
           )}
           {successMsg && (
-            <div className="rounded-lg bg-emerald-50 border border-emerald-200 p-3 text-sm text-emerald-700">
+            <div className="rounded-xl bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700">
               {successMsg}
             </div>
           )}
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {/* Primary Visa Service / Package Selector */}
+          <div className="space-y-2.5 rounded-2xl bg-[#F4F9F6] p-4 sm:p-5">
             <div>
-              <Label htmlFor="category">Service Sector *</Label>
+              <Label htmlFor="catalogOffering">
+                Visa Service or Tour Package *
+              </Label>
               <select
-                id="category"
-                name="category"
-                className="flex h-10 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
-                defaultValue="WORK_PERMIT"
+                id="catalogOffering"
+                value={selectedOffering}
+                onChange={(e) => setSelectedOffering(e.target.value)}
+                className="flex h-11 w-full rounded-xl bg-white px-3.5 py-2 text-sm font-medium text-slate-900 shadow-2xs ring-1 ring-inset ring-slate-200/80 transition focus:outline-none focus:ring-2 focus:ring-[#0A3A23]/30"
               >
-                <option value="WORK_PERMIT">Work Permit & Job Visa</option>
-                <option value="STUDENT_VISA">Study Abroad & Student Visa</option>
-                <option value="HAJJ_UMRAH">Hajj & Umrah Package</option>
-                <option value="TOUR">Holiday Tour & Tourist Visa</option>
+                {visaServices.length > 0 && (
+                  <optgroup label="Visa & Immigration Services">
+                    {visaServices.map((svc) => (
+                      <option key={svc.id} value={`visa:${svc.id}`}>
+                        {svc.country?.flagEmoji ? `${svc.country.flagEmoji} ` : ''}
+                        {svc.title}
+                        {svc.country?.name ? ` (${svc.country.name})` : ''}
+                        {svc.agencyServiceFee
+                          ? ` — ${formatCurrency(svc.agencyServiceFee, svc.currency)}`
+                          : ''}
+                      </option>
+                    ))}
+                  </optgroup>
+                )}
+                {packages.length > 0 && (
+                  <optgroup label="Tour & Hajj Packages">
+                    {packages.map((pkg) => (
+                      <option key={pkg.id} value={`pkg:${pkg.id}`}>
+                        [{pkg.category === 'HAJJ_UMRAH' ? 'Hajj & Umrah' : 'Tour'}] {pkg.title} (
+                        {pkg.destination}) — {formatCurrency(pkg.basePrice, pkg.currency)}
+                      </option>
+                    ))}
+                  </optgroup>
+                )}
+                <option value="custom">
+                  Custom / Other Inquiry (Enter sector &amp; destination manually)
+                </option>
               </select>
             </div>
+
+            {/* Auto-derived info summary from selected Visa / Package */}
+            {!isCustom && (
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-700">
+                <span>
+                  Sector: <strong className="text-[#0A3A23]">{sectorLabel}</strong>
+                </span>
+                <span>
+                  Destination:{' '}
+                  <strong className="text-slate-900">
+                    {derivedDestination || 'As specified'}
+                  </strong>
+                </span>
+                <span>
+                  Total Fee / Cost:{' '}
+                  <strong className="text-slate-900 tabular-nums">
+                    {derivedFeeAmount !== undefined
+                      ? formatCurrency(derivedFeeAmount, derivedCurrency)
+                      : 'Fee TBD'}
+                  </strong>
+                </span>
+                {selectedVisa?._count?.requirements ? (
+                  <span>
+                    Checklist:{' '}
+                    <strong className="text-slate-900">
+                      {selectedVisa._count.requirements} docs linked
+                    </strong>
+                  </span>
+                ) : null}
+              </div>
+            )}
+          </div>
+
+          {/* Fallback fields ONLY when Custom inquiry is chosen */}
+          {isCustom && (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <Label htmlFor="category">Service Sector *</Label>
+                <select
+                  id="category"
+                  name="category"
+                  value={customCategory}
+                  onChange={(e) =>
+                    setCustomCategory(e.target.value as ServiceCategory)
+                  }
+                  className={selectClass}
+                >
+                  <option value="WORK_PERMIT">Work Permit &amp; Job Visa</option>
+                  <option value="STUDENT_VISA">Study Abroad &amp; Student Visa</option>
+                  <option value="HAJJ_UMRAH">Hajj &amp; Umrah Package</option>
+                  <option value="TOUR">Holiday Tour &amp; Tourist Visa</option>
+                </select>
+              </div>
+              <div>
+                <Label htmlFor="destination">Preferred Destination</Label>
+                <Input
+                  id="destination"
+                  name="destination"
+                  placeholder="e.g., Romania / Saudi Arabia / Malaysia"
+                  className="bg-slate-50/95"
+                />
+              </div>
+            </div>
+          )}
+
+          {/* Customer-Specific Inputs */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <Label htmlFor="customerName">Customer Name *</Label>
               <Input
                 id="customerName"
                 name="customerName"
                 placeholder="e.g., Tanvir Ahmed"
+                className="bg-slate-50/95"
                 required
               />
             </div>
@@ -96,6 +289,7 @@ export function CreateLeadForm({ redirectPath = '/dashboard/leads' }: { redirect
                 id="customerPhone"
                 name="customerPhone"
                 placeholder="+88017XXXXXXXX"
+                className="bg-slate-50/95"
               />
             </div>
             <div>
@@ -105,6 +299,7 @@ export function CreateLeadForm({ redirectPath = '/dashboard/leads' }: { redirect
                 name="customerEmail"
                 type="email"
                 placeholder="customer@example.com"
+                className="bg-slate-50/95"
               />
             </div>
             <div>
@@ -112,7 +307,7 @@ export function CreateLeadForm({ redirectPath = '/dashboard/leads' }: { redirect
               <select
                 id="source"
                 name="source"
-                className="flex h-10 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                className={selectClass}
                 defaultValue="WHATSAPP"
               >
                 <option value="WHATSAPP">WhatsApp</option>
@@ -124,51 +319,43 @@ export function CreateLeadForm({ redirectPath = '/dashboard/leads' }: { redirect
               </select>
             </div>
             <div>
-              <Label htmlFor="destination">Preferred Destination</Label>
+              <Label htmlFor="travelStartDate">Preferred Travel Date</Label>
               <Input
-                id="destination"
-                name="destination"
-                placeholder="e.g., Cox's Bazar / Sylhet / Nepal"
+                id="travelStartDate"
+                name="travelStartDate"
+                type="date"
+                className="bg-slate-50/95"
               />
             </div>
             <div>
-              <Label htmlFor="travelStartDate">Preferred Travel Date</Label>
-              <Input id="travelStartDate" name="travelStartDate" type="date" />
-            </div>
-            <div>
-              <Label htmlFor="travelerCount">Traveler Count</Label>
+              <Label htmlFor="travelerCount">Applicant / Traveler Count</Label>
               <Input
                 id="travelerCount"
                 name="travelerCount"
                 type="number"
                 min={1}
-                defaultValue={2}
-              />
-            </div>
-            <div>
-              <Label htmlFor="budget">Estimated Budget (BDT)</Label>
-              <Input
-                id="budget"
-                name="budget"
-                type="number"
-                min={0}
-                placeholder="e.g., 45000"
+                value={travelerCount}
+                onChange={(e) =>
+                  setTravelerCount(Math.max(1, Number(e.target.value) || 1))
+                }
+                className="bg-slate-50/95"
               />
             </div>
           </div>
 
           <div>
             <Label htmlFor="requirements">
-              Customer Message / Special Requirements (Bangla, English, or Banglish)
+              Customer Message / Special Notes (Bangla, English, or Banglish)
             </Label>
             <Textarea
               id="requirements"
               name="requirements"
-              placeholder="Paste customer's inquiry or notes here..."
+              placeholder="Paste customer's inquiry, passport status, or notes here..."
+              className="bg-slate-50/95"
             />
           </div>
 
-          <div className="flex justify-end gap-3">
+          <div className="flex justify-end gap-3 pt-1">
             <Button type="submit" variant="secondary" disabled={isPending}>
               {isPending ? 'Saving...' : 'Save Inquiry Lead'}
             </Button>

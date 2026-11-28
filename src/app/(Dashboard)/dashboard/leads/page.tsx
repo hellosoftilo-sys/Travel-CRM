@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { ExternalLink, MessageSquare, Phone } from 'lucide-react';
 import { requireStaffSession } from '@/services/auth/getMe';
 import { getLeads } from '@/services/leads/leads.service';
 import { ManagementPageHeader } from '@/components/shared/ManagementPageHeader';
@@ -10,7 +9,7 @@ import { SearchFilter } from '@/components/shared/SearchFilter';
 import { SelectFilter } from '@/components/shared/SelectFilter';
 import { ClearFiltersButton } from '@/components/shared/ClearFiltersButton';
 import { TablePagination } from '@/components/shared/TablePagination';
-import { formatCurrency, formatDate } from '@/lib/utils';
+import { formatCurrency } from '@/lib/utils';
 import { SECTOR_CATALOG } from '@/config/brand.config';
 import { LeadSource, LeadStage, ServiceCategory } from '@/types/api';
 
@@ -105,15 +104,15 @@ export default async function DashboardLeadsPage({
         </Link>
       </ManagementPageHeader>
 
-      <Card className="overflow-hidden border-stone-200/90 shadow-2xs">
+      <Card className="overflow-hidden border-0 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
         <CardContent className="p-0">
-          {/* Clean Single-Row Search & Filter Toolbar */}
-          <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-stone-200 bg-stone-50/50 p-4">
+          {/* Clean Search & Filter Toolbar */}
+          <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-100 bg-white px-5 py-3.5">
             <div className="flex flex-1 flex-wrap items-center gap-2">
               <SearchFilter
                 paramName="search"
                 placeholder="Search name, phone, #code, destination..."
-                className="min-w-[210px] max-w-sm"
+                className="min-w-[220px] max-w-sm"
               />
               <SelectFilter
                 paramName="category"
@@ -143,25 +142,24 @@ export default async function DashboardLeadsPage({
               <ClearFiltersButton />
             </div>
 
-            <span className="text-xs font-medium text-stone-500 whitespace-nowrap">
-              {leadsRes.data.length} of <strong className="text-slate-800">{leadsRes.meta.total}</strong> files
+            <span className="text-xs font-medium text-slate-600 whitespace-nowrap tabular-nums">
+              {leadsRes.data.length} of <strong className="text-slate-900">{leadsRes.meta.total}</strong> files
             </span>
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm border-collapse">
-              <thead className="border-b border-stone-200 bg-stone-50/80 text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+            <table className="w-full border-collapse text-left text-sm">
+              <thead className="border-b border-slate-200 bg-slate-100/70 text-xs font-semibold text-slate-700">
                 <tr>
-                  <th className="py-3 pl-5 pr-3">Applicant</th>
-                  <th className="py-3 px-3">File ID & Source</th>
-                  <th className="py-3 px-3">Sector & Destination</th>
-                  <th className="py-3 px-3">Progress</th>
-                  <th className="py-3 px-3">Budget & Match</th>
-                  <th className="py-3 px-3">Stage & Owner</th>
-                  <th className="py-3 pl-3 pr-5 text-right">Action</th>
+                  <th className="py-3 pl-5 pr-3 font-semibold">Customer</th>
+                  <th className="py-3 px-3 font-semibold">Service &amp; Destination</th>
+                  <th className="py-3 px-3 font-semibold">Progress</th>
+                  <th className="py-3 px-3 font-semibold">Budget</th>
+                  <th className="py-3 px-3 font-semibold">Stage</th>
+                  <th className="py-3 pl-3 pr-5 text-right font-semibold">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-100 bg-white">
+              <tbody className="bg-white">
                 {leadsRes.data.map((lead) => {
                   const cat = lead.category ?? 'TOUR';
                   const sectorMeta = SECTOR_CATALOG[cat] ?? SECTOR_CATALOG.TOUR;
@@ -181,135 +179,76 @@ export default async function DashboardLeadsPage({
                   return (
                     <tr
                       key={lead.id}
-                      className="group hover:bg-stone-50/70 transition-colors align-middle"
+                      className="group border-b border-slate-200/80 odd:bg-white even:bg-slate-50/65 transition-colors hover:bg-[#edf7f1]/45 align-middle last:border-b-0"
                     >
-                      {/* 1. Applicant & Direct Contact */}
-                      <td className="py-4 pl-5 pr-3 min-w-[215px]">
-                        <Link
-                          href={`/dashboard/leads/${lead.id}`}
-                          className="block font-semibold text-slate-900 group-hover:text-teal-700 hover:underline truncate max-w-[220px]"
-                        >
-                          {lead.customerName}
-                        </Link>
-                        <div className="mt-1 flex items-center gap-1.5 text-xs text-stone-500 whitespace-nowrap">
-                          <span className="truncate max-w-[135px]">
-                            {lead.customerPhone || lead.customerEmail || 'No contact'}
-                          </span>
-                          {lead.customerPhone && (
-                            <span className="inline-flex items-center gap-1 shrink-0">
-                              <a
-                                href={`tel:${lead.customerPhone.replace(/\s+/g, '')}`}
-                                title="Call customer"
-                                className="inline-flex h-5 w-5 items-center justify-center rounded border border-stone-200 bg-white text-stone-600 hover:border-teal-600/40 hover:text-teal-700"
-                              >
-                                <Phone className="h-3 w-3" />
-                              </a>
-                              <a
-                                href={`https://wa.me/${lead.customerPhone.replace(/[^0-9]/g, '')}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                title="WhatsApp customer"
-                                className="inline-flex h-5 w-5 items-center justify-center rounded border border-stone-200 bg-white text-teal-700 hover:border-teal-600/40 hover:bg-teal-50"
-                              >
-                                <MessageSquare className="h-3 w-3" />
-                              </a>
-                            </span>
+                      {/* 1. Customer */}
+                      <td className="py-3.5 pl-5 pr-3 min-w-[220px]">
+                        <div className="flex items-center gap-2">
+                          <Link
+                            href={`/dashboard/leads/${lead.id}`}
+                            className="truncate max-w-[190px] font-semibold text-slate-900 group-hover:text-[#0A3A23]"
+                          >
+                            {lead.customerName}
+                          </Link>
+                          {lead.trackingCode && (
+                            <Link
+                              href={`/track-status?code=${lead.trackingCode}`}
+                              target="_blank"
+                              title="Open Public Client Tracker"
+                              className="font-mono text-xs text-slate-500 hover:text-[#0A3A23]"
+                            >
+                              #{lead.trackingCode}
+                            </Link>
                           )}
                         </div>
-                      </td>
-
-                      {/* 2. File Tracking ID & Source */}
-                      <td className="py-4 px-3 whitespace-nowrap">
-                        {lead.trackingCode ? (
-                          <Link
-                            href={`/track-status?code=${lead.trackingCode}`}
-                            target="_blank"
-                            title="Open Public Client Tracker"
-                            className="inline-flex items-center gap-1 rounded-md bg-stone-100 border border-stone-200 px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-700 hover:border-teal-600/40 hover:text-teal-800"
-                          >
-                            <span>#{lead.trackingCode}</span>
-                            <ExternalLink className="h-2.5 w-2.5 text-stone-400" />
-                          </Link>
-                        ) : (
-                          <span className="text-xs text-stone-400">—</span>
-                        )}
-                        <p className="mt-1 text-[10px] font-medium uppercase tracking-wide text-stone-400">
-                          {lead.source}
+                        <p className="mt-0.5 truncate max-w-[240px] text-xs text-slate-600">
+                          {lead.customerPhone || lead.customerEmail || 'No contact'}
                         </p>
                       </td>
 
-                      {/* 3. Sector & Destination */}
-                      <td className="py-4 px-3 max-w-[190px]">
-                        <span
-                          className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium whitespace-nowrap ${sectorMeta.badgeColor}`}
-                        >
+                      {/* 2. Service & Destination */}
+                      <td className="py-3.5 px-3 max-w-[220px]">
+                        <p className="text-sm font-medium text-slate-900 truncate">
                           {sectorMeta.shortLabel}
-                        </span>
+                        </p>
                         <p
                           title={lead.destination || 'TBD'}
-                          className="mt-1 text-slate-700 text-xs truncate"
+                          className="mt-0.5 truncate text-xs text-slate-600"
                         >
                           {lead.destination || 'TBD'}
                         </p>
                       </td>
 
-                      {/* 4. Progress */}
-                      <td className="py-4 px-3 w-[155px]">
-                        <div className="space-y-1">
-                          <div className="flex items-center justify-between text-[11px]">
-                            <span className="text-stone-600">
-                              Steps {doneMilestones}/{milestones.length}
-                            </span>
-                            <span className="font-semibold text-teal-700 tabular-nums">
-                              {milestonePct}%
-                            </span>
-                          </div>
-                          <div className="h-1.5 w-full rounded-full bg-stone-200/70 overflow-hidden">
-                            <div
-                              className="h-full rounded-full bg-teal-700 transition-all"
-                              style={{ width: `${milestonePct}%` }}
-                            />
-                          </div>
-                          <p className="text-[11px] text-stone-500">
-                            Docs <strong className="text-slate-700">{verifiedDocs}</strong>/{docs.length}
-                          </p>
+                      {/* 3. Progress */}
+                      <td className="py-3.5 px-3 w-[165px]">
+                        <p className="text-xs text-slate-700 whitespace-nowrap tabular-nums">
+                          {doneMilestones}/{milestones.length} steps · {verifiedDocs}/{docs.length} docs
+                        </p>
+                        <div className="mt-1.5 h-1.5 w-28 overflow-hidden rounded-full bg-slate-200/80">
+                          <div
+                            className="h-full rounded-full bg-[#0A3A23] transition-all"
+                            style={{ width: `${milestonePct}%` }}
+                          />
                         </div>
                       </td>
 
-                      {/* 5. Budget & Match */}
-                      <td className="py-4 px-3 whitespace-nowrap">
-                        <p className="font-semibold text-slate-900 text-xs tabular-nums">
-                          {formatCurrency(lead.budget)}
-                        </p>
-                        {lead.eligibilityStatus ? (
-                          <span className="mt-1 inline-block text-[11px] font-medium text-stone-500">
-                            {String(lead.eligibilityStatus).replace(/_/g, ' ')}
-                          </span>
-                        ) : lead.travelStartDate ? (
-                          <p className="mt-1 text-[11px] text-stone-400">
-                            {formatDate(lead.travelStartDate)}
-                          </p>
-                        ) : null}
+                      {/* 4. Budget */}
+                      <td className="py-3.5 px-3 whitespace-nowrap font-semibold text-slate-900 tabular-nums">
+                        {formatCurrency(lead.budget)}
                       </td>
 
-                      {/* 6. Stage & Counselor */}
-                      <td className="py-4 px-3 whitespace-nowrap">
+                      {/* 5. Stage */}
+                      <td className="py-3.5 px-3 whitespace-nowrap">
                         <StatusBadge status={lead.stage} />
-                        <p className="text-[11px] text-stone-500 mt-1 truncate max-w-[120px]">
-                          {lead.assignedTo?.name || 'Unassigned'}
-                        </p>
                       </td>
 
-                      {/* 7. Action */}
-                      <td className="py-4 pl-3 pr-5 text-right whitespace-nowrap">
-                        <Link href={`/dashboard/leads/${lead.id}`}>
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            className="whitespace-nowrap hover:border-teal-600/50 hover:text-teal-800"
-                          >
-                            Open →
-                          </Button>
+                      {/* 6. Action */}
+                      <td className="py-3.5 pl-3 pr-5 text-right whitespace-nowrap">
+                        <Link
+                          href={`/dashboard/leads/${lead.id}`}
+                          className="inline-flex items-center rounded-lg px-3 py-1.5 text-xs font-semibold text-[#0A3A23] transition-colors hover:bg-[#edf7f1]"
+                        >
+                          Open →
                         </Link>
                       </td>
                     </tr>
@@ -318,8 +257,8 @@ export default async function DashboardLeadsPage({
                 {leadsRes.data.length === 0 && (
                   <tr>
                     <td
-                      colSpan={7}
-                      className="py-12 text-center text-sm text-stone-500"
+                      colSpan={6}
+                      className="py-12 text-center text-sm text-slate-600"
                     >
                       No customer files matched your current filters.
                     </td>
@@ -329,7 +268,7 @@ export default async function DashboardLeadsPage({
             </table>
           </div>
 
-          <div className="px-4 pb-4">
+          <div className="px-5 pb-4">
             <TablePagination
               page={leadsRes.meta.page}
               limit={leadsRes.meta.limit}

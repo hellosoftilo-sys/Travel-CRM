@@ -55,13 +55,12 @@ import {
   X,
 } from 'lucide-react';
 
-const STAGES: LeadStage[] = [
+const FORWARD_STAGES: LeadStage[] = [
   'NEW',
   'QUALIFIED',
   'QUOTED',
   'FOLLOW_UP',
   'WON',
-  'LOST',
 ];
 
 const DOC_STATUS_CYCLE: DocumentItemStatus[] = [
@@ -77,6 +76,24 @@ const MILESTONE_STATUS_CYCLE: MilestoneItemStatus[] = [
   'DONE',
 ];
 
+const STAGE_LABELS: Record<LeadStage, string> = {
+  NEW: 'New',
+  QUALIFIED: 'Qualified',
+  QUOTED: 'Quoted',
+  FOLLOW_UP: 'Follow Up',
+  WON: 'Won',
+  LOST: 'Lost',
+};
+
+const SOURCE_LABELS: Record<string, string> = {
+  PHONE: 'Phone',
+  WEBSITE: 'Website',
+  MESSENGER: 'Messenger',
+  WHATSAPP: 'WhatsApp',
+  WALK_IN: 'Walk-In',
+  OTHER: 'Other',
+};
+
 export function LeadWorkspaceClient({
   lead,
   packages,
@@ -91,6 +108,7 @@ export function LeadWorkspaceClient({
   const router = useRouter();
   const brand = useBrand();
   const [isPending, startTransition] = useTransition();
+  const [renderedAtMs] = useState(() => Date.now());
   const [activeTab, setActiveTab] = useState<
     'ALL' | 'CHECKLISTS' | 'QUOTATIONS' | 'NOTES'
   >('CHECKLISTS');
@@ -137,31 +155,57 @@ export function LeadWorkspaceClient({
     ),
   );
 
-  // Quick Quotation state
+  // Quick Quotation state (auto-preselect linked Visa Service or Package if set on lead)
   const isOwner = userRole === 'OWNER_ADMIN';
   const isTourOrHajjLead = isPackageCategory(lead.category);
-  const defaultPkg = isTourOrHajjLead ? packages[0] : undefined;
+  const linkedVisaId =
+    typeof lead.metadata?.visaServiceId === 'string'
+      ? lead.metadata.visaServiceId
+      : '';
+  const linkedPackageId =
+    typeof lead.metadata?.packageId === 'string'
+      ? lead.metadata.packageId
+      : '';
+  const linkedVisa = linkedVisaId
+    ? visaServices.find((v) => v.id === linkedVisaId)
+    : undefined;
+  const linkedPkg = linkedPackageId
+    ? packages.find((p) => p.id === linkedPackageId)
+    : isTourOrHajjLead
+      ? packages[0]
+      : undefined;
+
+  const initialCatalogKey = linkedVisa
+    ? `visa:${linkedVisa.id}`
+    : linkedPkg
+      ? `pkg:${linkedPkg.id}`
+      : '';
+  const initialItemLabel = linkedVisa
+    ? `${linkedVisa.title}${linkedVisa.country?.name ? ` (${linkedVisa.country.name})` : ''}`
+    : linkedPkg
+      ? `${linkedPkg.title} (${linkedPkg.destination})`
+      : isTourOrHajjLead
+        ? `${lead.destination || 'Tour'} Package`
+        : `${lead.destination || 'Visa'} Consultancy & Processing`;
+  const initialUnitPrice = linkedVisa
+    ? Number(linkedVisa.agencyServiceFee || lead.budget || 20000)
+    : linkedPkg
+      ? Number(linkedPkg.basePrice || 20000)
+      : Number(lead.budget || 20000);
+
   const [selectedCatalogKey, setSelectedCatalogKey] = useState<string>(
-    defaultPkg ? `pkg:${defaultPkg.id}` : '',
+    initialCatalogKey,
   );
   const [selectedPkgId, setSelectedPkgId] = useState<string>(
-    defaultPkg?.id || '',
+    linkedPkg?.id || '',
   );
   const [allowCustomOverride, setAllowCustomOverride] = useState(false);
   const [quoteError, setQuoteError] = useState<string | null>(null);
-  const [itemLabel, setItemLabel] = useState<string>(
-    defaultPkg?.title ||
-      (isTourOrHajjLead
-        ? `${lead.destination || 'Tour'} Package`
-        : `${lead.destination || 'Visa'} Consultancy & Processing`),
-  );
+  const [itemLabel, setItemLabel] = useState<string>(initialItemLabel);
   const [qty, setQty] = useState<number>(lead.travelerCount || 1);
-  const [unitPrice, setUnitPrice] = useState<number>(
-    Number(defaultPkg?.basePrice || 20000),
-  );
+  const [unitPrice, setUnitPrice] = useState<number>(initialUnitPrice);
   const [discount, setDiscount] = useState<number>(0);
 
-  // Deterministic pricing guardrails (mirrors server calculation)
   const hasCatalogPrice =
     selectedCatalogKey.startsWith('pkg:') ||
     (selectedCatalogKey.startsWith('visa:') &&
@@ -194,7 +238,7 @@ export function LeadWorkspaceClient({
     startTransition(async () => {
       const res = await updateLeadStage(lead.id, stage);
       if (res.success) {
-        showToast(`✓ File stage updated to ${stage.replace(/_/g, ' ')}`);
+        showToast(`File stage updated to ${STAGE_LABELS[stage]}`);
       }
     });
   };
@@ -213,7 +257,7 @@ export function LeadWorkspaceClient({
         documentChecklist: updated,
       });
       if (res.success) {
-        showToast(`✓ "${current.title}" marked as ${nextStatus}`);
+        showToast(`"${current.title}" marked as ${nextStatus}`);
       }
     });
   };
@@ -249,7 +293,7 @@ export function LeadWorkspaceClient({
       });
       if (res.success) {
         showToast(
-          `✓ Milestone "${current.title}" set to ${nextStatus.replace(/_/g, ' ')} (Synced to /track-status)`,
+          `Milestone "${current.title}" updated to ${nextStatus.replace(/_/g, ' ')}`,
         );
       }
     });
@@ -264,13 +308,19 @@ export function LeadWorkspaceClient({
     handleSetMilestoneStatus(index, MILESTONE_STATUS_CYCLE[nextIdx]);
   };
 
+  const handleCompleteNextMilestone = () => {
+    const nextIndex = milestones.findIndex((m) => m.status !== 'DONE');
+    if (nextIndex === -1) return;
+    handleSetMilestoneStatus(nextIndex, 'DONE');
+  };
+
   const handleAddNote = (e: React.FormEvent) => {
     e.preventDefault();
     if (!noteText.trim()) return;
     startTransition(async () => {
       const res = await addLeadNote(lead.id, noteText.trim());
       setNoteText('');
-      if (res.success) showToast('✓ Consultation note saved');
+      if (res.success) showToast('Consultation note saved');
     });
   };
 
@@ -284,7 +334,7 @@ export function LeadWorkspaceClient({
       });
       setFollowUpDate('');
       setFollowUpNote('');
-      if (res.success) showToast('✓ Follow-up reminder scheduled');
+      if (res.success) showToast('Follow-up reminder scheduled');
     });
   };
 
@@ -389,11 +439,14 @@ export function LeadWorkspaceClient({
     const url = `${window.location.origin}/track-status?code=${lead.trackingCode}`;
     void navigator.clipboard.writeText(url);
     setCopiedTracker(true);
-    showToast(`✓ Client Tracking URL copied (#${lead.trackingCode})`);
+    showToast(`Client tracking link copied (#${lead.trackingCode})`);
     setTimeout(() => setCopiedTracker(false), 2500);
   };
 
+  // Derived states for instant scanning
   const doneMilestones = milestones.filter((m) => m.status === 'DONE').length;
+  const activeMilestone = milestones.find((m) => m.status === 'IN_PROGRESS');
+  const nextMilestone = milestones.find((m) => m.status !== 'DONE');
   const milestonePct =
     milestones.length > 0
       ? Math.round((doneMilestones / milestones.length) * 100)
@@ -401,23 +454,48 @@ export function LeadWorkspaceClient({
 
   const verifiedDocs = docs.filter((d) => d.status === 'VERIFIED').length;
   const receivedDocs = docs.filter((d) => d.status === 'RECEIVED').length;
+  const rejectedDocs = docs.filter((d) => d.status === 'REJECTED').length;
+  const pendingDocs = docs.filter((d) => d.status === 'PENDING').length;
   const docPct =
     docs.length > 0
       ? Math.round(((verifiedDocs + receivedDocs) / docs.length) * 100)
       : 0;
 
-  const currentStageIdx = STAGES.indexOf(lead.stage);
+  const quotations = lead.quotations || [];
+  const approvedQuote = quotations.find((q) => q.status === 'APPROVED');
+  const draftQuotes = quotations.filter((q) => q.status === 'DRAFT');
+  const latestQuote = approvedQuote || draftQuotes[0] || quotations[0];
+
+  const followUps = lead.followUpTasks || [];
+  const openTasks = followUps.filter((t) => t.status === 'OPEN');
+  const overdueTasks = openTasks.filter(
+    (t) => renderedAtMs > 0 && new Date(t.dueAt).getTime() < renderedAtMs,
+  );
+  const nextOpenTask = openTasks[0];
+  const notesCount = lead.notes?.length || 0;
+
+  const currentForwardIdx = FORWARD_STAGES.indexOf(lead.stage);
+
+  const eligibilityTone =
+    lead.eligibilityStatus === 'HIGH_MATCH'
+      ? 'bg-emerald-50 text-emerald-800'
+      : lead.eligibilityStatus === 'LOW_MATCH'
+        ? 'bg-rose-50 text-rose-800'
+        : 'bg-amber-50 text-amber-900';
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {/* Live Feedback Toast Banner */}
       {feedback && (
-        <div className="sticky top-18 z-20 flex items-center justify-between rounded-xl border border-teal-300 bg-teal-50 px-4 py-2.5 text-xs font-semibold text-teal-900 shadow-sm">
-          <span>{feedback}</span>
+        <div className="sticky top-18 z-20 flex items-center justify-between rounded-xl bg-[#0A3A23] px-4 py-3 text-sm font-medium text-white shadow-md">
+          <span className="flex items-center gap-2">
+            <Check className="h-4 w-4 text-[#F59E0B]" />
+            {feedback}
+          </span>
           <button
             type="button"
             onClick={() => setFeedback(null)}
-            className="text-teal-700 hover:text-teal-950"
+            className="text-emerald-200 hover:text-white"
             aria-label="Dismiss notification"
           >
             <X className="h-4 w-4" />
@@ -425,79 +503,60 @@ export function LeadWorkspaceClient({
         </div>
       )}
 
-      {/* Top Applicant Summary & Pipeline Control Bar */}
-      <Card className="p-5 space-y-4 border-stone-200/90">
-        <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
-          <div className="space-y-2 min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <span
-                className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${sectorMeta.badgeColor}`}
-              >
-                {sectorMeta.label}
-              </span>
-              <StatusBadge status={lead.stage} />
-              {lead.eligibilityStatus && (
-                <span className="rounded-full border border-stone-200 bg-[#FAF9F6] px-2.5 py-0.5 text-xs font-semibold text-stone-700">
-                  {String(lead.eligibilityStatus).replace(/_/g, ' ')}
-                </span>
-              )}
+      {/* 1. Unified File Overview & State-at-a-Glance Card */}
+      <Card className="border-0 bg-white p-5 sm:p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-5">
+        {/* Top Header: Customer Name, Badges & Contact Actions */}
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+          <div className="space-y-2.5 min-w-0">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h1 className="text-2xl sm:text-[26px] font-bold tracking-tight text-slate-900">
+                {lead.customerName}
+              </h1>
               {lead.trackingCode && (
-                <span className="rounded-lg border border-stone-200 bg-[#FAF9F6] px-2 py-0.5 font-mono text-xs font-bold text-teal-800">
+                <span className="rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-xs font-bold text-[#0A3A23]">
                   #{lead.trackingCode}
                 </span>
               )}
+              <StatusBadge status={lead.stage} />
             </div>
 
-            {/* Single-line Key Facts (Zero duplication) */}
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-stone-600">
-              <span className="inline-flex items-center gap-1">
-                <MapPin className="h-3.5 w-3.5 text-stone-400" />
-                <strong className="text-slate-900">{lead.destination || 'TBD'}</strong>
+            <div className="flex flex-wrap items-center gap-2">
+              <span
+                className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${sectorMeta.badgeColor}`}
+              >
+                {sectorMeta.label}
               </span>
-              <span className="inline-flex items-center gap-1">
-                <Wallet className="h-3.5 w-3.5 text-stone-400" />
-                Budget <strong className="text-slate-900 tabular-nums">{formatCurrency(lead.budget)}</strong>
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <Users className="h-3.5 w-3.5 text-stone-400" />
-                <strong className="text-slate-900">{lead.travelerCount || 1} Pax</strong>
-              </span>
-              {lead.travelStartDate && (
-                <span className="inline-flex items-center gap-1">
-                  <Calendar className="h-3.5 w-3.5 text-stone-400" />
-                  <strong className="text-slate-900">{formatDate(lead.travelStartDate)}</strong>
+              {lead.eligibilityStatus && (
+                <span
+                  className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${eligibilityTone}`}
+                >
+                  {String(lead.eligibilityStatus).replace(/_/g, ' ')}
                 </span>
               )}
-              <span>
-                Counselor: <strong className="text-slate-800">{lead.assignedTo?.name || 'Unassigned'}</strong>
+              <span className="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
+                Source: {SOURCE_LABELS[lead.source] || lead.source}
               </span>
             </div>
-
-            {lead.requirements && (
-              <p className="border-l-2 border-teal-600 pl-3 text-xs text-stone-600 max-w-2xl">
-                {lead.requirements}
-              </p>
-            )}
           </div>
 
-          {/* Clean Inline Action Bar (No nested boxes) */}
+          {/* Direct Contact & Tracker Actions */}
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             {lead.customerPhone && (
               <>
                 <a
                   href={`tel:${lead.customerPhone.replace(/\s+/g, '')}`}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-stone-50 transition"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-3.5 py-2 text-xs font-semibold text-slate-800 transition hover:bg-slate-200/80"
                 >
-                  <Phone className="h-3.5 w-3.5 text-stone-500" />
+                  <Phone className="h-3.5 w-3.5 text-slate-600" />
                   {lead.customerPhone}
                 </a>
                 <a
                   href={`https://wa.me/${lead.customerPhone.replace(/[^0-9]/g, '')}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-teal-200 bg-teal-50/70 px-3 py-1.5 text-xs font-semibold text-teal-900 hover:bg-teal-100 transition"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#edf7f1] px-3.5 py-2 text-xs font-semibold text-[#0A3A23] transition hover:bg-[#dceee3]"
                 >
-                  <MessageSquare className="h-3.5 w-3.5 text-teal-700" />
+                  <MessageSquare className="h-3.5 w-3.5" />
                   WhatsApp
                 </a>
               </>
@@ -508,16 +567,16 @@ export function LeadWorkspaceClient({
                 <button
                   type="button"
                   onClick={handleCopyTrackerLink}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-stone-50 transition"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-3.5 py-2 text-xs font-semibold text-slate-800 transition hover:bg-slate-200/80"
                 >
                   {copiedTracker ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-teal-700" />
+                      <Check className="h-3.5 w-3.5 text-[#0A3A23]" />
                       Copied
                     </>
                   ) : (
                     <>
-                      <Copy className="h-3.5 w-3.5 text-stone-500" />
+                      <Copy className="h-3.5 w-3.5 text-slate-600" />
                       Copy Tracker
                     </>
                   )}
@@ -525,7 +584,7 @@ export function LeadWorkspaceClient({
                 <Link
                   href={`/track-status?code=${lead.trackingCode}`}
                   target="_blank"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-teal-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-teal-800 transition"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#0A3A23] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#062416]"
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
                   Live Tracker
@@ -535,59 +594,224 @@ export function LeadWorkspaceClient({
           </div>
         </div>
 
-        {/* Sleek Segmented Pipeline Stage Stepper */}
-        <div className="pt-3 border-t border-stone-100">
-          <div className="grid grid-cols-2 sm:grid-cols-6 gap-1 rounded-xl border border-stone-200 bg-[#FAF9F6] p-1">
-            {STAGES.map((st, idx) => {
+        {/* File State At-A-Glance: 4 Instant Summary Tiles */}
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {/* State 1: Pipeline Stage */}
+          <div className="rounded-xl bg-slate-50/90 p-3.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-slate-600">
+                File Pipeline Stage
+              </span>
+              <span className="text-xs font-bold text-[#0A3A23]">
+                {lead.stage === 'LOST'
+                  ? 'Closed'
+                  : `${Math.max(1, currentForwardIdx + 1)} of ${FORWARD_STAGES.length}`}
+              </span>
+            </div>
+            <p className="mt-1.5 text-base font-bold text-slate-900">
+              {STAGE_LABELS[lead.stage]}
+            </p>
+            <p className="mt-1 text-xs text-slate-600 truncate">
+              Counselor: <strong className="text-slate-800">{lead.assignedTo?.name || 'Unassigned'}</strong>
+            </p>
+          </div>
+
+          {/* State 2: Processing Milestones */}
+          <button
+            type="button"
+            onClick={() => setActiveTab('CHECKLISTS')}
+            className="rounded-xl bg-slate-50/90 p-3.5 text-left transition hover:bg-[#edf7f1]/70"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-slate-600">
+                Processing Steps
+              </span>
+              <span className="text-xs font-bold text-[#0A3A23] tabular-nums">
+                {milestonePct}%
+              </span>
+            </div>
+            <p className="mt-1.5 text-base font-bold text-slate-900 tabular-nums">
+              {doneMilestones} / {milestones.length} Done
+            </p>
+            <p className="mt-1 text-xs text-slate-600 truncate">
+              {activeMilestone
+                ? `Active: ${activeMilestone.title}`
+                : nextMilestone
+                  ? `Next: ${nextMilestone.title}`
+                  : 'All steps completed'}
+            </p>
+          </button>
+
+          {/* State 3: Documents */}
+          <button
+            type="button"
+            onClick={() => setActiveTab('CHECKLISTS')}
+            className="rounded-xl bg-slate-50/90 p-3.5 text-left transition hover:bg-[#edf7f1]/70"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-slate-600">
+                Document Verification
+              </span>
+              <span className="text-xs font-bold text-[#0A3A23] tabular-nums">
+                {docPct}%
+              </span>
+            </div>
+            <p className="mt-1.5 text-base font-bold text-slate-900 tabular-nums">
+              {verifiedDocs} Verified · {pendingDocs} Pending
+            </p>
+            <p className="mt-1 text-xs text-slate-600 truncate">
+              {rejectedDocs > 0 ? (
+                <span className="font-semibold text-rose-700">
+                  {rejectedDocs} Rejected — needs attention
+                </span>
+              ) : receivedDocs > 0 ? (
+                `${receivedDocs} Received awaiting review`
+              ) : docs.length === verifiedDocs && docs.length > 0 ? (
+                'All documents verified'
+              ) : (
+                `${docs.length} total checklist items`
+              )}
+            </p>
+          </button>
+
+          {/* State 4: Quotes & Follow-Ups */}
+          <button
+            type="button"
+            onClick={() =>
+              setActiveTab(overdueTasks.length > 0 ? 'NOTES' : 'QUOTATIONS')
+            }
+            className="rounded-xl bg-slate-50/90 p-3.5 text-left transition hover:bg-[#edf7f1]/70"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-slate-600">
+                Quotes &amp; Reminders
+              </span>
+              <span className="text-xs font-semibold text-slate-600">
+                {notesCount} Notes
+              </span>
+            </div>
+            <p className="mt-1.5 text-base font-bold text-slate-900 truncate">
+              {approvedQuote
+                ? `Approved · ${formatCurrency(approvedQuote.grandTotal, approvedQuote.currency)}`
+                : draftQuotes.length > 0
+                  ? `${draftQuotes.length} Draft Quote`
+                  : 'No Quote Yet'}
+            </p>
+            <p className="mt-1 text-xs truncate">
+              {overdueTasks.length > 0 ? (
+                <span className="font-semibold text-rose-700">
+                  {overdueTasks.length} Overdue Follow-Up
+                </span>
+              ) : openTasks.length > 0 ? (
+                <span className="text-amber-800 font-medium">
+                  {openTasks.length} Open Reminder
+                  {nextOpenTask ? ` · ${formatDate(nextOpenTask.dueAt)}` : ''}
+                </span>
+              ) : latestQuote?.status === 'APPROVED' ? (
+                <span className="text-[#0A3A23] font-medium">
+                  PDF ready · No open reminders
+                </span>
+              ) : (
+                <span className="text-slate-600">No open reminders</span>
+              )}
+            </p>
+          </button>
+        </div>
+
+        {/* Clean Key Trip & Requirement Details */}
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-xl bg-[#FAF9F6] px-4 py-3 text-xs text-slate-700">
+          <span className="inline-flex items-center gap-1.5">
+            <MapPin className="h-3.5 w-3.5 text-slate-500" />
+            Destination: <strong className="text-slate-900">{lead.destination || 'TBD'}</strong>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <Wallet className="h-3.5 w-3.5 text-slate-500" />
+            Budget: <strong className="text-slate-900 tabular-nums">{formatCurrency(lead.budget)}</strong>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <Users className="h-3.5 w-3.5 text-slate-500" />
+            Travelers: <strong className="text-slate-900">{lead.travelerCount || 1} Pax</strong>
+          </span>
+          {lead.travelStartDate && (
+            <span className="inline-flex items-center gap-1.5">
+              <Calendar className="h-3.5 w-3.5 text-slate-500" />
+              Travel Date: <strong className="text-slate-900">{formatDate(lead.travelStartDate)}</strong>
+            </span>
+          )}
+          {lead.customerEmail && (
+            <span>
+              Email: <strong className="text-slate-900">{lead.customerEmail}</strong>
+            </span>
+          )}
+          {lead.requirements && (
+            <span className="w-full border-t border-slate-200/70 pt-2 text-xs text-slate-700">
+              <strong className="text-slate-900">Requirements:</strong> {lead.requirements}
+            </span>
+          )}
+        </div>
+
+        {/* Pipeline Stage Stepper (Forward Track + Separate Lost Control) */}
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div className="grid flex-1 grid-cols-2 gap-1.5 rounded-xl bg-slate-100/90 p-1 sm:grid-cols-5">
+            {FORWARD_STAGES.map((st, idx) => {
               const isCurrent = lead.stage === st;
               const isPassed =
-                lead.stage !== 'LOST' &&
-                st !== 'LOST' &&
-                currentStageIdx > idx;
+                lead.stage !== 'LOST' && currentForwardIdx > idx;
               return (
                 <button
                   key={st}
                   type="button"
                   disabled={isPending}
                   onClick={() => handleStageChange(st)}
-                  className={`flex items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-semibold transition-all ${
+                  className={`flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold transition-all ${
                     isCurrent
-                      ? st === 'LOST'
-                        ? 'bg-rose-600 text-white shadow-2xs'
-                        : 'bg-teal-700 text-white shadow-2xs'
+                      ? 'bg-[#0A3A23] text-white shadow-xs'
                       : isPassed
-                        ? 'bg-white text-teal-800 hover:bg-teal-50'
-                        : 'text-stone-500 hover:bg-white/70 hover:text-slate-800'
+                        ? 'bg-white text-[#0A3A23] hover:bg-[#edf7f1]'
+                        : 'text-slate-600 hover:bg-white/80 hover:text-slate-900'
                   }`}
                 >
-                  <span className="text-[11px]">
+                  <span>
                     {isCurrent ? '●' : isPassed ? '✓' : `${idx + 1}.`}
                   </span>
-                  <span>{st.replace(/_/g, ' ')}</span>
+                  <span>{STAGE_LABELS[st]}</span>
                 </button>
               );
             })}
           </div>
+
+          <button
+            type="button"
+            disabled={isPending}
+            onClick={() => handleStageChange('LOST')}
+            className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition-all shrink-0 ${
+              lead.stage === 'LOST'
+                ? 'bg-rose-600 text-white shadow-xs'
+                : 'bg-rose-50 text-rose-700 hover:bg-rose-100'
+            }`}
+          >
+            {lead.stage === 'LOST' ? '● Closed / Lost' : 'Mark Lost'}
+          </button>
         </div>
       </Card>
 
-      {/* Focused Workspace Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
-        <div className="flex flex-wrap gap-1.5">
+      {/* 2. Workspace Section Tabs */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap gap-2">
           {[
             {
               id: 'CHECKLISTS',
-              label: `Milestones & Docs (${doneMilestones}/${milestones.length} • ${verifiedDocs + receivedDocs}/${docs.length})`,
+              label: `Milestones & Docs (${doneMilestones}/${milestones.length} · ${verifiedDocs}/${docs.length})`,
               Icon: ClipboardCheck,
             },
             {
               id: 'QUOTATIONS',
-              label: `Quotations (${lead.quotations?.length || 0})`,
+              label: `Quotations (${quotations.length})`,
               Icon: FileText,
             },
             {
               id: 'NOTES',
-              label: `Notes & Reminders (${(lead.notes?.length || 0) + (lead.followUpTasks?.length || 0)})`,
+              label: `Notes & Reminders (${notesCount + followUps.length})`,
               Icon: StickyNote,
             },
           ].map(({ id, label, Icon }) => (
@@ -599,13 +823,13 @@ export function LeadWorkspaceClient({
                   id as 'ALL' | 'CHECKLISTS' | 'QUOTATIONS' | 'NOTES',
                 )
               }
-              className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition ${
+              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition ${
                 activeTab === id
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'bg-white border border-stone-200 text-stone-600 hover:bg-stone-100'
+                  ? 'bg-[#0A3A23] text-white shadow-xs'
+                  : 'bg-white text-slate-700 shadow-2xs hover:bg-slate-50'
               }`}
             >
-              <Icon className="h-3.5 w-3.5" />
+              <Icon className="h-4 w-4" />
               {label}
             </button>
           ))}
@@ -616,13 +840,13 @@ export function LeadWorkspaceClient({
           onClick={() =>
             setActiveTab(activeTab === 'ALL' ? 'CHECKLISTS' : 'ALL')
           }
-          className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition ${
+          className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
             activeTab === 'ALL'
-              ? 'bg-teal-50 border border-teal-200 text-teal-800'
-              : 'text-stone-500 hover:text-slate-800'
+              ? 'bg-[#edf7f1] text-[#0A3A23]'
+              : 'bg-white text-slate-600 shadow-2xs hover:text-slate-900'
           }`}
         >
-          <Layers className="h-3.5 w-3.5" />
+          <Layers className="h-4 w-4" />
           {activeTab === 'ALL' ? 'Showing All Panels' : 'View All Panels'}
         </button>
       </div>
@@ -630,27 +854,43 @@ export function LeadWorkspaceClient({
       {/* SECTION 1: Automated Application Milestones & Document Checklist */}
       {(activeTab === 'ALL' || activeTab === 'CHECKLISTS') &&
         (milestones.length > 0 || docs.length > 0) && (
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {/* Application Milestones (Synced with Public /track-status) */}
-            <Card>
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            {/* Application Milestones */}
+            <Card className="border-0 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
               <CardHeader className="pb-3">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <CardTitle className="flex items-center gap-2 text-base">
-                      <Rocket className="h-4 w-4 text-teal-700" />
+                      <Rocket className="h-4 w-4 text-[#0A3A23]" />
                       Processing Milestones
                     </CardTitle>
-                    <p className="text-xs text-stone-500 mt-0.5">
-                      {doneMilestones} of {milestones.length} completed ({milestonePct}%)
+                    <p className="mt-0.5 text-xs text-slate-600">
+                      {doneMilestones} done ·{' '}
+                      {milestones.filter((m) => m.status === 'IN_PROGRESS').length}{' '}
+                      active ·{' '}
+                      {milestones.filter((m) => m.status === 'PENDING').length}{' '}
+                      pending
                     </p>
                   </div>
-                  <span className="rounded-full bg-teal-50 border border-teal-200 px-2.5 py-0.5 text-xs font-bold text-teal-800 tabular-nums">
-                    {milestonePct}%
-                  </span>
+                  <div className="flex items-center gap-2">
+                    {nextMilestone && (
+                      <button
+                        type="button"
+                        disabled={isPending}
+                        onClick={handleCompleteNextMilestone}
+                        className="rounded-lg bg-[#edf7f1] px-2.5 py-1 text-xs font-semibold text-[#0A3A23] transition hover:bg-[#dceee3] disabled:opacity-50"
+                      >
+                        Complete Next Step ✓
+                      </button>
+                    )}
+                    <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-[#0A3A23] tabular-nums">
+                      {milestonePct}%
+                    </span>
+                  </div>
                 </div>
-                <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-stone-100">
+                <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
                   <div
-                    className="h-full rounded-full bg-teal-700 transition-all"
+                    className="h-full rounded-full bg-[#0A3A23] transition-all"
                     style={{ width: `${milestonePct}%` }}
                   />
                 </div>
@@ -659,25 +899,27 @@ export function LeadWorkspaceClient({
                 {milestones.map((m, idx) => (
                   <div
                     key={m.key || idx}
-                    className={`flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-xs transition-all ${
+                    className={`flex flex-col justify-between gap-2.5 rounded-xl px-3.5 py-2.5 text-xs transition sm:flex-row sm:items-center ${
                       m.status === 'DONE'
-                        ? 'border-teal-200/80 bg-teal-50/40'
-                        : 'border-stone-200 bg-white'
+                        ? 'bg-[#edf7f1]/70'
+                        : m.status === 'IN_PROGRESS'
+                          ? 'bg-amber-50/75'
+                          : 'bg-slate-50/90'
                     }`}
                   >
                     <button
                       type="button"
                       disabled={isPending}
                       onClick={() => handleToggleMilestoneStatus(idx)}
-                      className="flex items-center gap-2.5 text-left font-medium text-slate-900 hover:text-teal-700"
+                      className="flex items-center gap-2.5 text-left font-medium text-slate-900 hover:text-[#0A3A23]"
                     >
                       <span
-                        className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${
+                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
                           m.status === 'DONE'
-                            ? 'bg-teal-700 text-white'
+                            ? 'bg-[#0A3A23] text-white'
                             : m.status === 'IN_PROGRESS'
-                              ? 'bg-slate-900 text-white'
-                              : 'bg-stone-200 text-stone-700'
+                              ? 'bg-[#D9822B] text-white'
+                              : 'bg-white text-slate-700 shadow-2xs'
                         }`}
                       >
                         {m.status === 'DONE' ? '✓' : idx + 1}
@@ -685,8 +927,7 @@ export function LeadWorkspaceClient({
                       <span>{m.title || `Step ${idx + 1}`}</span>
                     </button>
 
-                    {/* Quiet Segmented Selector */}
-                    <div className="inline-flex items-center rounded-lg border border-stone-200 bg-[#FAF9F6] p-0.5 self-end sm:self-center shrink-0">
+                    <div className="inline-flex items-center rounded-lg bg-white p-0.5 shadow-2xs self-end sm:self-center shrink-0">
                       {MILESTONE_STATUS_CYCLE.map((st) => {
                         const active = m.status === st;
                         return (
@@ -695,17 +936,21 @@ export function LeadWorkspaceClient({
                             type="button"
                             disabled={isPending}
                             onClick={() => handleSetMilestoneStatus(idx, st)}
-                            className={`rounded-md px-2 py-1 text-[10px] font-semibold transition ${
+                            className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${
                               active
                                 ? st === 'DONE'
-                                  ? 'bg-teal-700 text-white shadow-2xs'
+                                  ? 'bg-[#0A3A23] text-white'
                                   : st === 'IN_PROGRESS'
-                                    ? 'bg-slate-900 text-white shadow-2xs'
-                                    : 'bg-white text-slate-800 shadow-2xs'
-                                : 'text-stone-400 hover:text-slate-700'
+                                    ? 'bg-[#D9822B] text-white'
+                                    : 'bg-slate-200 text-slate-900'
+                                : 'text-slate-600 hover:text-slate-950'
                             }`}
                           >
-                            {st === 'IN_PROGRESS' ? 'ACTIVE' : st}
+                            {st === 'IN_PROGRESS'
+                              ? 'Active'
+                              : st === 'DONE'
+                                ? 'Done'
+                                : 'Pending'}
                           </button>
                         );
                       })}
@@ -716,25 +961,27 @@ export function LeadWorkspaceClient({
             </Card>
 
             {/* Document Verification Checklist */}
-            <Card>
+            <Card className="border-0 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
               <CardHeader className="pb-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <CardTitle className="flex items-center gap-2 text-base">
-                      <ClipboardCheck className="h-4 w-4 text-teal-700" />
+                      <ClipboardCheck className="h-4 w-4 text-[#0A3A23]" />
                       Document Checklist
                     </CardTitle>
-                    <p className="text-xs text-stone-500 mt-0.5">
-                      {verifiedDocs} verified, {receivedDocs} received of {docs.length} docs
+                    <p className="mt-0.5 text-xs text-slate-600">
+                      {verifiedDocs} verified · {receivedDocs} received ·{' '}
+                      {pendingDocs} pending
+                      {rejectedDocs > 0 ? ` · ${rejectedDocs} rejected` : ''}
                     </p>
                   </div>
-                  <span className="rounded-full bg-teal-50 border border-teal-200 px-2.5 py-0.5 text-xs font-bold text-teal-800 tabular-nums">
+                  <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-[#0A3A23] tabular-nums">
                     {docPct}%
                   </span>
                 </div>
-                <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-stone-100">
+                <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
                   <div
-                    className="h-full rounded-full bg-teal-700 transition-all"
+                    className="h-full rounded-full bg-[#0A3A23] transition-all"
                     style={{ width: `${docPct}%` }}
                   />
                 </div>
@@ -743,23 +990,26 @@ export function LeadWorkspaceClient({
                 {docs.map((doc, idx) => (
                   <div
                     key={doc.key || idx}
-                    className={`flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-xs transition ${
+                    className={`flex flex-col justify-between gap-2.5 rounded-xl px-3.5 py-2.5 text-xs transition sm:flex-row sm:items-center ${
                       doc.status === 'VERIFIED'
-                        ? 'border-teal-200/80 bg-teal-50/40'
-                        : 'border-stone-200 bg-white'
+                        ? 'bg-[#edf7f1]/70'
+                        : doc.status === 'REJECTED'
+                          ? 'bg-rose-50/80'
+                          : doc.status === 'RECEIVED'
+                            ? 'bg-amber-50/70'
+                            : 'bg-slate-50/90'
                     }`}
                   >
                     <button
                       type="button"
                       disabled={isPending}
                       onClick={() => handleToggleDocStatus(idx)}
-                      className="font-medium text-slate-800 text-left hover:text-teal-700"
+                      className="text-left font-medium text-slate-900 hover:text-[#0A3A23]"
                     >
                       {idx + 1}. {doc.title || `Document ${idx + 1}`}
                     </button>
 
-                    {/* Quiet Segmented Selector */}
-                    <div className="inline-flex items-center rounded-lg border border-stone-200 bg-[#FAF9F6] p-0.5 self-end sm:self-center shrink-0">
+                    <div className="inline-flex items-center rounded-lg bg-white p-0.5 shadow-2xs self-end sm:self-center shrink-0">
                       {DOC_STATUS_CYCLE.map((st) => {
                         const active = doc.status === st;
                         return (
@@ -768,19 +1018,25 @@ export function LeadWorkspaceClient({
                             type="button"
                             disabled={isPending}
                             onClick={() => handleSetDocStatus(idx, st)}
-                            className={`rounded-md px-2 py-1 text-[10px] font-semibold transition ${
+                            className={`rounded-md px-2 py-1 text-xs font-semibold transition ${
                               active
                                 ? st === 'VERIFIED'
-                                  ? 'bg-teal-700 text-white shadow-2xs'
+                                  ? 'bg-[#0A3A23] text-white'
                                   : st === 'RECEIVED'
-                                    ? 'bg-slate-800 text-white shadow-2xs'
+                                    ? 'bg-[#D9822B] text-white'
                                     : st === 'REJECTED'
-                                      ? 'bg-rose-600 text-white shadow-2xs'
-                                      : 'bg-white text-slate-800 shadow-2xs'
-                                : 'text-stone-400 hover:text-slate-700'
+                                      ? 'bg-rose-600 text-white'
+                                      : 'bg-slate-200 text-slate-900'
+                                : 'text-slate-600 hover:text-slate-950'
                             }`}
                           >
-                            {st}
+                            {st === 'VERIFIED'
+                              ? 'Verified'
+                              : st === 'RECEIVED'
+                                ? 'Received'
+                                : st === 'REJECTED'
+                                  ? 'Rejected'
+                                  : 'Pending'}
                           </button>
                         );
                       })}
@@ -794,17 +1050,17 @@ export function LeadWorkspaceClient({
 
       {/* SECTION 2: Quotations Builder & History */}
       {(activeTab === 'ALL' || activeTab === 'QUOTATIONS') && (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           {/* Deterministic Quotation Builder */}
-          <Card>
+          <Card className="border-0 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
             <CardHeader>
               <div className="flex items-center justify-between gap-2">
                 <CardTitle className="flex items-center gap-2 text-base">
-                  <FileText className="h-4 w-4 text-teal-700" />
+                  <FileText className="h-4 w-4 text-[#0A3A23]" />
                   Quick Quotation Builder
                 </CardTitle>
                 {hasCatalogPrice && (
-                  <span className="inline-flex items-center gap-1 rounded-full border border-teal-200 bg-teal-50 px-2.5 py-0.5 text-[11px] font-semibold text-teal-800">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#edf7f1] px-2.5 py-0.5 text-xs font-semibold text-[#0A3A23]">
                     <Lock className="h-3 w-3" />
                     Catalog Rate
                   </span>
@@ -818,7 +1074,7 @@ export function LeadWorkspaceClient({
                   <select
                     value={selectedCatalogKey}
                     onChange={(e) => handlePackageSelect(e.target.value)}
-                    className="flex h-10 w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/15"
+                    className="flex h-10 w-full rounded-xl border border-slate-200 bg-slate-50/90 px-3 py-2 text-sm text-slate-900 focus:border-[#0A3A23] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0A3A23]/20"
                   >
                     <option value="">-- Custom Line Item (Manual Rate) --</option>
                     {packages.length > 0 && (
@@ -880,15 +1136,15 @@ export function LeadWorkspaceClient({
                           onClick={() =>
                             setAllowCustomOverride((prev) => !prev)
                           }
-                          className="inline-flex items-center gap-1 text-[10px] font-semibold text-teal-700 hover:underline"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#0A3A23] hover:underline"
                         >
                           {allowCustomOverride ? (
                             <>
-                              <Lock className="h-2.5 w-2.5" /> Lock
+                              <Lock className="h-3 w-3" /> Lock
                             </>
                           ) : (
                             <>
-                              <Unlock className="h-2.5 w-2.5" /> Edit
+                              <Unlock className="h-3 w-3" /> Edit
                             </>
                           )}
                         </button>
@@ -904,7 +1160,7 @@ export function LeadWorkspaceClient({
                       }
                       className={
                         isPriceLocked
-                          ? 'bg-[#FAF9F6] text-stone-700 cursor-not-allowed'
+                          ? 'bg-slate-100 text-slate-700 cursor-not-allowed'
                           : ''
                       }
                       required
@@ -924,9 +1180,8 @@ export function LeadWorkspaceClient({
                   </div>
                 </div>
 
-                {/* Live Server-Matched Summary Box */}
-                <div className="rounded-xl bg-[#FAF9F6] border border-stone-200/80 p-3.5 space-y-1.5 text-xs">
-                  <div className="flex items-center justify-between text-stone-600">
+                <div className="rounded-xl bg-slate-50/90 p-3.5 space-y-1.5 text-xs">
+                  <div className="flex items-center justify-between text-slate-700">
                     <span>
                       Subtotal ({safeQty} × {formatCurrency(safeUnitPrice, brand.defaultCurrency)})
                     </span>
@@ -935,7 +1190,7 @@ export function LeadWorkspaceClient({
                     </span>
                   </div>
                   {clampedDiscount > 0 && (
-                    <div className="flex items-center justify-between text-teal-800">
+                    <div className="flex items-center justify-between text-[#0A3A23]">
                       <span>Discount Applied</span>
                       <span className="tabular-nums font-medium">
                         - {formatCurrency(clampedDiscount, brand.defaultCurrency)}
@@ -943,14 +1198,14 @@ export function LeadWorkspaceClient({
                     </div>
                   )}
                   {taxRate > 0 && (
-                    <div className="flex items-center justify-between text-stone-600">
+                    <div className="flex items-center justify-between text-slate-700">
                       <span>Tax / VAT ({taxRate}%)</span>
                       <span className="tabular-nums font-medium">
                         + {formatCurrency(estimatedTax, brand.defaultCurrency)}
                       </span>
                     </div>
                   )}
-                  <div className="flex items-center justify-between border-t border-stone-200 pt-2 text-sm">
+                  <div className="flex items-center justify-between border-t border-slate-200 pt-2 text-sm">
                     <span className="font-semibold text-slate-800">
                       Final Total (Matches PDF)
                     </span>
@@ -960,10 +1215,9 @@ export function LeadWorkspaceClient({
                   </div>
                 </div>
 
-                {/* Over-Budget Guardrail Warning */}
                 {exceedsBudget && (
-                  <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50/70 px-3 py-2 text-xs text-amber-900">
-                    <AlertTriangle className="h-4 w-4 text-amber-700 shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-2 rounded-xl bg-amber-50/90 px-3 py-2.5 text-xs text-amber-950">
+                    <AlertTriangle className="h-4 w-4 text-[#D9822B] shrink-0 mt-0.5" />
                     <span>
                       Quote total ({formatCurrency(estimatedGrandTotal, brand.defaultCurrency)}) exceeds customer budget ({formatCurrency(leadBudgetNum, brand.defaultCurrency)}) by{' '}
                       <strong>
@@ -973,9 +1227,8 @@ export function LeadWorkspaceClient({
                   </div>
                 )}
 
-                {/* Validation Guardrail */}
                 {(quoteError || isDiscountTooHigh) && (
-                  <p className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700">
+                  <p className="rounded-xl bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700">
                     {quoteError ||
                       `Discount cannot exceed subtotal (${formatCurrency(rawSubtotal, brand.defaultCurrency)}).`}
                   </p>
@@ -1017,33 +1270,33 @@ export function LeadWorkspaceClient({
             </CardContent>
           </Card>
 
-          {/* Existing Quotations List with 1-Click Actions */}
-          <Card>
+          {/* Existing Quotations List */}
+          <Card className="border-0 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <FileText className="h-4 w-4 text-stone-500" />
-                Quotation History ({lead.quotations?.length || 0})
+                <FileText className="h-4 w-4 text-slate-600" />
+                Quotation History ({quotations.length})
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-2.5">
-              {lead.quotations && lead.quotations.length > 0 ? (
-                lead.quotations.map((q) => (
+              {quotations.length > 0 ? (
+                quotations.map((q) => (
                   <div
                     key={q.id}
-                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-stone-200 p-3.5 text-sm hover:bg-[#FAF9F6]"
+                    className="flex flex-col justify-between gap-3 rounded-xl bg-slate-50/90 p-3.5 text-sm transition hover:bg-slate-100/80 sm:flex-row sm:items-center"
                   >
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="font-semibold text-slate-900">
                           Rev #{q.revision}
                         </span>
-                        <span className="text-stone-300">•</span>
+                        <span className="text-slate-400">•</span>
                         <span className="font-bold text-slate-900 tabular-nums">
                           {formatCurrency(q.grandTotal, q.currency)}
                         </span>
                         <StatusBadge status={q.status} />
                       </div>
-                      <p className="mt-1 text-xs text-stone-600 truncate">
+                      <p className="mt-1 text-xs text-slate-600 truncate">
                         {q.items?.[0]?.label || 'Custom Quote'} •{' '}
                         {formatDate(q.createdAt)}
                       </p>
@@ -1084,7 +1337,7 @@ export function LeadWorkspaceClient({
                   </div>
                 ))
               ) : (
-                <div className="rounded-xl border border-dashed border-stone-200 p-8 text-center text-xs text-stone-500">
+                <div className="rounded-xl bg-slate-50/90 p-8 text-center text-sm text-slate-600">
                   No quotations issued for this customer yet. Create a quotation on the left to generate an official price proposal.
                 </div>
               )}
@@ -1095,12 +1348,12 @@ export function LeadWorkspaceClient({
 
       {/* SECTION 3: Notes & Manual Follow-Up Tasks */}
       {(activeTab === 'ALL' || activeTab === 'NOTES') && (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <Card>
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+          <Card className="border-0 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <StickyNote className="h-4 w-4 text-teal-700" />
-                Staff Consultation Notes ({lead.notes?.length || 0})
+                <StickyNote className="h-4 w-4 text-[#0A3A23]" />
+                Staff Consultation Notes ({notesCount})
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -1115,30 +1368,30 @@ export function LeadWorkspaceClient({
                 </Button>
               </form>
 
-              <div className="space-y-2.5 max-h-60 overflow-y-auto">
+              <div className="space-y-2.5 max-h-64 overflow-y-auto">
                 {lead.notes?.map((note) => (
                   <div
                     key={note.id}
-                    className="rounded-xl bg-[#FAF9F6] p-3 text-sm border border-stone-200/80"
+                    className="rounded-xl bg-slate-50/90 p-3.5 text-sm"
                   >
                     <p className="text-slate-800">{note.content}</p>
-                    <p className="mt-1 text-xs text-stone-400">
+                    <p className="mt-1 text-xs text-slate-600">
                       {note.actor?.name || 'Staff'} • {formatDate(note.createdAt)}
                     </p>
                   </div>
                 ))}
-                {(!lead.notes || lead.notes.length === 0) && (
-                  <p className="text-xs text-stone-400">No notes recorded yet.</p>
+                {notesCount === 0 && (
+                  <p className="text-sm text-slate-600">No notes recorded yet.</p>
                 )}
               </div>
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="border-0 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <Clock className="h-4 w-4 text-teal-700" />
-                Manual Follow-Up Reminders ({lead.followUpTasks?.length || 0})
+                <Clock className="h-4 w-4 text-[#0A3A23]" />
+                Manual Follow-Up Reminders ({followUps.length})
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -1163,46 +1416,57 @@ export function LeadWorkspaceClient({
                 </Button>
               </form>
 
-              <div className="space-y-2 max-h-60 overflow-y-auto">
-                {lead.followUpTasks?.map((task) => (
-                  <div
-                    key={task.id}
-                    className="flex items-center justify-between rounded-xl border border-stone-200 p-3 text-sm"
-                  >
-                    <div>
-                      <p className="font-medium text-slate-900">{task.note}</p>
-                      <p className="text-xs text-stone-500">
-                        Due: {formatDate(task.dueAt)}
-                      </p>
+              <div className="space-y-2 max-h-64 overflow-y-auto">
+                {followUps.map((task) => {
+                  const isTaskOverdue =
+                    task.status === 'OPEN' &&
+                    renderedAtMs > 0 &&
+                    new Date(task.dueAt).getTime() < renderedAtMs;
+                  return (
+                    <div
+                      key={task.id}
+                      className={`flex items-center justify-between gap-3 rounded-xl p-3.5 text-sm ${
+                        isTaskOverdue ? 'bg-rose-50/80' : 'bg-slate-50/90'
+                      }`}
+                    >
+                      <div>
+                        <p className="font-medium text-slate-900">{task.note}</p>
+                        <p className="text-xs text-slate-600">
+                          Due:{' '}
+                          <strong className={isTaskOverdue ? 'text-rose-700' : 'text-slate-800'}>
+                            {formatDate(task.dueAt)}
+                          </strong>
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <StatusBadge status={task.status} />
+                        {task.status === 'OPEN' && (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            disabled={isPending}
+                            onClick={() =>
+                              startTransition(async () => {
+                                const res = await updateFollowUpTaskStatus(
+                                  task.id,
+                                  'DONE',
+                                  lead.id,
+                                );
+                                if (res.success) {
+                                  showToast('Follow-up task marked as DONE');
+                                }
+                              })
+                            }
+                          >
+                            Mark Done
+                          </Button>
+                        )}
+                      </div>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <StatusBadge status={task.status} />
-                      {task.status === 'OPEN' && (
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          disabled={isPending}
-                          onClick={() =>
-                            startTransition(async () => {
-                              const res = await updateFollowUpTaskStatus(
-                                task.id,
-                                'DONE',
-                                lead.id,
-                              );
-                              if (res.success) {
-                                showToast('✓ Follow-up task marked as DONE');
-                              }
-                            })
-                          }
-                        >
-                          Mark Done
-                        </Button>
-                      )}
-                    </div>
-                  </div>
-                ))}
-                {(!lead.followUpTasks || lead.followUpTasks.length === 0) && (
-                  <p className="text-xs text-stone-400">
+                  );
+                })}
+                {followUps.length === 0 && (
+                  <p className="text-sm text-slate-600">
                     No follow-up tasks scheduled.
                   </p>
                 )}

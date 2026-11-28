@@ -1,4 +1,6 @@
 import { requireStaffSession } from '@/services/auth/getMe';
+import { getPackages } from '@/services/packages/packages.service';
+import { getAdminVisaServicesAction } from '@/services/visa/visa.service';
 import { ManagementPageHeader } from '@/components/shared/ManagementPageHeader';
 import { CreateLeadForm } from '@/components/module/leads/CreateLeadForm';
 
@@ -6,15 +8,26 @@ export const instant = false;
 
 export default async function CreateLeadPage() {
   await requireStaffSession();
+
+  const [visaServicesRes, packagesRes] = await Promise.all([
+    getAdminVisaServicesAction({ limit: 100 }),
+    getPackages({ limit: 100, isArchived: false }),
+  ]);
+
+  const visaServices = (visaServicesRes?.data || []).filter(
+    (svc) => svc.publicationStatus !== 'ARCHIVED',
+  );
+  const packages = packagesRes?.data || [];
+
   return (
-    <div>
+    <div className="space-y-4">
       <ManagementPageHeader
         title="Record Customer Inquiry"
-        description="Enter inquiry details received from WhatsApp, Messenger, phone, or walk-in."
+        description="Choose the Visa Service or Tour Package the customer inquired about — country, sector, fee, and checklist load automatically."
         actionLabel="← Back to Leads"
         actionHref="/dashboard/leads"
       />
-      <CreateLeadForm />
+      <CreateLeadForm visaServices={visaServices} packages={packages} />
     </div>
   );
 }
