@@ -152,6 +152,7 @@ export async function submitVisaInquiry(payload: {
   revalidatePath('/dashboard/leads');
   revalidatePath('/dashboard/leads/create');
   revalidatePath('/visa-services', 'layout');
+  revalidatePath('/');
   updateTag('visa-catalog');
 
   return {
@@ -242,6 +243,7 @@ export async function createAdminCountry(payload: {
   revalidatePath('/dashboard/visa-immigration');
   revalidatePath('/dashboard/visa-immigration/countries');
   revalidatePath('/visa-services');
+  revalidatePath('/');
   return {
     success: true,
     message: 'Destination country created',
@@ -297,6 +299,7 @@ export async function archiveAdminCountry(
   revalidatePath('/dashboard/visa-immigration');
   revalidatePath('/dashboard/visa-immigration/countries');
   revalidatePath('/visa-services');
+  revalidatePath('/');
   return { success: true, message: 'Country soft-archived' };
 }
 
@@ -384,6 +387,7 @@ export async function createAdminVisaService(payload: {
   revalidatePath('/dashboard/visa-immigration/services');
   revalidatePath('/dashboard/leads/create');
   revalidatePath('/visa-services', 'layout');
+  revalidatePath('/');
   updateTag('visa-catalog');
   return {
     success: true,
@@ -441,6 +445,7 @@ export async function updateAdminVisaService(
   revalidatePath(`/dashboard/visa-immigration/services/${id}`);
   revalidatePath('/dashboard/leads/create');
   revalidatePath('/visa-services', 'layout');
+  revalidatePath('/');
   updateTag('visa-catalog');
   return { success: true, message: 'Visa service updated' };
 }
@@ -460,6 +465,7 @@ export async function archiveAdminVisaService(
   revalidatePath('/dashboard/visa-immigration/services');
   revalidatePath('/dashboard/leads/create');
   revalidatePath('/visa-services', 'layout');
+  revalidatePath('/');
   updateTag('visa-catalog');
   return { success: true, message: 'Visa service soft-archived' };
 }

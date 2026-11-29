@@ -179,7 +179,21 @@ export function Footer() {
           <p>
             © {brandConfig.establishedYear} {brand.legalName}. All rights reserved.
           </p>
-          <p>Transparent Consultancy • Zero Hidden Charges • 24/7 Online File Tracking</p>
+          <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center">
+            <span>Transparent Consultancy • Zero Hidden Charges</span>
+            <span className="hidden text-slate-600 sm:inline">•</span>
+            <span>
+              Developed by{' '}
+              <a
+                href="https://softilo.io"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#F7D29E] underline-offset-4 transition hover:text-white hover:underline"
+              >
+                softilo.io
+              </a>
+            </span>
+          </p>
         </div>
       </div>
     </footer>
