@@ -144,7 +144,7 @@ export default async function VisaServiceDetailPage({
                   </p>
                 </div>
                 <div>
-                  <span className="text-xs text-gray-500">Agency Consultancy Fee</span>
+                  <span className="text-xs text-gray-500">Total Cost</span>
                   <p className="mt-1 text-sm font-bold text-[#0A3A23] tabular-nums">
                     {service.agencyServiceFee
                       ? `${service.currency} ${Number(service.agencyServiceFee).toLocaleString()}`

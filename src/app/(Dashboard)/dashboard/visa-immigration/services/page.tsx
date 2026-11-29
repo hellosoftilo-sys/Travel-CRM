@@ -112,7 +112,7 @@ export default async function AdminVisaServicesListPage({
               <th className="px-4 py-3">Publication</th>
               <th className="px-4 py-3">Agency Availability</th>
               <th className="px-4 py-3">Quota</th>
-              <th className="px-4 py-3">Fee & Docs</th>
+              <th className="px-4 py-3">Total Cost &amp; Docs</th>
               <th className="px-4 py-3 text-right">Actions</th>
             </tr>
           </thead>

@@ -79,6 +79,7 @@ export async function recordLeadPayment(
   leadId: string,
   payload: {
     quotationId?: string;
+    totalCost?: number;
     amount: number;
     method: PaymentMethod;
     reference?: string;

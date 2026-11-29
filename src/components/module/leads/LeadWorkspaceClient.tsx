@@ -289,21 +289,30 @@ export function LeadWorkspaceClient({
   const payments = lead.payments || [];
   const confirmedPayments = payments.filter((p) => p.status === 'CONFIRMED');
   const approvedQuote = quotations.find((q) => q.status === 'APPROVED');
-  const draftQuotes = quotations.filter((q) => q.status === 'DRAFT');
-  const latestQuote = approvedQuote || draftQuotes[0] || quotations[0];
   const totalBilled = Number(
     lead.financialSummary?.totalBilled ?? approvedQuote?.grandTotal ?? 0,
   );
+  const catalogTotalCost = lead.visaService?.agencyServiceFee
+    ? Number(lead.visaService.agencyServiceFee) *
+      Math.max(1, Number(lead.travelerCount || 1))
+    : Number(lead.budget || 0);
+  const effectiveTotalCost =
+    totalBilled > 0 ? totalBilled : Math.max(0, catalogTotalCost);
   const totalPaid = Number(
     lead.financialSummary?.totalPaid ??
       confirmedPayments.reduce((sum, p) => sum + Number(p.amount || 0), 0),
   );
-  const remainingDue = Math.max(
+  const effectiveDue = Math.max(
     0,
-    Number(lead.financialSummary?.dueAmount ?? totalBilled - totalPaid),
+    totalBilled > 0
+      ? Number(lead.financialSummary?.dueAmount ?? totalBilled - totalPaid)
+      : effectiveTotalCost - totalPaid,
   );
   const billingCurrency =
-    lead.financialSummary?.currency || approvedQuote?.currency || 'BDT';
+    lead.financialSummary?.currency ||
+    approvedQuote?.currency ||
+    lead.visaService?.currency ||
+    'BDT';
 
   const followUps = lead.followUpTasks || [];
   const openTasks = followUps.filter((t) => t.status === 'OPEN');
@@ -513,7 +522,7 @@ export function LeadWorkspaceClient({
             </p>
           </button>
 
-          {/* State 4: Billing, Due & Follow-Ups */}
+          {/* State 4: Payments, Due & Follow-Ups */}
           <button
             type="button"
             onClick={() =>
@@ -523,29 +532,29 @@ export function LeadWorkspaceClient({
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-semibold text-slate-600">
-                Billing &amp; Due
+                Payments &amp; Due
               </span>
               <span className="text-xs font-semibold text-slate-600">
                 {confirmedPayments.length} Paid
               </span>
             </div>
             <p className="mt-1.5 text-base font-bold text-slate-900 truncate tabular-nums">
-              {totalBilled > 0
-                ? remainingDue > 0
-                  ? `Due ${formatCurrency(remainingDue, billingCurrency)}`
+              {effectiveTotalCost > 0
+                ? effectiveDue > 0
+                  ? `Due ${formatCurrency(effectiveDue, billingCurrency)}`
                   : `Settled · ${formatCurrency(totalPaid, billingCurrency)}`
-                : draftQuotes.length > 0
-                  ? `${draftQuotes.length} Draft Bill`
-                  : 'No Bill Yet'}
+                : totalPaid > 0
+                  ? `Paid ${formatCurrency(totalPaid, billingCurrency)}`
+                  : 'Set Cost on Payment'}
             </p>
             <p className="mt-1 text-xs truncate">
               {overdueTasks.length > 0 ? (
                 <span className="font-semibold text-rose-700">
                   {overdueTasks.length} Overdue Follow-Up
                 </span>
-              ) : totalBilled > 0 ? (
+              ) : effectiveTotalCost > 0 ? (
                 <span className="text-[#0A3A23] font-medium tabular-nums">
-                  Bill {formatCurrency(totalBilled, billingCurrency)} · Paid{' '}
+                  Cost {formatCurrency(effectiveTotalCost, billingCurrency)} · Paid{' '}
                   {formatCurrency(totalPaid, billingCurrency)}
                 </span>
               ) : openTasks.length > 0 ? (
@@ -553,12 +562,10 @@ export function LeadWorkspaceClient({
                   {openTasks.length} Open Reminder
                   {nextOpenTask ? ` · ${formatDate(nextOpenTask.dueAt)}` : ''}
                 </span>
-              ) : latestQuote?.status === 'APPROVED' ? (
-                <span className="text-[#0A3A23] font-medium">
-                  Bill ready · Click to record payment
-                </span>
               ) : (
-                <span className="text-slate-600">{notesCount} Notes · Set bill</span>
+                <span className="text-slate-600">
+                  {notesCount} Notes · Click to take payment
+                </span>
               )}
             </p>
           </button>
@@ -653,9 +660,11 @@ export function LeadWorkspaceClient({
             {
               id: 'QUOTATIONS',
               label:
-                totalBilled > 0
-                  ? `Billing & Payments (${remainingDue > 0 ? `Due ${formatCurrency(remainingDue, billingCurrency)}` : 'Paid ✓'})`
-                  : `Billing & Payments (${quotations.length})`,
+                effectiveTotalCost > 0
+                  ? `Payments & Invoices (${effectiveDue > 0 ? `Due ${formatCurrency(effectiveDue, billingCurrency)}` : 'Paid ✓'})`
+                  : confirmedPayments.length > 0
+                    ? `Payments & Invoices (${confirmedPayments.length})`
+                    : 'Payments & Invoices',
               Icon: FileText,
             },
             {

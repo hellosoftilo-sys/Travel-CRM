@@ -11,8 +11,6 @@ import {
   Globe2,
   ListChecks,
   Plus,
-  ShieldCheck,
-  Sparkles,
   Trash2,
 } from 'lucide-react';
 import {
@@ -231,15 +229,7 @@ export default function VisaServiceForm({ countries, initialData }: VisaServiceF
         </div>
       )}
 
-      {/* Soft Compliance Banner */}
-      <div className="flex items-start gap-3 rounded-2xl bg-amber-50/80 px-5 py-4 text-sm leading-relaxed text-amber-950">
-        <ShieldCheck className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#D9822B]" />
-        <p>
-          <strong className="font-semibold text-amber-950">Compliance Notice:</strong> Never
-          advertise guaranteed visas, guaranteed work permits, or guaranteed embassy approvals.
-          Clearly distinguish agency service availability from official government visa decisions.
-        </p>
-      </div>
+
 
       {/* Section 1: Core Service Identity */}
       <section className={sectionCardClass}>
@@ -251,9 +241,7 @@ export default function VisaServiceForm({ countries, initialData }: VisaServiceF
             <h2 className="text-base font-bold text-slate-900">
               Service Classification & Identity
             </h2>
-            <p className="text-sm text-slate-600">
-              Select the target country, visa category, and public listing title
-            </p>
+          
           </div>
         </div>
 
@@ -370,16 +358,12 @@ export default function VisaServiceForm({ countries, initialData }: VisaServiceF
       {/* Section 2: Publication & Availability */}
       <section className={sectionCardClass}>
         <div className="mb-5 flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-[#D9822B]">
-            <Sparkles className="h-4.5 w-4.5" />
-          </div>
+
           <div>
             <h2 className="text-base font-bold text-slate-900">
               Publication, Availability & Priority
             </h2>
-            <p className="text-sm text-slate-600">
-              Control public visibility, inquiry intake state, and display order
-            </p>
+
           </div>
         </div>
 
@@ -753,7 +737,7 @@ export default function VisaServiceForm({ countries, initialData }: VisaServiceF
             </div>
 
             <div>
-              <label className={labelClass}>Agency Consultancy Fee</label>
+              <label className={labelClass}>Total Cost</label>
               <input
                 type="number"
                 min={0}
