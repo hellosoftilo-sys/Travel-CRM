@@ -16,11 +16,15 @@ const NAV_LINKS = [
   { label: 'Free Eligibility Check', href: '/contact', exact: false },
 ];
 
-export function Navbar() {
+export function Navbar({ hasPackages = false }: { hasPackages?: boolean }) {
   const pathname = usePathname();
   const brand = useBrand();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const visibleNavLinks = hasPackages
+    ? NAV_LINKS
+    : NAV_LINKS.filter((item) => item.href !== '/packages');
 
   const cleanPhone = brand.phone.replace(/\s+/g, '');
 
@@ -82,7 +86,7 @@ export function Navbar() {
           </div>
 
           <nav className="hidden items-center gap-0.5 lg:flex xl:gap-1.5">
-            {NAV_LINKS.map((item) => {
+            {visibleNavLinks.map((item) => {
               const active = isRouteActive(item.href, item.exact);
               return (
                 <Link
@@ -152,7 +156,7 @@ export function Navbar() {
             </div>
 
             <div className="flex-1 space-y-1.5 overflow-y-auto p-4">
-              {NAV_LINKS.map((item) => {
+              {visibleNavLinks.map((item) => {
                 const active = isRouteActive(item.href, item.exact);
                 return (
                   <Link

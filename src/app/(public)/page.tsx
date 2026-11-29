@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { getPackages } from '@/services/packages/packages.service';
+import { getActivePublicPackages } from '@/services/packages/packages.service';
 import { getPublicCountriesAction } from '@/services/visa/visa.service';
 import { getLiveBrandInfo } from '@/services/settings/settings.service';
 import {
@@ -15,7 +15,6 @@ import { FeaturesSection } from '@/components/module/Home/FeaturesSection';
 import { PackagePreviewCard } from '@/components/common/PackagePreviewCard';
 import { CountryCoverageBadge } from '@/components/module/visa/VisaStatusBadges';
 import { Button } from '@/components/ui/button';
-import { isPackageCategory } from '@/config/brand.config';
 import { Country } from '@/types/api';
 
 export const instant = false;
@@ -32,14 +31,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function PublicHomePage() {
-  const [packagesRes, countriesRes] = await Promise.all([
-    getPackages({ limit: 12, isArchived: false }),
+  const [activePackages, countriesRes] = await Promise.all([
+    getActivePublicPackages(),
     getPublicCountriesAction({ limit: 6 }),
   ]);
 
-  const packages = (packagesRes?.data || [])
-    .filter((pkg) => !pkg.isArchived && isPackageCategory(pkg.category))
-    .slice(0, 6);
+  const packages = activePackages.slice(0, 6);
   const countries = countriesRes?.data || [];
 
   return (
@@ -60,43 +57,29 @@ export default async function PublicHomePage() {
       <HeroSection />
 
       {/* Featured Tour & Hajj Packages */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <span className="inline-block rounded-full bg-[#FEF3E2] px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-[#BF6F1E]">
-              Curated Journeys
-            </span>
-            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#0A3A23] sm:text-3xl">
-              Featured Tour &amp; Hajj Packages
-            </h2>
+      {packages.length > 0 && (
+        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+          <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <span className="inline-block rounded-full bg-[#FEF3E2] px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-[#BF6F1E]">
+                Curated Journeys
+              </span>
+              <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#0A3A23] sm:text-3xl">
+                Featured Tour &amp; Hajj Packages
+              </h2>
+            </div>
+            <Link href="/packages">
+              <Button variant="outline">View All Packages →</Button>
+            </Link>
           </div>
-          <Link href="/packages">
-            <Button variant="outline">View All Packages →</Button>
-          </Link>
-        </div>
 
-        {packages.length > 0 ? (
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {packages.map((pkg) => (
               <PackagePreviewCard key={pkg.id} pkg={pkg} />
             ))}
           </div>
-        ) : (
-          <div className="rounded-2xl border border-dashed border-[#0A3A23]/25 bg-white p-12 text-center">
-            <h3 className="text-lg font-bold text-[#0A3A23]">
-              Packages Are Being Updated
-            </h3>
-            <p className="mt-1 text-sm text-gray-500">
-              Need a custom holiday, Hajj, or visa quote right now? Request one directly.
-            </p>
-            <Link href="/contact" className="mt-4 inline-block">
-              <Button variant="gold" size="sm">
-                Request Custom Quote →
-              </Button>
-            </Link>
-          </div>
-        )}
-      </section>
+        </section>
+      )}
 
       {/* Popular Visa & Immigration Destinations Preview */}
       {countries.length > 0 && (

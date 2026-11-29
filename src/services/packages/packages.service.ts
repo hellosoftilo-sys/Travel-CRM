@@ -1,6 +1,8 @@
 'use server';
 
+import { cache } from 'react';
 import { revalidatePath, updateTag } from 'next/cache';
+import { isPackageCategory } from '@/config/brand.config';
 import { serverFetch } from '@/lib/serverFetch';
 import {
   PaginatedResponse,
@@ -65,6 +67,17 @@ export async function getPackages(params?: {
   };
 }
 
+const getActivePublicPackagesCached = cache(async (): Promise<TourPackage[]> => {
+  const res = await getPackages({ limit: 12, isArchived: false });
+  return (res?.data || []).filter(
+    (pkg) => !pkg.isArchived && isPackageCategory(pkg.category),
+  );
+});
+
+export async function getActivePublicPackages(): Promise<TourPackage[]> {
+  return getActivePublicPackagesCached();
+}
+
 export async function getSinglePackage(
   id: string,
 ): Promise<TourPackage | null> {
@@ -105,6 +118,7 @@ function revalidatePackageRoutes(id?: string): void {
     revalidatePath(`/packages/${id}`);
     revalidatePath(`/dashboard/packages/${id}/edit`);
   }
+  revalidatePath('/', 'layout');
   revalidatePath('/');
   revalidatePath('/sitemap.xml');
   updateTag('visa-catalog');

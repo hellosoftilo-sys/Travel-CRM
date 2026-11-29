@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { getActivePublicPackages } from '@/services/packages/packages.service';
 import { getLiveBrandInfo } from '@/services/settings/settings.service';
 import {
   buildTravelAgencyJsonLd,
@@ -27,14 +28,18 @@ export default async function PublicLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const brand = await getLiveBrandInfo();
+  const [brand, activePackages] = await Promise.all([
+    getLiveBrandInfo(),
+    getActivePublicPackages(),
+  ]);
+  const hasPackages = activePackages.length > 0;
 
   return (
     <BrandProvider brand={brand}>
       <JsonLd data={buildTravelAgencyJsonLd(brand)} />
       <JsonLd data={buildWebSiteJsonLd(brand)} />
       <div className="flex min-h-screen flex-col">
-        <Navbar />
+        <Navbar hasPackages={hasPackages} />
         <main className="flex-1">{children}</main>
         <Footer />
         <FloatingHelpWidget />
