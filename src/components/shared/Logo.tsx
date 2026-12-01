@@ -43,19 +43,53 @@ export function Logo({
   return (
     <Link
       href={href}
-      className={cn('flex items-center gap-3 group', className)}
+      className={cn('flex items-center gap-2.5 sm:gap-3 group shrink-0', className)}
     >
+      <span
+        className={cn(
+          'relative aspect-square shrink-0 overflow-hidden rounded-xl bg-white p-0.5 transition-transform duration-300 group-hover:scale-105',
+          boxSizes,
+          isDarkSurface
+            ? 'shadow-sm ring-1 ring-white/25'
+            : 'shadow-2xs ring-1 ring-[#0A3A23]/12',
+        )}
+      >
+        {isLocalAsset ? (
+          <Image
+            src={logoSrc}
+            alt={`${brand.agencyName} Logo`}
+            width={160}
+            height={160}
+            priority
+            className="h-full w-full object-contain"
+          />
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={logoSrc}
+            alt={`${brand.agencyName} Logo`}
+            className="h-full w-full object-contain"
+          />
+        )}
+      </span>
+
       <div className="flex flex-col">
         <div className="flex items-baseline gap-1">
           <span
             className={cn(
-              'font-extrabold text-xl sm:text-2xl tracking-tight font-serif',
+              'font-extrabold tracking-tight font-serif',
+              titleSizes,
               isDarkSurface ? 'text-white' : 'text-[#0A3A23]',
             )}
           >
             Daily
           </span>
-          <span className="font-extrabold text-xl sm:text-2xl text-[#D9822B] tracking-tight font-serif">
+          <span
+            className={cn(
+              'font-extrabold text-[#D9822B] tracking-tight font-serif',
+              titleSizes,
+            )}
+          >
             Fly
           </span>
         </div>
@@ -69,7 +103,8 @@ export function Logo({
         </span>
         <span
           className={cn(
-            'text-[9px] font-medium italic hidden sm:block',
+            'text-[9px] font-medium italic',
+            showTagline ? 'block' : 'hidden sm:block',
             isDarkSurface ? 'text-[#F7D29E]' : 'text-[#D9822B]',
           )}
         >

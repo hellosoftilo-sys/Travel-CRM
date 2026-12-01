@@ -17,6 +17,9 @@ import { Input, Label } from '@/components/ui/input';
 const ORIGIN_AIRPORTS = ['Dhaka (DAC)', 'Chittagong (CGP)'] as const;
 
 const PARTNER_AIRLINES = [
+  
+  'US-Bangla Airlines',
+  'Biman Bangladesh Airlines',
   'Emirates',
   'Qatar Airways',
   'Saudia',
@@ -31,13 +34,11 @@ const PARTNER_AIRLINES = [
   'KLM',
   'Lufthansa',
   'PIA (Pakistan International)',
-  'Biman Bangladesh Airlines',
   'IndiGo',
   'Air Arabia',
   'flynas',
   'Gulf Air',
   'SriLankan Airlines',
-  'US-Bangla Airlines',
   'Air India',
 ] as const;
 
