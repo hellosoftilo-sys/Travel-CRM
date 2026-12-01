@@ -49,7 +49,7 @@ export async function generateMetadata({
       country.shortIntro ||
       `Explore verified visa categories, document checklists, and immigration consultancy services for ${country.name} with ${brand.agencyName}.`,
     path: `/visa-services/${country.slug}`,
-    ogImage: '/images/visa-hero-bg.jpg',
+    ogImage: country.coverImageUrl?.trim() || '/images/visa-hero-bg.jpg',
     siteName: brand.agencyName,
     keywords: [
       `${country.name} Visa Bangladesh`,
@@ -94,37 +94,51 @@ export default async function CountryVisaDetailPage({
         </div>
 
         {/* Country Header */}
-        <div className="rounded-2xl border border-gray-200/80 bg-white p-8 shadow-xs">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div className="flex items-center gap-4">
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#0A3A23]/15 bg-[#edf7f1] text-base font-extrabold uppercase text-[#0A3A23]">
-                {country.isoCode || country.name.slice(0, 2)}
-              </span>
-              <div>
-                <div className="flex items-center gap-3">
-                  <h1 className="text-3xl font-extrabold tracking-tight text-[#0A3A23]">
-                    {country.name}
-                  </h1>
-                  <span className="rounded-lg border border-gray-200 bg-[#F9FAFB] px-2 py-0.5 font-mono text-xs text-gray-600">
-                    {country.isoCode}
-                  </span>
-                </div>
-                {country.shortIntro && (
-                  <p className="mt-2 text-base text-gray-600">{country.shortIntro}</p>
-                )}
-              </div>
-            </div>
-            <CountryCoverageBadge status={country.coverageStatus} />
-          </div>
-
-          {country.detailedDescription && (
-            <div className="mt-6 whitespace-pre-line border-t border-gray-100 pt-6 text-sm leading-relaxed text-gray-700">
-              {country.detailedDescription}
+        <div className="overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-xs">
+          {country.coverImageUrl && (
+            <div className="relative h-52 w-full overflow-hidden bg-[#062416] sm:h-64">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={country.coverImageUrl}
+                alt={`${country.name} destination cover`}
+                className="h-full w-full object-cover"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#062416]/65 via-transparent to-transparent" />
             </div>
           )}
 
-          <div className="mt-6 rounded-xl border border-[#F7D29E] bg-[#FEF3E2] p-4 text-xs text-[#BF6F1E]">
-            <strong>Transparency &amp; Compliance Note:</strong> Our agency provides document verification, application preparation, and procedural guidance for {country.name}. Agency coverage status reflects our internal service capacity and does not represent embassy quota availability or guaranteed approval.
+          <div className="p-8">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#0A3A23]/15 bg-[#edf7f1] text-base font-extrabold uppercase text-[#0A3A23]">
+                  {country.flagEmoji || country.isoCode || country.name.slice(0, 2)}
+                </span>
+                <div>
+                  <div className="flex items-center gap-3">
+                    <h1 className="text-3xl font-extrabold tracking-tight text-[#0A3A23]">
+                      {country.name}
+                    </h1>
+                    <span className="rounded-lg border border-gray-200 bg-[#F9FAFB] px-2 py-0.5 font-mono text-xs text-gray-600">
+                      {country.isoCode}
+                    </span>
+                  </div>
+                  {country.shortIntro && (
+                    <p className="mt-2 text-base text-gray-600">{country.shortIntro}</p>
+                  )}
+                </div>
+              </div>
+              <CountryCoverageBadge status={country.coverageStatus} />
+            </div>
+
+            {country.detailedDescription && (
+              <div className="mt-6 whitespace-pre-line border-t border-gray-100 pt-6 text-sm leading-relaxed text-gray-700">
+                {country.detailedDescription}
+              </div>
+            )}
+
+            <div className="mt-6 rounded-xl border border-[#F7D29E] bg-[#FEF3E2] p-4 text-xs text-[#BF6F1E]">
+              <strong>Transparency &amp; Compliance Note:</strong> Our agency provides document verification, application preparation, and procedural guidance for {country.name}. Agency coverage status reflects our internal service capacity and does not represent embassy quota availability or guaranteed approval.
+            </div>
           </div>
         </div>
 

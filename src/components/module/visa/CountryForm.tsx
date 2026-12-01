@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Country, CountryCoverageStatus } from '@/types/api';
 import { createCountryAction, updateCountryAction } from '@/services/visa/visa.service';
+import { ImageDropzoneField } from '@/components/shared/ImageDropzoneField';
 
 interface CountryFormProps {
   initialData?: Country;
@@ -12,6 +13,7 @@ interface CountryFormProps {
 export default function CountryForm({ initialData }: CountryFormProps) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [uploadingImage, setUploadingImage] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const [formData, setFormData] = useState({
@@ -19,6 +21,7 @@ export default function CountryForm({ initialData }: CountryFormProps) {
     isoCode: initialData?.isoCode || '',
     slug: initialData?.slug || '',
     flagEmoji: initialData?.flagEmoji || '',
+    coverImageUrl: initialData?.coverImageUrl || '',
     shortIntro: initialData?.shortIntro || '',
     detailedDescription: initialData?.detailedDescription || '',
     coverageStatus: (initialData?.coverageStatus || 'ACTIVE') as CountryCoverageStatus,
@@ -178,6 +181,14 @@ export default function CountryForm({ initialData }: CountryFormProps) {
         </label>
       </div>
 
+      <ImageDropzoneField
+        value={formData.coverImageUrl}
+        onChange={(nextUrl) =>
+          setFormData((prev) => ({ ...prev, coverImageUrl: nextUrl }))
+        }
+        onUploadingChange={setUploadingImage}
+      />
+
       <div>
         <label className="mb-1 block text-sm font-medium text-slate-700">Short Introduction</label>
         <input
@@ -239,10 +250,16 @@ export default function CountryForm({ initialData }: CountryFormProps) {
         </button>
         <button
           type="submit"
-          disabled={loading}
+          disabled={loading || uploadingImage}
           className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
         >
-          {loading ? 'Saving...' : initialData ? 'Update Country' : 'Create Country'}
+          {uploadingImage
+            ? 'Uploading Photo...'
+            : loading
+              ? 'Saving...'
+              : initialData
+                ? 'Update Country'
+                : 'Create Country'}
         </button>
       </div>
     </form>

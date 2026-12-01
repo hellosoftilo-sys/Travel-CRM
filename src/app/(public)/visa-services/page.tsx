@@ -23,10 +23,7 @@ import {
   buildPageMetadata,
 } from '@/lib/seo';
 import { VisaServiceCard } from '@/components/module/visa/VisaServiceCard';
-import {
-  CountryCoverageBadge,
-  VisaCategoryBadge,
-} from '@/components/module/visa/VisaStatusBadges';
+import { CountryDestinationCard } from '@/components/module/visa/CountryDestinationCard';
 import SearchFilter from '@/components/shared/SearchFilter';
 import SelectFilter from '@/components/shared/SelectFilter';
 import { ClearFiltersButton } from '@/components/shared/ClearFiltersButton';
@@ -243,63 +240,12 @@ export default async function PublicVisaServicesPage({
           ) : (
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {countries.map((country: Country) => (
-                <Link
+                <CountryDestinationCard
                   key={country.id}
-                  href={`/visa-services/${country.slug}`}
-                  className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-gray-200/90 bg-white p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#0A3A23]/50 hover:shadow-xl"
-                >
-                  <div className="absolute top-0 right-0 left-0 h-1 bg-gradient-to-r from-[#0A3A23] to-[#D9822B] opacity-0 transition-opacity group-hover:opacity-100" />
-                  <div>
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-3">
-                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#0A3A23]/15 bg-[#edf7f1] text-xs font-extrabold uppercase text-[#0A3A23] transition-colors group-hover:bg-[#0A3A23] group-hover:text-white">
-                          {country.isoCode || country.name.slice(0, 2)}
-                        </span>
-                        <div>
-                          <h3 className="text-lg font-bold text-[#0A3A23] group-hover:text-[#D9822B]">
-                            {country.name}
-                          </h3>
-                          <span className="font-mono text-xs text-gray-400">
-                            ISO: {country.isoCode}
-                          </span>
-                        </div>
-                      </div>
-                      <CountryCoverageBadge status={country.coverageStatus} />
-                    </div>
-
-                    {country.shortIntro && (
-                      <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-gray-600">
-                        {country.shortIntro}
-                      </p>
-                    )}
-
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {country.visaServices && country.visaServices.length > 0 ? (
-                        country.visaServices.map((svc: VisaService) => (
-                          <VisaCategoryBadge
-                            key={svc.id}
-                            category={svc.category}
-                            customLabel={svc.customCategoryLabel}
-                          />
-                        ))
-                      ) : (
-                        <span className="text-xs text-gray-400">
-                          No published visa services yet
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="mt-6 flex items-center justify-between border-t border-gray-100 pt-4 text-xs font-bold text-[#0A3A23]">
-                    <span className="font-semibold text-gray-500">
-                      {country.visaServices?.length || 0} Published Service
-                      {(country.visaServices?.length || 0) === 1 ? '' : 's'}
-                    </span>
-                    <span className="text-[#D9822B] transition group-hover:translate-x-1">
-                      Explore Services →
-                    </span>
-                  </div>
-                </Link>
+                  country={country}
+                  showCategories
+                  ctaLabel="Explore Services →"
+                />
               ))}
             </div>
           )}

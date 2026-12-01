@@ -92,9 +92,18 @@ export default async function AdminCountriesListPage({
                 <tr key={country.id} className="hover:bg-[#FAF9F6]/70">
                   <td className="px-4 py-3 font-medium text-slate-900">
                     <div className="flex items-center gap-2.5">
-                      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-stone-200 bg-[#FAF9F6] text-xs font-bold uppercase text-stone-700">
-                        {country.isoCode || country.name.slice(0, 2)}
-                      </span>
+                      {country.coverImageUrl ? (
+                        /* eslint-disable-next-line @next/next/no-img-element */
+                        <img
+                          src={country.coverImageUrl}
+                          alt={country.name}
+                          className="h-9 w-13 shrink-0 rounded-lg border border-stone-200 object-cover"
+                        />
+                      ) : (
+                        <span className="inline-flex h-9 w-13 shrink-0 items-center justify-center rounded-lg border border-stone-200 bg-[#FAF9F6] text-xs font-bold uppercase text-stone-700">
+                          {country.isoCode || country.name.slice(0, 2)}
+                        </span>
+                      )}
                       <div>
                         <p className="font-semibold">{country.name}</p>
                         {country.shortIntro && (

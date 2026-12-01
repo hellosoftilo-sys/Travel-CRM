@@ -221,6 +221,8 @@ export async function createAdminCountry(payload: {
   isoCode: string;
   slug?: string;
   flagEmoji?: string;
+  flagUrl?: string;
+  coverImageUrl?: string;
   shortIntro: string;
   detailedDescription?: string;
   coverageStatus?: CountryCoverageStatus;
@@ -237,13 +239,14 @@ export async function createAdminCountry(payload: {
   if (!res.ok) {
     return {
       success: false,
-      message: body?.message || 'Failed to create country',
+      message: extractApiError(body, 'Failed to create country'),
     };
   }
   revalidatePath('/dashboard/visa-immigration');
   revalidatePath('/dashboard/visa-immigration/countries');
-  revalidatePath('/visa-services');
+  revalidatePath('/visa-services', 'layout');
   revalidatePath('/');
+  updateTag('visa-catalog');
   return {
     success: true,
     message: 'Destination country created',
@@ -258,6 +261,8 @@ export async function updateAdminCountry(
     isoCode: string;
     slug: string;
     flagEmoji: string;
+    flagUrl: string;
+    coverImageUrl: string;
     shortIntro: string;
     detailedDescription: string;
     coverageStatus: CountryCoverageStatus;
@@ -275,13 +280,15 @@ export async function updateAdminCountry(
   if (!res.ok) {
     return {
       success: false,
-      message: body?.message || 'Failed to update country',
+      message: extractApiError(body, 'Failed to update country'),
     };
   }
   revalidatePath('/dashboard/visa-immigration');
   revalidatePath('/dashboard/visa-immigration/countries');
   revalidatePath(`/dashboard/visa-immigration/countries/${id}`);
-  revalidatePath('/visa-services');
+  revalidatePath('/visa-services', 'layout');
+  revalidatePath('/');
+  updateTag('visa-catalog');
   return { success: true, message: 'Country updated successfully' };
 }
 
