@@ -207,6 +207,28 @@ export function PublicHomeSkeleton() {
         </div>
       </section>
 
+      {/* Air Ticket Check Skeleton */}
+      <section className="border-b border-gray-200/80 bg-white py-10 sm:py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="rounded-3xl border border-gray-200/80 bg-white p-6 shadow-sm sm:p-8">
+            <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div className="space-y-2">
+                <Skeleton tone="emerald" className="h-6 w-36 rounded-full" />
+                <Skeleton className="h-8 w-80 rounded-xl" />
+                <Skeleton className="h-4 w-96 max-w-full rounded-md" />
+              </div>
+              <Skeleton className="h-7 w-40 rounded-full" />
+            </div>
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+              <Skeleton className="h-12 rounded-xl" />
+              <Skeleton className="h-12 rounded-xl" />
+              <Skeleton className="h-12 rounded-xl" />
+              <Skeleton className="h-12 rounded-xl" />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Featured Packages Skeleton */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">

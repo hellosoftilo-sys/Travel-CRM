@@ -14,6 +14,7 @@ import {
 import { JsonLd } from '@/components/shared/JsonLd';
 import { publicContentConfig } from '@/config/public-content.config';
 import { HeroSection } from '@/components/module/Home/HeroSection';
+import { AirTicketCheckSection } from '@/components/module/Home/AirTicketCheckSection';
 import { FeaturesSection } from '@/components/module/Home/FeaturesSection';
 import { UniversalTravelPillars } from '@/components/module/Home/UniversalTravelPillars';
 import { ConsultationCtaBanner } from '@/components/module/Home/ConsultationCtaBanner';
@@ -77,6 +78,8 @@ export default async function PublicHomePage() {
         />
       )}
       <HeroSection />
+
+      <AirTicketCheckSection />
 
       {/* Featured Tour & Hajj Packages */}
       {packages.length > 0 && (
