@@ -2,9 +2,11 @@
 
 import { useEffect, useState, useTransition } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   addLeadNote,
   createFollowUpTask,
+  softDeleteLead,
   updateFollowUpTaskStatus,
   updateLeadChecklists,
   updateLeadStage,
@@ -28,6 +30,7 @@ import { StatusBadge } from '@/components/shared/StatusBadge';
 import { SECTOR_CATALOG } from '@/config/brand.config';
 import { formatCurrency, formatDate } from '@/lib/utils';
 import {
+  AlertTriangle,
   Calendar,
   Check,
   ClipboardCheck,
@@ -41,6 +44,7 @@ import {
   Phone,
   Rocket,
   StickyNote,
+  Trash2,
   Users,
   Wallet,
   X,
@@ -96,8 +100,16 @@ export function LeadWorkspaceClient({
   visaServices?: VisaService[];
   userRole?: StaffRole;
 }) {
+  const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [renderedAtMs, setRenderedAtMs] = useState(0);
+
+  const isOwnerAdmin = userRole === 'OWNER_ADMIN';
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [deleteReason, setDeleteReason] = useState('');
+  const [deleteConfirmText, setDeleteConfirmText] = useState('');
+  const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
     const id = window.setTimeout(() => {
@@ -105,6 +117,17 @@ export function LeadWorkspaceClient({
     }, 0);
     return () => window.clearTimeout(id);
   }, []);
+
+  useEffect(() => {
+    if (!isDeleteModalOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !isDeleting) {
+        setIsDeleteModalOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isDeleteModalOpen, isDeleting]);
   const [activeTab, setActiveTab] = useState<
     'ALL' | 'CHECKLISTS' | 'QUOTATIONS' | 'NOTES'
   >('CHECKLISTS');
@@ -265,6 +288,61 @@ export function LeadWorkspaceClient({
     setCopiedTracker(true);
     showToast(`Client tracking link copied (#${lead.trackingCode})`);
     setTimeout(() => setCopiedTracker(false), 2500);
+  };
+
+  const openDeleteModal = () => {
+    setDeleteReason('');
+    setDeleteConfirmText('');
+    setDeleteError(null);
+    setIsDeleteModalOpen(true);
+  };
+
+  const closeDeleteModal = () => {
+    if (isDeleting) return;
+    setIsDeleteModalOpen(false);
+    setDeleteError(null);
+  };
+
+  const isDeleteReasonValid = deleteReason.trim().length >= 3;
+  const isDeleteConfirmValid =
+    deleteConfirmText.trim().toLowerCase() === 'confirm';
+  const canConfirmDelete =
+    isDeleteReasonValid && isDeleteConfirmValid && !isDeleting;
+
+  const handleConfirmDeleteLead = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setDeleteError(null);
+
+    if (!isDeleteReasonValid) {
+      setDeleteError('Please provide a reason (at least 3 characters).');
+      return;
+    }
+
+    if (!isDeleteConfirmValid) {
+      setDeleteError('Please type "confirm" to delete this lead.');
+      return;
+    }
+
+    setIsDeleting(true);
+    try {
+      const res = await softDeleteLead(lead.id, {
+        reason: deleteReason.trim(),
+        confirmation: deleteConfirmText.trim(),
+      });
+
+      if (!res.success) {
+        setDeleteError(res.message);
+        setIsDeleting(false);
+        return;
+      }
+
+      setIsDeleteModalOpen(false);
+      router.replace('/dashboard/leads');
+      router.refresh();
+    } catch {
+      setDeleteError('Unexpected error while deleting lead. Please try again.');
+      setIsDeleting(false);
+    }
   };
 
   // Derived states for instant scanning
@@ -438,6 +516,17 @@ export function LeadWorkspaceClient({
                   Live Tracker
                 </Link>
               </>
+            )}
+
+            {isOwnerAdmin && (
+              <button
+                type="button"
+                onClick={openDeleteModal}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 transition hover:border-rose-300 hover:bg-rose-100"
+              >
+                <Trash2 className="h-3.5 w-3.5" />
+                Delete Lead
+              </button>
             )}
           </div>
         </div>
@@ -1044,6 +1133,139 @@ export function LeadWorkspaceClient({
               </div>
             </CardContent>
           </Card>
+        </div>
+      )}
+
+      {/* Soft-Delete Lead Confirmation Modal */}
+      {isDeleteModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-[2px]"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="delete-lead-modal-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              closeDeleteModal();
+            }
+          }}
+        >
+          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl border border-slate-200 space-y-4">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-start gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-rose-700">
+                  <AlertTriangle className="h-5 w-5" />
+                </div>
+                <div>
+                  <h2
+                    id="delete-lead-modal-title"
+                    className="text-base font-bold text-slate-900"
+                  >
+                    Delete Lead File
+                  </h2>
+                  <p className="mt-0.5 text-xs text-slate-600">
+                    {lead.customerName}
+                    {lead.trackingCode ? ` (#${lead.trackingCode})` : ''}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={closeDeleteModal}
+                disabled={isDeleting}
+                className="rounded-lg p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 disabled:opacity-50"
+                aria-label="Close delete modal"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="rounded-xl border border-amber-200 bg-amber-50/80 px-3.5 py-2.5 text-xs leading-relaxed text-amber-900">
+              This lead will be hidden from the CRM workspace, dashboard counts,
+              finance ledger, and public tracker. Records stay safely stored in
+              the database so a developer can recover them later if required.
+            </div>
+
+            <form onSubmit={handleConfirmDeleteLead} className="space-y-4">
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="delete-lead-reason"
+                  className="block text-xs font-semibold text-slate-800"
+                >
+                  Deletion Reason <span className="text-rose-600">*</span>
+                </label>
+                <textarea
+                  id="delete-lead-reason"
+                  rows={3}
+                  maxLength={500}
+                  value={deleteReason}
+                  onChange={(e) => {
+                    setDeleteReason(e.target.value);
+                    if (deleteError) setDeleteError(null);
+                  }}
+                  placeholder="Why are you deleting this lead? (e.g. Duplicate entry, test inquiry, wrong submission)"
+                  disabled={isDeleting}
+                  required
+                  className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0A3A23] focus:outline-none focus:ring-2 focus:ring-[#0A3A23]/15 disabled:opacity-60"
+                />
+                <p className="text-[11px] text-slate-500">
+                  Minimum 3 characters. Saved in the audit log and database.
+                </p>
+              </div>
+
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="delete-lead-confirm"
+                  className="block text-xs font-semibold text-slate-800"
+                >
+                  Type{' '}
+                  <span className="rounded bg-rose-50 px-1.5 py-0.5 font-mono text-rose-700">
+                    confirm
+                  </span>{' '}
+                  to delete <span className="text-rose-600">*</span>
+                </label>
+                <Input
+                  id="delete-lead-confirm"
+                  value={deleteConfirmText}
+                  onChange={(e) => {
+                    setDeleteConfirmText(e.target.value);
+                    if (deleteError) setDeleteError(null);
+                  }}
+                  placeholder="Type confirm"
+                  autoComplete="off"
+                  spellCheck={false}
+                  disabled={isDeleting}
+                  required
+                />
+              </div>
+
+              {deleteError && (
+                <div className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700">
+                  {deleteError}
+                </div>
+              )}
+
+              <div className="flex items-center justify-end gap-2 pt-1">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={closeDeleteModal}
+                  disabled={isDeleting}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  type="submit"
+                  size="sm"
+                  disabled={!canConfirmDelete}
+                  className="bg-rose-600 text-white hover:bg-rose-700 disabled:bg-rose-300"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                  {isDeleting ? 'Deleting...' : 'Delete Lead'}
+                </Button>
+              </div>
+            </form>
+          </div>
         </div>
       )}
     </div>

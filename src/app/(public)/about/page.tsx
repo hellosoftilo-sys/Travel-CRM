@@ -187,7 +187,13 @@ export default async function AboutUsPage() {
             {/* Left: Owner Portrait / Identity Card */}
             <div className="lg:col-span-5">
               <div className="mx-auto max-w-md overflow-hidden rounded-3xl border border-[#0A3A23]/15 bg-[#F0F7F3] p-3 shadow-lg lg:max-w-none">
-                <div className="relative aspect-[4/4] w-full overflow-hidden rounded-2xl bg-gradient-to-br from-[#062416] via-[#0A3A23] to-[#135433]">
+                <div
+                  className={`relative aspect-[4/5] w-full overflow-hidden rounded-2xl ${
+                    owner.imageUrl
+                      ? 'bg-white'
+                      : 'bg-gradient-to-br from-[#062416] via-[#0A3A23] to-[#135433]'
+                  }`}
+                >
                   {owner.imageUrl ? (
                     <Image
                       src={owner.imageUrl}

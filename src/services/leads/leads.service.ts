@@ -480,6 +480,40 @@ export async function updateLeadStage(
   };
 }
 
+export async function softDeleteLead(
+  id: string,
+  payload: { reason: string; confirmation: string },
+): Promise<{ success: boolean; message: string }> {
+  const res = await serverFetch.post(`/leads/${id}/delete`, {
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      reason: payload.reason.trim(),
+      confirmation: payload.confirmation.trim(),
+    }),
+  });
+
+  const body = (await res.json().catch(() => null)) as Record<string, unknown> | null;
+  if (!res.ok) {
+    return {
+      success: false,
+      message: extractLeadErrorMessage(body, 'Failed to delete lead'),
+    };
+  }
+
+  revalidatePath('/dashboard/leads');
+  revalidatePath(`/dashboard/leads/${id}`);
+  revalidatePath('/dashboard');
+  revalidatePath('/dashboard/finances');
+  revalidatePath('/dashboard/visa-immigration');
+  revalidatePath('/dashboard/visa-immigration/inquiries');
+  revalidatePath('/track-status');
+
+  return {
+    success: true,
+    message: 'Lead removed from workspace',
+  };
+}
+
 export async function addLeadNote(
   leadId: string,
   content: string,

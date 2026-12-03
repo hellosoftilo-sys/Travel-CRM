@@ -103,7 +103,7 @@ export const publicContentConfig = {
        * Optional portrait path (e.g. '/images/owner.jpg').
        * Place the image inside `public/images/` and set this path to display the photo.
        */
-      imageUrl: '',
+      imageUrl: '/images/owner.jpg',
       quote:
         'Travel and overseas plans often carry a family’s biggest dreams and hard-earned savings. Our promise is simple: tell the truth, document every step transparently, and guide every client as if they were our own family.',
       bio: [

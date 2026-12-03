@@ -34,6 +34,7 @@ const IMPORTANT_AUDIT_ACTIONS = new Set([
   'USER_STATUS_CHANGED',
   'SETTINGS_UPDATED',
   'QUOTATION_APPROVED',
+  'LEAD_SOFT_DELETED',
 ]);
 
 const VISA_CATEGORY_LABELS: Record<string, string> = {
@@ -88,6 +89,12 @@ function formatAuditNotification(log: AuditLog): {
         title: 'Quotation Formally Approved',
         description: `${actorName} approved & locked quotation ${log.entityId ? `#${log.entityId.slice(0, 8)}` : ''} for PDF export.`,
         href: log.entityId ? `/dashboard/quotations/${log.entityId}` : '/dashboard/audit-logs',
+      };
+    case 'LEAD_SOFT_DELETED':
+      return {
+        title: 'Lead File Removed from Workspace',
+        description: `${actorName} soft-deleted a lead file (preserved in database for recovery).`,
+        href: '/dashboard/audit-logs',
       };
     default:
       return {
