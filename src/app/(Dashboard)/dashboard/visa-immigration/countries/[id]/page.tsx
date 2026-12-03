@@ -29,36 +29,44 @@ export default async function EditCountryPage({
   const services = country.visaServices || [];
 
   return (
-    <div className="mx-auto max-w-5xl space-y-8 p-6">
-      <div className="flex items-center justify-between">
+    <div className="mx-auto max-w-6xl space-y-8 py-2">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200/70 pb-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-[28px]">
             Edit Country: {country.flagEmoji} {country.name}
           </h1>
-          <p className="text-sm text-slate-600">
-            Update coverage status, public description, and inspect linked visa services.
+          <p className="mt-1 text-sm text-slate-600">
+            Update coverage status, cover photo, public overview, and inspect linked visa services.
           </p>
         </div>
-        <Link
-          href={`/visa-services/${country.slug}`}
-          target="_blank"
-          className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-        >
-          Preview Public Page ↗
-        </Link>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Link
+            href="/dashboard/visa-immigration/countries"
+            className="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
+          >
+            ← Back to Countries
+          </Link>
+          <Link
+            href={`/visa-services/${country.slug}`}
+            target="_blank"
+            className="rounded-xl border border-[#0A3A23]/25 bg-[#edf7f1] px-3.5 py-2 text-xs font-bold text-[#0A3A23] transition hover:bg-[#0A3A23] hover:text-white"
+          >
+            Preview Public Page ↗
+          </Link>
+        </div>
       </div>
 
       <CountryForm initialData={country} />
 
       {/* Associated Visa Services */}
-      <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-bold text-slate-900">
+          <h2 className="text-lg font-bold text-[#0A3A23]">
             Visa Services for {country.name} ({services.length})
           </h2>
           <Link
             href="/dashboard/visa-immigration/services/create"
-            className="rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700"
+            className="rounded-xl bg-[#0A3A23] px-3.5 py-2 text-xs font-bold text-white transition hover:bg-[#062416]"
           >
             + Add Service
           </Link>
@@ -90,7 +98,7 @@ export default async function EditCountryPage({
                   <AgencyServiceStatusBadge status={svc.serviceStatus} />
                   <Link
                     href={`/dashboard/visa-immigration/services/${svc.id}`}
-                    className="text-xs font-semibold text-blue-600 hover:underline"
+                    className="text-xs font-bold text-[#0A3A23] hover:text-[#D9822B] hover:underline"
                   >
                     Edit →
                   </Link>
