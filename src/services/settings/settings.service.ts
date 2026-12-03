@@ -167,6 +167,7 @@ export async function updateAgencySettings(
   }
 
   revalidatePath('/', 'layout');
+  revalidatePath('/about');
   revalidatePath('/packages');
   revalidatePath('/visa-services');
   revalidatePath('/contact');

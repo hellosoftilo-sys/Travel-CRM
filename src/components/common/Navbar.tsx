@@ -11,6 +11,7 @@ import { cn } from '@/lib/utils';
 
 const NAV_LINKS = [
   { label: 'Home', href: '/', exact: true },
+  { label: 'About Us', href: '/about', exact: false },
   { label: 'Visa & Immigration', href: '/visa-services', exact: false },
   { label: 'Tour & Hajj Packages', href: '/packages', exact: false },
   { label: 'Free Eligibility Check', href: '/contact', exact: false },

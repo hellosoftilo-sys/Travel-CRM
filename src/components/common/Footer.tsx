@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import {
   Briefcase,
+  Building2,
   CheckCircle2,
   Clock,
   Globe,
@@ -90,6 +91,15 @@ export function Footer() {
               Applicant Self-Service
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
+              <li>
+                <Link
+                  href="/about"
+                  className="inline-flex items-center gap-2 transition hover:text-[#F7D29E]"
+                >
+                  <Building2 className="h-4 w-4 shrink-0 text-[#D9822B]" />
+                  About Us &amp; Leadership
+                </Link>
+              </li>
               <li>
                 <Link
                   href="/track-status"

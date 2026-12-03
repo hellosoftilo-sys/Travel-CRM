@@ -807,6 +807,55 @@ export function DashboardVisaOverviewSkeleton() {
   );
 }
 
+export function AboutPageSkeleton() {
+  return (
+    <div className="min-h-screen bg-[#F9FAFB]">
+      <section className="border-b border-[#062416] bg-[#062416] pt-7 pb-12 sm:pt-9 sm:pb-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-3">
+          <Skeleton tone="dark" className="h-3.5 w-28 rounded-md" />
+          <Skeleton tone="dark" className="h-6 w-44 rounded-full" />
+          <Skeleton tone="dark" className="h-10 w-full max-w-xl rounded-xl" />
+          <Skeleton tone="dark" className="h-4 w-full max-w-lg rounded-md" />
+          <div className="flex gap-2.5 pt-1">
+            <Skeleton tone="dark" className="h-9 w-36 rounded-xl" />
+            <Skeleton tone="dark" className="h-9 w-32 rounded-xl" />
+          </div>
+        </div>
+      </section>
+
+      <div className="relative z-20 mx-auto -mt-6 max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 gap-3 rounded-2xl border border-gray-200/90 bg-white p-4 shadow-lg sm:grid-cols-4 sm:gap-4 sm:p-5">
+          {Array.from({ length: 4 }).map((_, idx) => (
+            <Skeleton key={idx} className="h-16 rounded-xl" />
+          ))}
+        </div>
+      </div>
+
+      <section className="bg-white py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <Skeleton tone="emerald" className="aspect-[4/4] w-full rounded-3xl" />
+            </div>
+            <div className="space-y-4 lg:col-span-7">
+              <Skeleton tone="emerald" className="h-6 w-40 rounded-full" />
+              <Skeleton className="h-10 w-72 rounded-xl" />
+              <Skeleton className="h-24 w-full rounded-2xl" />
+              <Skeleton className="h-4 w-full rounded-md" />
+              <Skeleton className="h-4 w-5/6 rounded-md" />
+              <div className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-2">
+                {Array.from({ length: 4 }).map((_, idx) => (
+                  <Skeleton key={idx} className="h-11 rounded-xl" />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
 export function DashboardVisaTableSkeleton({ cols = 5 }: { cols?: number }) {
   return (
     <div className="space-y-6">

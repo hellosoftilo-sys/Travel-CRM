@@ -8,31 +8,30 @@ import {
   Briefcase,
   CheckCircle2,
   Compass,
+  Globe,
   GraduationCap,
-  Landmark,
-  Palmtree,
+  MapPin,
   PhoneCall,
   Plane,
   Search,
   ShieldCheck,
-  Sparkles,
 } from 'lucide-react';
 import { publicContentConfig } from '@/config/public-content.config';
 import { useBrand } from '@/components/providers/BrandProvider';
 
 const QUICK_SECTORS = [
   {
-    Icon: Palmtree,
-    title: 'Holiday Tours',
-    subtitle: 'Packages & Hotels',
-    href: '/packages?category=TOUR',
+    Icon: Globe,
+    title: 'Tourist Visa',
+    subtitle: 'Visit & Travel',
+    href: '/visa-services?category=TOURIST_VISA',
     accent: 'bg-[#edf7f1] text-[#0A3A23]',
   },
   {
-    Icon: Landmark,
-    title: 'Hajj & Umrah',
-    subtitle: 'Sacred Journeys',
-    href: '/packages?category=HAJJ_UMRAH',
+    Icon: MapPin,
+    title: 'India Visa',
+    subtitle: 'Medical & Tourist',
+    href: '/visa-services?search=India',
     accent: 'bg-[#FEF3E2] text-[#D9822B]',
   },
   {
@@ -44,7 +43,7 @@ const QUICK_SECTORS = [
   },
   {
     Icon: Briefcase,
-    title: 'Work Permit',
+    title: 'Work Permit Visa',
     subtitle: 'Overseas Jobs',
     href: '/visa-services?category=WORK_PERMIT',
     accent: 'bg-[#FEF3E2] text-[#D9822B]',

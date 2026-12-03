@@ -112,6 +112,12 @@ async function getCachedSitemapEntries(
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/about`,
+      lastModified: FALLBACK_LAST_MODIFIED,
+      changeFrequency: 'monthly',
+      priority: 0.85,
+    },
+    {
       url: `${baseUrl}/contact`,
       lastModified: FALLBACK_LAST_MODIFIED,
       changeFrequency: 'monthly',
