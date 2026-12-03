@@ -96,9 +96,9 @@ export const publicContentConfig = {
     owner: {
       badge: 'Founder & Leadership',
       sectionTitle: 'Message From the Owner',
-      name: 'Founder & Proprietor',
-      role: `Owner & Managing Director, ${brandConfig.agencyName}`,
-      initials: 'DF',
+      name: 'Mohammad Nur Uddin Hridoy',
+      role: 'Founder & CEO',
+      initials: 'MH',
       /**
        * Optional portrait path (e.g. '/images/owner.jpg').
        * Place the image inside `public/images/` and set this path to display the photo.
