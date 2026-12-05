@@ -59,35 +59,6 @@ export default async function PublicHomePage() {
       )}
       <HeroSection />
 
-      <UniversalTravelPillars hasPackages={packages.length > 0} />
-
-      <AirTicketCheckSection />
-
-      {/* Featured Tour & Hajj Packages */}
-      {packages.length > 0 && (
-        <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
-          <div className="mb-8 flex flex-col justify-between gap-4 border-l-4 border-[#D9480F] pl-4 sm:flex-row sm:items-end">
-            <div>
-              <span className="inline-block rounded-full bg-[#FFF7ED] px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-[#B83B0A]">
-                Curated Journeys
-              </span>
-              <h2 className="mt-2 font-serif text-2xl font-extrabold tracking-tight text-[#1E1B4B] sm:text-3xl">
-                Featured Tour &amp; Hajj Packages
-              </h2>
-            </div>
-            <Link href="/packages">
-              <Button variant="outline">View All Packages →</Button>
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {packages.map((pkg) => (
-              <PackagePreviewCard key={pkg.id} pkg={pkg} />
-            ))}
-          </div>
-        </section>
-      )}
-
       {/* Popular Visa & Immigration Destinations Preview */}
       {countries.length > 0 && (
         <section className="border-t border-gray-200/80 bg-[#F3F5FF] py-14 sm:py-16">
@@ -118,6 +89,35 @@ export default async function PublicHomePage() {
           </div>
         </section>
       )}
+
+      {/* Featured Tour & Hajj Packages */}
+      {packages.length > 0 && (
+        <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+          <div className="mb-8 flex flex-col justify-between gap-4 border-l-4 border-[#D9480F] pl-4 sm:flex-row sm:items-end">
+            <div>
+              <span className="inline-block rounded-full bg-[#FFF7ED] px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-[#B83B0A]">
+                Curated Journeys
+              </span>
+              <h2 className="mt-2 font-serif text-2xl font-extrabold tracking-tight text-[#1E1B4B] sm:text-3xl">
+                Featured Tour &amp; Hajj Packages
+              </h2>
+            </div>
+            <Link href="/packages">
+              <Button variant="outline">View All Packages →</Button>
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {packages.map((pkg) => (
+              <PackagePreviewCard key={pkg.id} pkg={pkg} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <UniversalTravelPillars hasPackages={packages.length > 0} />
+
+      <AirTicketCheckSection />
 
       <FeaturesSection />
 
