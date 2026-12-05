@@ -20,7 +20,7 @@ export default function OpenGraphImage() {
           justifyContent: 'space-between',
           padding: '56px 64px',
           background:
-            'linear-gradient(135deg, #062416 0%, #0A3A23 55%, #125734 100%)',
+            'linear-gradient(135deg, #110E33 0%, #1E1B4B 55%, #312E81 100%)',
           color: '#FFFFFF',
           fontFamily: 'sans-serif',
         }}
@@ -37,13 +37,13 @@ export default function OpenGraphImage() {
               display: 'flex',
               alignItems: 'center',
               gap: '12px',
-              background: 'rgba(217, 130, 43, 0.16)',
-              border: '1px solid rgba(247, 210, 158, 0.45)',
+              background: 'rgba(217, 72, 15, 0.22)',
+              border: '1px solid rgba(253, 186, 116, 0.45)',
               borderRadius: '999px',
               padding: '10px 20px',
               fontSize: 20,
               fontWeight: 700,
-              color: '#F7D29E',
+              color: '#FDBA74',
             }}
           >
             Trusted Travel &amp; Visa Partner in Bangladesh
@@ -52,7 +52,7 @@ export default function OpenGraphImage() {
             style={{
               fontSize: 22,
               fontWeight: 700,
-              color: '#F7D29E',
+              color: '#FDBA74',
             }}
           >
             www.softilofly.com
@@ -72,7 +72,7 @@ export default function OpenGraphImage() {
             }}
           >
             <span style={{ color: '#FFFFFF' }}>Softilo</span>
-            <span style={{ color: '#D9822B' }}>Fly</span>
+            <span style={{ color: '#FDBA74' }}>Fly</span>
             <span style={{ color: '#FFFFFF', fontSize: 44, fontWeight: 700 }}>
               Travel &amp; Tours
             </span>
@@ -109,7 +109,7 @@ export default function OpenGraphImage() {
             <span>•</span>
             <span>Bangla &amp; English Desk</span>
           </div>
-          <div style={{ fontWeight: 700, color: '#F7D29E' }}>
+          <div style={{ fontWeight: 700, color: '#FDBA74' }}>
             {brandConfig.contact.phone}
           </div>
         </div>

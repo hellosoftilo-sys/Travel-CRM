@@ -45,7 +45,7 @@ export function SelectFilter({
   };
 
   return (
-    <div className={`flex items-center gap-2 ${className}`}>
+    <div className={`flex w-full items-center gap-2 sm:w-auto ${className}`}>
       {label && (
         <span className="whitespace-nowrap text-xs font-medium text-gray-500">
           {label}
@@ -55,9 +55,9 @@ export function SelectFilter({
         value={currentValue}
         disabled={isPending}
         onChange={(e) => handleChange(e.target.value)}
-        className={`h-9.5 rounded-xl border px-3 py-1.5 text-xs transition focus:border-[#0A3A23] focus:outline-none sm:text-sm ${
+        className={`h-9.5 w-full rounded-xl border px-3 py-1.5 text-xs transition focus:border-[#1E1B4B] focus:outline-none sm:w-auto sm:text-sm ${
           currentValue
-            ? 'border-[#0A3A23] bg-[#edf7f1] font-semibold text-[#0A3A23]'
+            ? 'border-[#1E1B4B] bg-[#EEF2FF] font-semibold text-[#1E1B4B]'
             : 'border-gray-200 bg-white text-gray-700'
         }`}
       >

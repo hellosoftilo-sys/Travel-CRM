@@ -2,40 +2,40 @@ import { brandConfig } from './brand.config';
 
 export const publicContentConfig = {
   hero: {
-    badge: `Trusted Travel Partner • ${brandConfig.agencyName}`,
-    title: 'Explore the World With Us',
+    badge: `${brandConfig.agencyName} • Aviation, Visas & Curated Travel`,
+    title: 'Fly Smarter. Travel Without Guesswork.',
     subtitle:
-      'Whether you are planning a family holiday, Hajj & Umrah journey, study abroad application, or overseas work permit, our travel specialists craft transparent quotations tailored to your goals.',
+      'From international airfare sourcing and embassy-ready visa checklists to European work permits and guided Hajj & Umrah—every step comes with itemized pricing and 24/7 live file tracking.',
     primaryCta: {
-      label: 'Explore All Packages',
+      label: 'Explore Packages',
       href: '/packages',
     },
     secondaryCta: {
-      label: 'Request Custom Quote',
+      label: 'Free Eligibility Check',
       href: '/contact',
     },
   },
   stats: [
-    { label: 'Verified Tour Packages', value: '50+' },
-    { label: 'Happy Clients', value: '800+' },
-    { label: 'Transparent Pricing', value: '100%' },
-    { label: 'Dedicated Travel Support', value: '24/7' },
+    { label: 'Verified Tour & Umrah Plans', value: '50+' },
+    { label: 'Travelers & Applicants Served', value: '800+' },
+    { label: 'Itemized Quote Transparency', value: '100%' },
+    { label: 'Online File Status Tracking', value: '24/7' },
   ],
   features: [
     {
-      title: '100% Transparent Quotations',
+      title: 'Itemized Official Quotations',
       description:
-        'Every quotation clearly lists inclusions, exclusions, validity dates, and itemized pricing with zero hidden charges.',
+        'Every quote separates airline fares, government embassy fees, and agency service charges clearly—with validity dates and zero hidden fees.',
     },
     {
-      title: 'Tailored Group & Family Itineraries',
+      title: 'Embassy-Ready File Preparation',
       description:
-        'Flexible travel dates and customized hotel/transport arrangements designed around your family or corporate group.',
+        'Country-specific document checklists, pre-submission verification, and structured follow-ups reduce avoidable delays and rejections.',
     },
     {
-      title: 'Fast Bangla & English Consultation',
+      title: 'Bilingual Desk & Live Tracker',
       description:
-        'Get rapid, accurate responses and official branded PDF quotations directly from our travel specialists.',
+        'Consult directly with our team in Bangla or English and monitor every milestone anytime using your unique tracking code.',
     },
   ],
   faqs: [

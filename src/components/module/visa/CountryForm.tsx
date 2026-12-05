@@ -139,12 +139,12 @@ export default function CountryForm({ initialData }: CountryFormProps) {
         <div className="space-y-6 xl:col-span-8">
           {/* Section 1: Basic Identity */}
           <section className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs">
-            <div className="flex items-center gap-3 border-b border-slate-100 bg-[#F9FAFB] px-6 py-4">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#edf7f1] text-[#0A3A23]">
+            <div className="flex items-center gap-3 border-b border-slate-100 bg-[#F8F9FC] px-6 py-4">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#1E1B4B]">
                 <Globe className="h-4.5 w-4.5" />
               </span>
               <div>
-                <h2 className="text-sm font-bold text-[#0A3A23]">
+                <h2 className="text-sm font-bold text-[#1E1B4B]">
                   Destination Identity
                 </h2>
                 <p className="text-xs text-slate-500">
@@ -165,7 +165,7 @@ export default function CountryForm({ initialData }: CountryFormProps) {
                     value={formData.name}
                     onChange={(e) => handleNameChange(e.target.value)}
                     placeholder="e.g., Albania, Romania, India"
-                    className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-[#0A3A23] focus:ring-2 focus:ring-[#0A3A23]/15 focus:outline-none"
+                    className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-[#1E1B4B] focus:ring-2 focus:ring-[#1E1B4B]/15 focus:outline-none"
                   />
                 </div>
 
@@ -186,7 +186,7 @@ export default function CountryForm({ initialData }: CountryFormProps) {
                       })
                     }
                     placeholder="ALB"
-                    className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 font-mono text-sm font-semibold uppercase text-slate-900 placeholder:font-sans placeholder:font-normal placeholder:text-slate-400 transition focus:border-[#0A3A23] focus:ring-2 focus:ring-[#0A3A23]/15 focus:outline-none"
+                    className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 font-mono text-sm font-semibold uppercase text-slate-900 placeholder:font-sans placeholder:font-normal placeholder:text-slate-400 transition focus:border-[#1E1B4B] focus:ring-2 focus:ring-[#1E1B4B]/15 focus:outline-none"
                   />
                 </div>
               </div>
@@ -195,7 +195,7 @@ export default function CountryForm({ initialData }: CountryFormProps) {
                 <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-700">
                   Public URL Slug <span className="text-rose-500">*</span>
                 </label>
-                <div className="flex overflow-hidden rounded-xl border border-slate-300 bg-white transition focus-within:border-[#0A3A23] focus-within:ring-2 focus-within:ring-[#0A3A23]/15">
+                <div className="flex overflow-hidden rounded-xl border border-slate-300 bg-white transition focus-within:border-[#1E1B4B] focus-within:ring-2 focus-within:ring-[#1E1B4B]/15">
                   <span className="hidden items-center border-r border-slate-200 bg-slate-50 px-3 text-xs font-medium text-slate-500 sm:inline-flex">
                     /visa-services/
                   </span>
@@ -224,12 +224,12 @@ export default function CountryForm({ initialData }: CountryFormProps) {
 
           {/* Section 2: Cover Photo */}
           <section className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs">
-            <div className="flex items-center gap-3 border-b border-slate-100 bg-[#F9FAFB] px-6 py-4">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FEF3E2] text-[#BF6F1E]">
+            <div className="flex items-center gap-3 border-b border-slate-100 bg-[#F8F9FC] px-6 py-4">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FFF7ED] text-[#B83B0A]">
                 <ImageIcon className="h-4.5 w-4.5" />
               </span>
               <div>
-                <h2 className="text-sm font-bold text-[#0A3A23]">
+                <h2 className="text-sm font-bold text-[#1E1B4B]">
                   Destination Cover Photo
                 </h2>
                 <p className="text-xs text-slate-500">
@@ -252,12 +252,12 @@ export default function CountryForm({ initialData }: CountryFormProps) {
 
           {/* Section 3: Public Overview & Consultancy Details */}
           <section className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs">
-            <div className="flex items-center gap-3 border-b border-slate-100 bg-[#F9FAFB] px-6 py-4">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#edf7f1] text-[#0A3A23]">
+            <div className="flex items-center gap-3 border-b border-slate-100 bg-[#F8F9FC] px-6 py-4">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#1E1B4B]">
                 <FileText className="h-4.5 w-4.5" />
               </span>
               <div>
-                <h2 className="text-sm font-bold text-[#0A3A23]">
+                <h2 className="text-sm font-bold text-[#1E1B4B]">
                   Public Overview &amp; Consultancy Scope
                 </h2>
                 <p className="text-xs text-slate-500">
@@ -284,7 +284,7 @@ export default function CountryForm({ initialData }: CountryFormProps) {
                     setFormData({ ...formData, shortIntro: e.target.value })
                   }
                   placeholder="Concise summary of Softilo Fly's visa assistance for this country..."
-                  className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-[#0A3A23] focus:ring-2 focus:ring-[#0A3A23]/15 focus:outline-none"
+                  className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-[#1E1B4B] focus:ring-2 focus:ring-[#1E1B4B]/15 focus:outline-none"
                 />
               </div>
 
@@ -302,7 +302,7 @@ export default function CountryForm({ initialData }: CountryFormProps) {
                     })
                   }
                   placeholder="Provide transparent information about agency consultancy scope, documentation support, and embassy submission norms..."
-                  className="w-full rounded-xl border border-slate-300 bg-white p-3.5 text-sm leading-relaxed text-slate-900 placeholder:text-slate-400 transition focus:border-[#0A3A23] focus:ring-2 focus:ring-[#0A3A23]/15 focus:outline-none"
+                  className="w-full rounded-xl border border-slate-300 bg-white p-3.5 text-sm leading-relaxed text-slate-900 placeholder:text-slate-400 transition focus:border-[#1E1B4B] focus:ring-2 focus:ring-[#1E1B4B]/15 focus:outline-none"
                 />
               </div>
             </div>
@@ -313,12 +313,12 @@ export default function CountryForm({ initialData }: CountryFormProps) {
         <div className="space-y-6 xl:sticky xl:top-6 xl:col-span-4">
           {/* Publishing & Visibility */}
           <section className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs">
-            <div className="flex items-center gap-3 border-b border-slate-100 bg-[#F9FAFB] px-5 py-4">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#edf7f1] text-[#0A3A23]">
+            <div className="flex items-center gap-3 border-b border-slate-100 bg-[#F8F9FC] px-5 py-4">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#1E1B4B]">
                 <SlidersHorizontal className="h-4 w-4" />
               </span>
               <div>
-                <h2 className="text-sm font-bold text-[#0A3A23]">
+                <h2 className="text-sm font-bold text-[#1E1B4B]">
                   Publishing &amp; Visibility
                 </h2>
                 <p className="text-[11px] text-slate-500">
@@ -348,7 +348,7 @@ export default function CountryForm({ initialData }: CountryFormProps) {
                         }
                         className={`flex w-full items-start justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left transition ${
                           selected
-                            ? 'border-[#0A3A23] bg-[#edf7f1]/70 ring-1 ring-[#0A3A23]/20'
+                            ? 'border-[#1E1B4B] bg-[#EEF2FF]/70 ring-1 ring-[#1E1B4B]/20'
                             : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/70'
                         }`}
                       >
@@ -366,7 +366,7 @@ export default function CountryForm({ initialData }: CountryFormProps) {
                           </div>
                         </div>
                         {selected && (
-                          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0A3A23] text-white">
+                          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#1E1B4B] text-white">
                             <Check className="h-3 w-3" />
                           </span>
                         )}
@@ -377,10 +377,10 @@ export default function CountryForm({ initialData }: CountryFormProps) {
               </div>
 
               {/* Featured Switch */}
-              <div className="rounded-xl border border-slate-200/90 bg-[#F9FAFB] p-3.5">
+              <div className="rounded-xl border border-slate-200/90 bg-[#F8F9FC] p-3.5">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-start gap-2.5">
-                    <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#D9822B]" />
+                    <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#D9480F]" />
                     <div>
                       <p className="text-xs font-bold text-slate-900">
                         Featured Destination
@@ -401,7 +401,7 @@ export default function CountryForm({ initialData }: CountryFormProps) {
                       })
                     }
                     className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors ${
-                      formData.isFeatured ? 'bg-[#0A3A23]' : 'bg-slate-300'
+                      formData.isFeatured ? 'bg-[#1E1B4B]' : 'bg-slate-300'
                     }`}
                   >
                     <span
@@ -417,15 +417,15 @@ export default function CountryForm({ initialData }: CountryFormProps) {
 
           {/* Live Public Card Preview */}
           <section className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs">
-            <div className="flex items-center justify-between border-b border-slate-100 bg-[#F9FAFB] px-5 py-3.5">
+            <div className="flex items-center justify-between border-b border-slate-100 bg-[#F8F9FC] px-5 py-3.5">
               <div className="flex items-center gap-2">
-                <Eye className="h-4 w-4 text-[#0A3A23]" />
-                <h2 className="text-xs font-bold uppercase tracking-wider text-[#0A3A23]">
+                <Eye className="h-4 w-4 text-[#1E1B4B]" />
+                <h2 className="text-xs font-bold uppercase tracking-wider text-[#1E1B4B]">
                   Live Card Preview
                 </h2>
               </div>
               {formData.isFeatured && (
-                <span className="rounded-full bg-[#FEF3E2] px-2.5 py-0.5 text-[10px] font-bold text-[#BF6F1E]">
+                <span className="rounded-full bg-[#FFF7ED] px-2.5 py-0.5 text-[10px] font-bold text-[#B83B0A]">
                   Featured
                 </span>
               )}
@@ -433,7 +433,7 @@ export default function CountryForm({ initialData }: CountryFormProps) {
 
             <div className="p-4">
               <div className="overflow-hidden rounded-2xl border border-gray-200/90 bg-white shadow-xs">
-                <div className="relative aspect-[16/9] w-full overflow-hidden bg-gradient-to-br from-[#062416] via-[#0A3A23] to-[#125734]">
+                <div className="relative aspect-[16/9] w-full overflow-hidden bg-gradient-to-br from-[#110E33] via-[#1E1B4B] to-[#312E81]">
                   {formData.coverImageUrl ? (
                     /* eslint-disable-next-line @next/next/no-img-element */
                     <img
@@ -443,25 +443,25 @@ export default function CountryForm({ initialData }: CountryFormProps) {
                     />
                   ) : (
                     <div className="relative flex h-full w-full items-center justify-center">
-                      <div className="pointer-events-none absolute inset-0 opacity-15 bg-[radial-gradient(#F7D29E_1px,transparent_1px)] [background-size:16px_16px]" />
+                      <div className="pointer-events-none absolute inset-0 opacity-15 bg-[radial-gradient(#FDBA74_1px,transparent_1px)] [background-size:16px_16px]" />
                       <span className="font-serif text-3xl font-extrabold tracking-widest text-white/25 uppercase select-none">
                         {previewIso}
                       </span>
                     </div>
                   )}
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#062416]/80 via-[#062416]/15 to-transparent" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#110E33]/80 via-[#110E33]/15 to-transparent" />
                   <div className="absolute top-2.5 right-2.5 rounded-full bg-white/95 p-0.5 shadow-xs">
                     <CountryCoverageBadge status={formData.coverageStatus} />
                   </div>
                   <div className="absolute bottom-2.5 left-2.5">
-                    <span className="inline-flex items-center gap-1 rounded-lg border border-white/25 bg-[#062416]/75 px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white backdrop-blur-md">
+                    <span className="inline-flex items-center gap-1 rounded-lg border border-white/25 bg-[#110E33]/75 px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white backdrop-blur-md">
                       <span>{previewIso}</span>
                     </span>
                   </div>
                 </div>
 
                 <div className="p-4">
-                  <p className="truncate text-base font-extrabold text-[#0A3A23]">
+                  <p className="truncate text-base font-extrabold text-[#1E1B4B]">
                     {previewName}
                   </p>
                   <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-gray-600">
@@ -469,27 +469,27 @@ export default function CountryForm({ initialData }: CountryFormProps) {
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between border-t border-gray-100 bg-[#F9FAFB] px-4 py-2.5 text-[11px] font-bold">
+                <div className="flex items-center justify-between border-t border-gray-100 bg-[#F8F9FC] px-4 py-2.5 text-[11px] font-bold">
                   <span className="font-medium text-gray-500">
                     /{formData.slug || 'country-slug'}
                   </span>
-                  <span className="text-[#D9822B]">View Checklist →</span>
+                  <span className="text-[#D9480F]">View Checklist →</span>
                 </div>
               </div>
             </div>
           </section>
 
           {/* Submit Action Card */}
-          <div className="flex flex-col gap-2.5 rounded-2xl border border-[#0A3A23]/15 bg-white p-4 shadow-xs sm:flex-row xl:flex-col">
+          <div className="flex flex-col gap-2.5 rounded-2xl border border-[#1E1B4B]/15 bg-white p-4 shadow-xs sm:flex-row xl:flex-col">
             <button
               type="submit"
               disabled={loading || uploadingImage}
-              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#0A3A23] px-5 text-sm font-bold text-white shadow-sm transition hover:bg-[#062416] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#1E1B4B] px-5 text-sm font-bold text-white shadow-sm transition hover:bg-[#110E33] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {uploadingImage || loading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
-                <Save className="h-4 w-4 text-[#F7D29E]" />
+                <Save className="h-4 w-4 text-[#FDBA74]" />
               )}
               <span>
                 {uploadingImage

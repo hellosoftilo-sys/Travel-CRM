@@ -102,10 +102,69 @@ export default async function AdminVisaServicesListPage({
         </div>
       </div>
 
-      {/* Table */}
-      <div className="overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-2xs">
+      {/* Mobile Cards + Scrollable Desktop Table */}
+      <div className="divide-y divide-stone-100 overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-2xs md:hidden">
+        {services.length === 0 ? (
+          <div className="px-4 py-8 text-center text-sm text-stone-500">
+            No visa services found.
+          </div>
+        ) : (
+          services.map((svc: VisaService) => (
+            <div key={svc.id} className="space-y-3 p-4">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="font-semibold text-slate-900">{svc.title}</p>
+                  <p className="mt-0.5 text-xs text-stone-500">
+                    {svc.country?.name} • /{svc.slug}
+                  </p>
+                </div>
+                <span className="shrink-0 text-xs font-bold text-slate-800 tabular-nums">
+                  {svc.agencyServiceFee
+                    ? `${svc.currency} ${Number(svc.agencyServiceFee).toLocaleString()}`
+                    : 'TBD'}
+                </span>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-1.5">
+                <VisaCategoryBadge
+                  category={svc.category}
+                  customLabel={svc.customCategoryLabel}
+                />
+                <VisaPublicationBadge status={svc.publicationStatus} />
+                <AgencyServiceStatusBadge status={svc.serviceStatus} />
+              </div>
+
+              <div className="flex items-center justify-between text-xs text-stone-600 tabular-nums">
+                <span>
+                  Quota: <strong>{svc.availableQuantity}</strong> / {svc.totalQuantity}
+                </span>
+                <span>
+                  {svc.requirements?.length ?? 0} Docs • {svc._count?.inquiries ?? 0} Inquiries
+                </span>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-2.5">
+                <Link
+                  href={`/dashboard/visa-immigration/services/${svc.id}`}
+                  className="text-xs font-semibold text-[#1E1B4B] hover:underline"
+                >
+                  Edit Details &amp; Checklist →
+                </Link>
+                <QuickVisaServiceActions
+                  serviceId={svc.id}
+                  publicationStatus={svc.publicationStatus}
+                  serviceStatus={svc.serviceStatus}
+                  availableQuantity={svc.availableQuantity}
+                />
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+
+      <div className="hidden overflow-x-auto rounded-2xl border border-stone-200/90 bg-white shadow-2xs md:block">
         <table className="min-w-full divide-y divide-stone-200 text-left text-sm">
-          <thead className="bg-[#FAF9F6] text-[11px] font-bold uppercase tracking-wider text-stone-500">
+          <thead className="bg-[#F7F8FC] text-[11px] font-bold uppercase tracking-wider text-stone-500">
             <tr>
               <th className="px-4 py-3">Service & Country</th>
               <th className="px-4 py-3">Category</th>
@@ -125,7 +184,7 @@ export default async function AdminVisaServicesListPage({
               </tr>
             ) : (
               services.map((svc: VisaService) => (
-                <tr key={svc.id} className="hover:bg-[#FAF9F6]/70">
+                <tr key={svc.id} className="hover:bg-[#F7F8FC]/70">
                   <td className="px-4 py-3">
                     <div className="font-semibold text-slate-900">{svc.title}</div>
                     <div className="mt-0.5 text-xs text-stone-500">

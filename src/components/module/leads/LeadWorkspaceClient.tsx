@@ -413,9 +413,9 @@ export function LeadWorkspaceClient({
     <div className="space-y-5">
       {/* Live Feedback Toast Banner */}
       {feedback && (
-        <div className="sticky top-18 z-20 flex items-center justify-between rounded-xl bg-[#0A3A23] px-4 py-3 text-sm font-medium text-white shadow-md">
+        <div className="sticky top-18 z-20 flex items-center justify-between rounded-xl bg-[#1E1B4B] px-4 py-3 text-sm font-medium text-white shadow-md">
           <span className="flex items-center gap-2">
-            <Check className="h-4 w-4 text-[#F59E0B]" />
+            <Check className="h-4 w-4 text-[#FB923C]" />
             {feedback}
           </span>
           <button
@@ -430,7 +430,7 @@ export function LeadWorkspaceClient({
       )}
 
       {/* 1. Unified File Overview & State-at-a-Glance Card */}
-      <Card className="border-0 bg-white p-5 sm:p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-5">
+      <Card className="border-0 bg-white p-4 sm:p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-5">
         {/* Top Header: Customer Name, Badges & Contact Actions */}
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div className="space-y-2.5 min-w-0">
@@ -439,7 +439,7 @@ export function LeadWorkspaceClient({
                 {lead.customerName}
               </h1>
               {lead.trackingCode && (
-                <span className="rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-xs font-bold text-[#0A3A23]">
+                <span className="rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-xs font-bold text-[#1E1B4B]">
                   #{lead.trackingCode}
                 </span>
               )}
@@ -480,7 +480,7 @@ export function LeadWorkspaceClient({
                   href={`https://wa.me/${lead.customerPhone.replace(/[^0-9]/g, '')}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#edf7f1] px-3.5 py-2 text-xs font-semibold text-[#0A3A23] transition hover:bg-[#dceee3]"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#EEF2FF] px-3.5 py-2 text-xs font-semibold text-[#1E1B4B] transition hover:bg-[#E0E7FF]"
                 >
                   <MessageSquare className="h-3.5 w-3.5" />
                   WhatsApp
@@ -497,7 +497,7 @@ export function LeadWorkspaceClient({
                 >
                   {copiedTracker ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-[#0A3A23]" />
+                      <Check className="h-3.5 w-3.5 text-[#1E1B4B]" />
                       Copied
                     </>
                   ) : (
@@ -510,7 +510,7 @@ export function LeadWorkspaceClient({
                 <Link
                   href={`/track-status?code=${lead.trackingCode}`}
                   target="_blank"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#0A3A23] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#062416]"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#1E1B4B] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#110E33]"
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
                   Live Tracker
@@ -539,7 +539,7 @@ export function LeadWorkspaceClient({
               <span className="text-xs font-semibold text-slate-600">
                 File Pipeline Stage
               </span>
-              <span className="text-xs font-bold text-[#0A3A23]">
+              <span className="text-xs font-bold text-[#1E1B4B]">
                 {lead.stage === 'LOST'
                   ? 'Closed'
                   : `${Math.max(1, currentForwardIdx + 1)} of ${FORWARD_STAGES.length}`}
@@ -557,13 +557,13 @@ export function LeadWorkspaceClient({
           <button
             type="button"
             onClick={() => setActiveTab('CHECKLISTS')}
-            className="rounded-xl bg-slate-50/90 p-3.5 text-left transition hover:bg-[#edf7f1]/70"
+            className="rounded-xl bg-slate-50/90 p-3.5 text-left transition hover:bg-[#EEF2FF]/70"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-semibold text-slate-600">
                 Processing Steps
               </span>
-              <span className="text-xs font-bold text-[#0A3A23] tabular-nums">
+              <span className="text-xs font-bold text-[#1E1B4B] tabular-nums">
                 {milestonePct}%
               </span>
             </div>
@@ -583,13 +583,13 @@ export function LeadWorkspaceClient({
           <button
             type="button"
             onClick={() => setActiveTab('CHECKLISTS')}
-            className="rounded-xl bg-slate-50/90 p-3.5 text-left transition hover:bg-[#edf7f1]/70"
+            className="rounded-xl bg-slate-50/90 p-3.5 text-left transition hover:bg-[#EEF2FF]/70"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-semibold text-slate-600">
                 Document Verification
               </span>
-              <span className="text-xs font-bold text-[#0A3A23] tabular-nums">
+              <span className="text-xs font-bold text-[#1E1B4B] tabular-nums">
                 {docPct}%
               </span>
             </div>
@@ -617,7 +617,7 @@ export function LeadWorkspaceClient({
             onClick={() =>
               setActiveTab(overdueTasks.length > 0 ? 'NOTES' : 'QUOTATIONS')
             }
-            className="rounded-xl bg-slate-50/90 p-3.5 text-left transition hover:bg-[#edf7f1]/70"
+            className="rounded-xl bg-slate-50/90 p-3.5 text-left transition hover:bg-[#EEF2FF]/70"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-semibold text-slate-600">
@@ -642,7 +642,7 @@ export function LeadWorkspaceClient({
                   {overdueTasks.length} Overdue Follow-Up
                 </span>
               ) : effectiveTotalCost > 0 ? (
-                <span className="text-[#0A3A23] font-medium tabular-nums">
+                <span className="text-[#1E1B4B] font-medium tabular-nums">
                   Cost {formatCurrency(effectiveTotalCost, billingCurrency)} · Paid{' '}
                   {formatCurrency(totalPaid, billingCurrency)}
                 </span>
@@ -661,7 +661,7 @@ export function LeadWorkspaceClient({
         </div>
 
         {/* Clean Key Trip & Requirement Details */}
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-xl bg-[#FAF9F6] px-4 py-3 text-xs text-slate-700">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-xl bg-[#F7F8FC] px-4 py-3 text-xs text-slate-700">
           <span className="inline-flex items-center gap-1.5">
             <MapPin className="h-3.5 w-3.5 text-slate-500" />
             Destination: <strong className="text-slate-900">{lead.destination || 'TBD'}</strong>
@@ -707,9 +707,9 @@ export function LeadWorkspaceClient({
                   onClick={() => handleStageChange(st)}
                   className={`flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold transition-all ${
                     isCurrent
-                      ? 'bg-[#0A3A23] text-white shadow-xs'
+                      ? 'bg-[#1E1B4B] text-white shadow-xs'
                       : isPassed
-                        ? 'bg-white text-[#0A3A23] hover:bg-[#edf7f1]'
+                        ? 'bg-white text-[#1E1B4B] hover:bg-[#EEF2FF]'
                         : 'text-slate-600 hover:bg-white/80 hover:text-slate-900'
                   }`}
                 >
@@ -772,7 +772,7 @@ export function LeadWorkspaceClient({
               }
               className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition ${
                 activeTab === id
-                  ? 'bg-[#0A3A23] text-white shadow-xs'
+                  ? 'bg-[#1E1B4B] text-white shadow-xs'
                   : 'bg-white text-slate-700 shadow-2xs hover:bg-slate-50'
               }`}
             >
@@ -789,7 +789,7 @@ export function LeadWorkspaceClient({
           }
           className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
             activeTab === 'ALL'
-              ? 'bg-[#edf7f1] text-[#0A3A23]'
+              ? 'bg-[#EEF2FF] text-[#1E1B4B]'
               : 'bg-white text-slate-600 shadow-2xs hover:text-slate-900'
           }`}
         >
@@ -808,7 +808,7 @@ export function LeadWorkspaceClient({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <CardTitle className="flex items-center gap-2 text-base">
-                      <Rocket className="h-4 w-4 text-[#0A3A23]" />
+                      <Rocket className="h-4 w-4 text-[#1E1B4B]" />
                       Processing Milestones
                     </CardTitle>
                     <p className="mt-0.5 text-xs text-slate-600">
@@ -825,19 +825,19 @@ export function LeadWorkspaceClient({
                         type="button"
                         disabled={isPending}
                         onClick={handleCompleteNextMilestone}
-                        className="rounded-lg bg-[#edf7f1] px-2.5 py-1 text-xs font-semibold text-[#0A3A23] transition hover:bg-[#dceee3] disabled:opacity-50"
+                        className="rounded-lg bg-[#EEF2FF] px-2.5 py-1 text-xs font-semibold text-[#1E1B4B] transition hover:bg-[#E0E7FF] disabled:opacity-50"
                       >
                         Complete Next Step ✓
                       </button>
                     )}
-                    <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-[#0A3A23] tabular-nums">
+                    <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-[#1E1B4B] tabular-nums">
                       {milestonePct}%
                     </span>
                   </div>
                 </div>
                 <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
                   <div
-                    className="h-full rounded-full bg-[#0A3A23] transition-all"
+                    className="h-full rounded-full bg-[#1E1B4B] transition-all"
                     style={{ width: `${milestonePct}%` }}
                   />
                 </div>
@@ -848,7 +848,7 @@ export function LeadWorkspaceClient({
                     key={m.key || idx}
                     className={`flex flex-col justify-between gap-2.5 rounded-xl px-3.5 py-2.5 text-xs transition sm:flex-row sm:items-center ${
                       m.status === 'DONE'
-                        ? 'bg-[#edf7f1]/70'
+                        ? 'bg-[#EEF2FF]/70'
                         : m.status === 'IN_PROGRESS'
                           ? 'bg-amber-50/75'
                           : 'bg-slate-50/90'
@@ -858,14 +858,14 @@ export function LeadWorkspaceClient({
                       type="button"
                       disabled={isPending}
                       onClick={() => handleToggleMilestoneStatus(idx)}
-                      className="flex items-center gap-2.5 text-left font-medium text-slate-900 hover:text-[#0A3A23]"
+                      className="flex items-center gap-2.5 text-left font-medium text-slate-900 hover:text-[#1E1B4B]"
                     >
                       <span
                         className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
                           m.status === 'DONE'
-                            ? 'bg-[#0A3A23] text-white'
+                            ? 'bg-[#1E1B4B] text-white'
                             : m.status === 'IN_PROGRESS'
-                              ? 'bg-[#D9822B] text-white'
+                              ? 'bg-[#D9480F] text-white'
                               : 'bg-white text-slate-700 shadow-2xs'
                         }`}
                       >
@@ -886,9 +886,9 @@ export function LeadWorkspaceClient({
                             className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${
                               active
                                 ? st === 'DONE'
-                                  ? 'bg-[#0A3A23] text-white'
+                                  ? 'bg-[#1E1B4B] text-white'
                                   : st === 'IN_PROGRESS'
-                                    ? 'bg-[#D9822B] text-white'
+                                    ? 'bg-[#D9480F] text-white'
                                     : 'bg-slate-200 text-slate-900'
                                 : 'text-slate-600 hover:text-slate-950'
                             }`}
@@ -913,7 +913,7 @@ export function LeadWorkspaceClient({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <CardTitle className="flex items-center gap-2 text-base">
-                      <ClipboardCheck className="h-4 w-4 text-[#0A3A23]" />
+                      <ClipboardCheck className="h-4 w-4 text-[#1E1B4B]" />
                       Document Checklist
                     </CardTitle>
                     <p className="mt-0.5 text-xs text-slate-600">
@@ -922,13 +922,13 @@ export function LeadWorkspaceClient({
                       {rejectedDocs > 0 ? ` · ${rejectedDocs} rejected` : ''}
                     </p>
                   </div>
-                  <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-[#0A3A23] tabular-nums">
+                  <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-[#1E1B4B] tabular-nums">
                     {docPct}%
                   </span>
                 </div>
                 <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
                   <div
-                    className="h-full rounded-full bg-[#0A3A23] transition-all"
+                    className="h-full rounded-full bg-[#1E1B4B] transition-all"
                     style={{ width: `${docPct}%` }}
                   />
                 </div>
@@ -939,7 +939,7 @@ export function LeadWorkspaceClient({
                     key={doc.key || idx}
                     className={`flex flex-col justify-between gap-2.5 rounded-xl px-3.5 py-2.5 text-xs transition sm:flex-row sm:items-center ${
                       doc.status === 'VERIFIED'
-                        ? 'bg-[#edf7f1]/70'
+                        ? 'bg-[#EEF2FF]/70'
                         : doc.status === 'REJECTED'
                           ? 'bg-rose-50/80'
                           : doc.status === 'RECEIVED'
@@ -951,7 +951,7 @@ export function LeadWorkspaceClient({
                       type="button"
                       disabled={isPending}
                       onClick={() => handleToggleDocStatus(idx)}
-                      className="text-left font-medium text-slate-900 hover:text-[#0A3A23]"
+                      className="text-left font-medium text-slate-900 hover:text-[#1E1B4B]"
                     >
                       {idx + 1}. {doc.title || `Document ${idx + 1}`}
                     </button>
@@ -968,9 +968,9 @@ export function LeadWorkspaceClient({
                             className={`rounded-md px-2 py-1 text-xs font-semibold transition ${
                               active
                                 ? st === 'VERIFIED'
-                                  ? 'bg-[#0A3A23] text-white'
+                                  ? 'bg-[#1E1B4B] text-white'
                                   : st === 'RECEIVED'
-                                    ? 'bg-[#D9822B] text-white'
+                                    ? 'bg-[#D9480F] text-white'
                                     : st === 'REJECTED'
                                       ? 'bg-rose-600 text-white'
                                       : 'bg-slate-200 text-slate-900'
@@ -1012,7 +1012,7 @@ export function LeadWorkspaceClient({
           <Card className="border-0 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <StickyNote className="h-4 w-4 text-[#0A3A23]" />
+                <StickyNote className="h-4 w-4 text-[#1E1B4B]" />
                 Staff Consultation Notes ({notesCount})
               </CardTitle>
             </CardHeader>
@@ -1050,7 +1050,7 @@ export function LeadWorkspaceClient({
           <Card className="border-0 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <Clock className="h-4 w-4 text-[#0A3A23]" />
+                <Clock className="h-4 w-4 text-[#1E1B4B]" />
                 Manual Follow-Up Reminders ({followUps.length})
               </CardTitle>
             </CardHeader>
@@ -1205,7 +1205,7 @@ export function LeadWorkspaceClient({
                   placeholder="Why are you deleting this lead? (e.g. Duplicate entry, test inquiry, wrong submission)"
                   disabled={isDeleting}
                   required
-                  className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0A3A23] focus:outline-none focus:ring-2 focus:ring-[#0A3A23]/15 disabled:opacity-60"
+                  className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1E1B4B] focus:outline-none focus:ring-2 focus:ring-[#1E1B4B]/15 disabled:opacity-60"
                 />
                 <p className="text-[11px] text-slate-500">
                   Minimum 3 characters. Saved in the audit log and database.

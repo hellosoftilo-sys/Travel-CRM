@@ -34,7 +34,7 @@ interface RequirementDraft {
 }
 
 const fieldClass =
-  'w-full rounded-xl bg-slate-50/95 px-4 py-2.5 text-sm sm:text-[15px] text-slate-900 placeholder:text-slate-500 transition-all focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0A3A23]/25';
+  'w-full rounded-xl bg-slate-50/95 px-4 py-2.5 text-sm sm:text-[15px] text-slate-900 placeholder:text-slate-500 transition-all focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1E1B4B]/25';
 
 const labelClass = 'mb-1.5 block text-sm font-semibold text-slate-800';
 
@@ -234,7 +234,7 @@ export default function VisaServiceForm({ countries, initialData }: VisaServiceF
       {/* Section 1: Core Service Identity */}
       <section className={sectionCardClass}>
         <div className="mb-5 flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#edf7f1] text-[#0A3A23]">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#1E1B4B]">
             <Globe2 className="h-4.5 w-4.5" />
           </div>
           <div>
@@ -367,7 +367,7 @@ export default function VisaServiceForm({ countries, initialData }: VisaServiceF
           </div>
         </div>
 
-        <div className="grid gap-4 rounded-2xl bg-[#F4F9F6] p-4 sm:p-5 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-4 rounded-2xl bg-[#F5F7FF] p-4 sm:p-5 md:grid-cols-2 xl:grid-cols-4">
           <div>
             <label className="mb-1 block text-sm font-bold text-slate-900">
               1. Publication Status
@@ -381,7 +381,7 @@ export default function VisaServiceForm({ countries, initialData }: VisaServiceF
                   publicationStatus: e.target.value as VisaPublicationStatus,
                 })
               }
-              className="w-full rounded-xl bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-2xs transition-all focus:outline-none focus:ring-2 focus:ring-[#0A3A23]/25"
+              className="w-full rounded-xl bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-2xs transition-all focus:outline-none focus:ring-2 focus:ring-[#1E1B4B]/25"
             >
               <option value="DRAFT">DRAFT (Internal Only)</option>
               <option
@@ -409,7 +409,7 @@ export default function VisaServiceForm({ countries, initialData }: VisaServiceF
                   serviceStatus: e.target.value as AgencyServiceStatus,
                 })
               }
-              className="w-full rounded-xl bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-2xs transition-all focus:outline-none focus:ring-2 focus:ring-[#0A3A23]/25"
+              className="w-full rounded-xl bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-2xs transition-all focus:outline-none focus:ring-2 focus:ring-[#1E1B4B]/25"
             >
               <option value="ACCEPTING_INQUIRIES">ACCEPTING_INQUIRIES</option>
               <option value="LIMITED">LIMITED (Selective Intake)</option>
@@ -449,7 +449,7 @@ export default function VisaServiceForm({ countries, initialData }: VisaServiceF
                   setFormData((prev) => ({ ...prev, availableQuantity: val }));
                 }
               }}
-              className="w-full rounded-xl bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 shadow-2xs tabular-nums transition-all focus:outline-none focus:ring-2 focus:ring-[#0A3A23]/25"
+              className="w-full rounded-xl bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 shadow-2xs tabular-nums transition-all focus:outline-none focus:ring-2 focus:ring-[#1E1B4B]/25"
             />
           </div>
 
@@ -464,14 +464,14 @@ export default function VisaServiceForm({ countries, initialData }: VisaServiceF
                 min={0}
                 value={formData.displayOrder}
                 onChange={(e) => setFormData({ ...formData, displayOrder: Number(e.target.value) })}
-                className="w-24 rounded-xl bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-2xs transition-all focus:outline-none focus:ring-2 focus:ring-[#0A3A23]/25"
+                className="w-24 rounded-xl bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-2xs transition-all focus:outline-none focus:ring-2 focus:ring-[#1E1B4B]/25"
               />
-              <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 shadow-2xs transition-colors hover:bg-[#edf7f1]">
+              <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 shadow-2xs transition-colors hover:bg-[#EEF2FF]">
                 <input
                   type="checkbox"
                   checked={formData.isFeatured}
                   onChange={(e) => setFormData({ ...formData, isFeatured: e.target.checked })}
-                  className="h-4 w-4 rounded accent-[#0A3A23]"
+                  className="h-4 w-4 rounded accent-[#1E1B4B]"
                 />
                 Featured Service
               </label>
@@ -524,7 +524,7 @@ export default function VisaServiceForm({ countries, initialData }: VisaServiceF
       <section className={sectionCardClass}>
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#edf7f1] text-[#0A3A23]">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#1E1B4B]">
               <FileCheck2 className="h-4.5 w-4.5" />
             </div>
             <div>
@@ -539,7 +539,7 @@ export default function VisaServiceForm({ countries, initialData }: VisaServiceF
           <button
             type="button"
             onClick={addRequirement}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#edf7f1] px-4 py-2 text-sm font-semibold text-[#0A3A23] transition-colors hover:bg-[#dceee3]"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#EEF2FF] px-4 py-2 text-sm font-semibold text-[#1E1B4B] transition-colors hover:bg-[#E0E7FF]"
           >
             <Plus className="h-4 w-4" />
             Add Document Item
@@ -559,7 +559,7 @@ export default function VisaServiceForm({ countries, initialData }: VisaServiceF
                 className="grid items-center gap-3 rounded-xl bg-slate-50/90 p-3.5 md:grid-cols-12"
               >
                 <div className="flex items-center gap-2.5 md:col-span-4">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white text-xs font-bold text-[#0A3A23] shadow-2xs">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white text-xs font-bold text-[#1E1B4B] shadow-2xs">
                     {idx + 1}
                   </span>
                   <input
@@ -567,7 +567,7 @@ export default function VisaServiceForm({ countries, initialData }: VisaServiceF
                     placeholder="Document Title (e.g., Valid Passport)"
                     value={req.title}
                     onChange={(e) => updateRequirement(idx, 'title', e.target.value)}
-                    className="w-full rounded-xl bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#0A3A23]/25"
+                    className="w-full rounded-xl bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#1E1B4B]/25"
                   />
                 </div>
                 <div className="md:col-span-5">
@@ -576,7 +576,7 @@ export default function VisaServiceForm({ countries, initialData }: VisaServiceF
                     placeholder="Additional note / specification (optional)"
                     value={req.description}
                     onChange={(e) => updateRequirement(idx, 'description', e.target.value)}
-                    className="w-full rounded-xl bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#0A3A23]/25"
+                    className="w-full rounded-xl bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#1E1B4B]/25"
                   />
                 </div>
                 <div className="flex items-center justify-between gap-2 md:col-span-3 md:justify-end">
@@ -585,7 +585,7 @@ export default function VisaServiceForm({ countries, initialData }: VisaServiceF
                       type="checkbox"
                       checked={req.isMandatory}
                       onChange={(e) => updateRequirement(idx, 'isMandatory', e.target.checked)}
-                      className="h-4 w-4 rounded accent-[#0A3A23]"
+                      className="h-4 w-4 rounded accent-[#1E1B4B]"
                     />
                     Mandatory
                   </label>
@@ -609,7 +609,7 @@ export default function VisaServiceForm({ countries, initialData }: VisaServiceF
       <section className={sectionCardClass}>
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-[#D9822B]">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-[#D9480F]">
               <ListChecks className="h-4.5 w-4.5" />
             </div>
             <div>
@@ -627,7 +627,7 @@ export default function VisaServiceForm({ countries, initialData }: VisaServiceF
           <button
             type="button"
             onClick={addStep}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#edf7f1] px-4 py-2 text-sm font-semibold text-[#0A3A23] transition-colors hover:bg-[#dceee3]"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#EEF2FF] px-4 py-2 text-sm font-semibold text-[#1E1B4B] transition-colors hover:bg-[#E0E7FF]"
           >
             <Plus className="h-4 w-4" />
             Add Step
@@ -646,7 +646,7 @@ export default function VisaServiceForm({ countries, initialData }: VisaServiceF
                 className="flex flex-col gap-2.5 rounded-xl bg-slate-50/90 p-3.5 sm:flex-row sm:items-center"
               >
                 <div className="flex min-w-0 flex-1 items-center gap-3">
-                  <span className="inline-flex h-8 shrink-0 items-center justify-center rounded-lg bg-white px-3 text-xs font-bold text-[#0A3A23] shadow-2xs">
+                  <span className="inline-flex h-8 shrink-0 items-center justify-center rounded-lg bg-white px-3 text-xs font-bold text-[#1E1B4B] shadow-2xs">
                     Step {idx + 1}
                   </span>
                   <input
@@ -660,7 +660,7 @@ export default function VisaServiceForm({ countries, initialData }: VisaServiceF
                           ? 'e.g., Document checklist verification & translation review'
                           : 'Describe this step clearly...'
                     }
-                    className="w-full rounded-xl bg-white px-3.5 py-2 text-sm sm:text-[15px] text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#0A3A23]/25"
+                    className="w-full rounded-xl bg-white px-3.5 py-2 text-sm sm:text-[15px] text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#1E1B4B]/25"
                   />
                 </div>
 
@@ -673,7 +673,7 @@ export default function VisaServiceForm({ countries, initialData }: VisaServiceF
                         disabled={idx === 0}
                         title="Move step up"
                         aria-label={`Move step ${idx + 1} up`}
-                        className="rounded-lg bg-white p-2 text-slate-700 shadow-2xs transition-colors hover:bg-[#edf7f1] hover:text-[#0A3A23] disabled:opacity-35"
+                        className="rounded-lg bg-white p-2 text-slate-700 shadow-2xs transition-colors hover:bg-[#EEF2FF] hover:text-[#1E1B4B] disabled:opacity-35"
                       >
                         <ArrowUp className="h-4 w-4" />
                       </button>
@@ -683,7 +683,7 @@ export default function VisaServiceForm({ countries, initialData }: VisaServiceF
                         disabled={idx === steps.length - 1}
                         title="Move step down"
                         aria-label={`Move step ${idx + 1} down`}
-                        className="rounded-lg bg-white p-2 text-slate-700 shadow-2xs transition-colors hover:bg-[#edf7f1] hover:text-[#0A3A23] disabled:opacity-35"
+                        className="rounded-lg bg-white p-2 text-slate-700 shadow-2xs transition-colors hover:bg-[#EEF2FF] hover:text-[#1E1B4B] disabled:opacity-35"
                       >
                         <ArrowDown className="h-4 w-4" />
                       </button>
@@ -708,7 +708,7 @@ export default function VisaServiceForm({ countries, initialData }: VisaServiceF
       {/* Section 6: Processing Time, Fees & Reference */}
       <section className={sectionCardClass}>
         <div className="mb-5 flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#edf7f1] text-[#0A3A23]">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#1E1B4B]">
             <BadgeDollarSign className="h-4.5 w-4.5" />
           </div>
           <div>
@@ -811,7 +811,7 @@ export default function VisaServiceForm({ countries, initialData }: VisaServiceF
         <button
           type="submit"
           disabled={loading}
-          className="rounded-xl bg-[#0A3A23] px-6 py-2.5 text-sm font-semibold text-white shadow-sm shadow-[#0A3A23]/20 transition-all hover:bg-[#062416] disabled:opacity-50"
+          className="rounded-xl bg-[#1E1B4B] px-6 py-2.5 text-sm font-semibold text-white shadow-sm shadow-[#1E1B4B]/20 transition-all hover:bg-[#110E33] disabled:opacity-50"
         >
           {loading ? 'Saving...' : initialData ? 'Update Visa Service' : 'Create Visa Service'}
         </button>

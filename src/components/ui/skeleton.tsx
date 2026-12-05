@@ -14,7 +14,7 @@ export function Skeleton({
     tone === 'dark'
       ? 'bg-white/15'
       : tone === 'emerald'
-        ? 'bg-[#dcebe2]'
+        ? 'bg-[#E0E7FF]'
         : 'bg-gray-200/80';
 
   return (

@@ -47,11 +47,11 @@ export default function VisaInquiryForm({
 
   if (!isAccepting) {
     return (
-      <div className="rounded-2xl border border-[#F7D29E] bg-[#FEF3E2] p-6">
-        <h3 className="text-base font-bold text-[#BF6F1E]">
+      <div className="rounded-2xl border border-[#FDBA74] bg-[#FFF7ED] p-6">
+        <h3 className="text-base font-bold text-[#B83B0A]">
           Inquiries Currently Paused for This Service
         </h3>
-        <p className="mt-2 text-sm text-[#BF6F1E]">
+        <p className="mt-2 text-sm text-[#B83B0A]">
           Our agency is currently not accepting new consultation requests for{' '}
           <strong>{serviceTitle}</strong> ({countryName}). Please check back later or browse our other active destination services.
         </p>
@@ -95,23 +95,23 @@ export default function VisaInquiryForm({
 
   if (submittedResult) {
     return (
-      <div className="space-y-4 rounded-2xl border border-[#0A3A23]/20 bg-[#edf7f1] p-6">
-        <div className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-bold text-[#0A3A23] shadow-2xs">
-          <CheckCircle2 className="h-3.5 w-3.5 text-[#D9822B]" />
+      <div className="space-y-4 rounded-2xl border border-[#1E1B4B]/20 bg-[#EEF2FF] p-6">
+        <div className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-bold text-[#1E1B4B] shadow-2xs">
+          <CheckCircle2 className="h-3.5 w-3.5 text-[#D9480F]" />
           Consultation Request Registered
         </div>
-        <h3 className="text-lg font-bold text-[#0A3A23]">
+        <h3 className="text-lg font-bold text-[#1E1B4B]">
           Thank you! Your Visa File Has Been Created
         </h3>
-        <p className="text-sm text-[#062416]">{submittedResult.message}</p>
+        <p className="text-sm text-[#110E33]">{submittedResult.message}</p>
         {submittedResult.trackingCode && (
-          <div className="space-y-3 rounded-xl border border-[#0A3A23]/20 bg-white p-4">
+          <div className="space-y-3 rounded-xl border border-[#1E1B4B]/20 bg-white p-4">
             <div className="flex items-center justify-between gap-2">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-wider text-gray-500">
                   Your File Tracking Code
                 </p>
-                <p className="mt-0.5 font-mono text-xl font-extrabold text-[#0A3A23]">
+                <p className="mt-0.5 font-mono text-xl font-extrabold text-[#1E1B4B]">
                   #{submittedResult.trackingCode}
                 </p>
               </div>
@@ -124,11 +124,11 @@ export default function VisaInquiryForm({
                     setTimeout(() => setCopiedCode(false), 2500);
                   }
                 }}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-[#F9FAFB] px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-100"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-[#F8F9FC] px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-100"
               >
                 {copiedCode ? (
                   <>
-                    <Check className="h-3.5 w-3.5 text-[#0A3A23]" />
+                    <Check className="h-3.5 w-3.5 text-[#1E1B4B]" />
                     Copied
                   </>
                 ) : (
@@ -144,7 +144,7 @@ export default function VisaInquiryForm({
             </p>
             <Link
               href={`/track-status?code=${submittedResult.trackingCode}`}
-              className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#D9822B] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#BF6F1E]"
+              className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#D9480F] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#B83B0A]"
             >
               <Search className="h-3.5 w-3.5" />
               Track My File Status Now →
@@ -161,7 +161,7 @@ export default function VisaInquiryForm({
       className="space-y-4 rounded-2xl border border-gray-200/80 bg-white p-6 shadow-md"
     >
       <div>
-        <h3 className="text-lg font-bold text-[#0A3A23]">
+        <h3 className="text-lg font-bold text-[#1E1B4B]">
           Request a Visa Consultation
         </h3>
         <p className="mt-1 text-xs text-gray-600">
@@ -186,7 +186,7 @@ export default function VisaInquiryForm({
           value={formData.fullName}
           onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
           placeholder="Your full name as on passport"
-          className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:border-[#0A3A23] focus:ring-2 focus:ring-[#0A3A23]/15 focus:outline-none"
+          className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:border-[#1E1B4B] focus:ring-2 focus:ring-[#1E1B4B]/15 focus:outline-none"
         />
       </div>
 
@@ -202,7 +202,7 @@ export default function VisaInquiryForm({
             value={formData.phone}
             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
             placeholder="+8801XXXXXXXXX"
-            className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:border-[#0A3A23] focus:ring-2 focus:ring-[#0A3A23]/15 focus:outline-none"
+            className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:border-[#1E1B4B] focus:ring-2 focus:ring-[#1E1B4B]/15 focus:outline-none"
           />
         </div>
 
@@ -215,7 +215,7 @@ export default function VisaInquiryForm({
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
             placeholder="you@example.com"
-            className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:border-[#0A3A23] focus:ring-2 focus:ring-[#0A3A23]/15 focus:outline-none"
+            className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:border-[#1E1B4B] focus:ring-2 focus:ring-[#1E1B4B]/15 focus:outline-none"
           />
         </div>
       </div>
@@ -230,7 +230,7 @@ export default function VisaInquiryForm({
           value={formData.message}
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
           placeholder="Briefly mention your intended travel timeline, qualification/work background, or questions..."
-          className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:border-[#0A3A23] focus:ring-2 focus:ring-[#0A3A23]/15 focus:outline-none"
+          className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:border-[#1E1B4B] focus:ring-2 focus:ring-[#1E1B4B]/15 focus:outline-none"
         />
       </div>
 
@@ -240,7 +240,7 @@ export default function VisaInquiryForm({
           required
           checked={formData.consentGiven}
           onChange={(e) => setFormData({ ...formData, consentGiven: e.target.checked })}
-          className="mt-0.5 h-4 w-4 rounded border-gray-300 text-[#0A3A23] focus:ring-[#0A3A23]"
+          className="mt-0.5 h-4 w-4 rounded border-gray-300 text-[#1E1B4B] focus:ring-[#1E1B4B]"
         />
         <span>
           I understand that this agency provides visa consultancy and documentation assistance only, that final visa decisions rest solely with the relevant embassy/government authority, and I consent to being contacted regarding my inquiry.
@@ -250,7 +250,7 @@ export default function VisaInquiryForm({
       <button
         type="submit"
         disabled={loading}
-        className="w-full rounded-xl bg-[#D9822B] px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#BF6F1E] disabled:opacity-50"
+        className="w-full rounded-xl bg-[#D9480F] px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#B83B0A] disabled:opacity-50"
       >
         {loading ? 'Submitting Inquiry...' : 'Submit Consultation Request'}
       </button>
@@ -259,21 +259,21 @@ export default function VisaInquiryForm({
         <div className="flex flex-wrap items-center gap-3">
           <a
             href={`tel:${cleanPhone}`}
-            className="inline-flex items-center gap-1.5 font-semibold text-[#0A3A23] hover:text-[#D9822B]"
+            className="inline-flex items-center gap-1.5 font-semibold text-[#1E1B4B] hover:text-[#D9480F]"
           >
-            <Phone className="h-3.5 w-3.5 text-[#D9822B]" />
+            <Phone className="h-3.5 w-3.5 text-[#D9480F]" />
             {brand.phone}
           </a>
           <a
             href={`mailto:${brand.email}`}
-            className="inline-flex items-center gap-1.5 truncate font-semibold text-[#0A3A23] hover:text-[#D9822B]"
+            className="inline-flex items-center gap-1.5 truncate font-semibold text-[#1E1B4B] hover:text-[#D9480F]"
           >
-            <Mail className="h-3.5 w-3.5 shrink-0 text-[#D9822B]" />
+            <Mail className="h-3.5 w-3.5 shrink-0 text-[#D9480F]" />
             <span className="truncate">{brand.email}</span>
           </a>
         </div>
         <p className="flex items-start gap-1.5 text-[11px] leading-relaxed text-gray-500">
-          <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D9822B]" />
+          <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D9480F]" />
           <span>{brand.address}</span>
         </p>
       </div>

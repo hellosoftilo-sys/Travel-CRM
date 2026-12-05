@@ -42,7 +42,7 @@ export function Logo({
             className={cn(
               'font-extrabold tracking-tight font-serif',
               titleSizes,
-              isDarkSurface ? 'text-white' : 'text-[#0A3A23]',
+              isDarkSurface ? 'text-white' : 'text-[#1E1B4B]',
             )}
           >
             {brand.logoPrimary.trim()}
@@ -50,8 +50,9 @@ export function Logo({
           {brand.logoAccent && (
             <span
               className={cn(
-                'font-extrabold text-[#D9822B] tracking-tight font-serif',
+                'font-extrabold tracking-tight font-serif',
                 titleSizes,
+                isDarkSurface ? 'text-[#FDBA74]' : 'text-[#D9480F]',
               )}
             >
               {brand.logoAccent.trim()}
@@ -62,7 +63,7 @@ export function Logo({
           <span
             className={cn(
               'text-[10px] sm:text-[11px] font-bold tracking-wider uppercase -mt-1',
-              isDarkSurface ? 'text-slate-200/90' : 'text-[#0A3A23]/80',
+              isDarkSurface ? 'text-slate-200/90' : 'text-[#1E1B4B]/80',
             )}
           >
             {brand.logoSubtitle}
@@ -72,7 +73,7 @@ export function Logo({
           className={cn(
             'text-[9px] font-medium italic',
             showTagline ? 'block' : 'hidden sm:block',
-            isDarkSurface ? 'text-[#F7D29E]' : 'text-[#D9822B]',
+            isDarkSurface ? 'text-[#FDBA74]' : 'text-[#D9480F]',
           )}
         >
           {brand.tagline}

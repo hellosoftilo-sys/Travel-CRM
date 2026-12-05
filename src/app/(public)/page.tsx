@@ -59,17 +59,19 @@ export default async function PublicHomePage() {
       )}
       <HeroSection />
 
+      <UniversalTravelPillars hasPackages={packages.length > 0} />
+
       <AirTicketCheckSection />
 
       {/* Featured Tour & Hajj Packages */}
       {packages.length > 0 && (
-        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+          <div className="mb-8 flex flex-col justify-between gap-4 border-l-4 border-[#D9480F] pl-4 sm:flex-row sm:items-end">
             <div>
-              <span className="inline-block rounded-full bg-[#FEF3E2] px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-[#BF6F1E]">
+              <span className="inline-block rounded-full bg-[#FFF7ED] px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-[#B83B0A]">
                 Curated Journeys
               </span>
-              <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#0A3A23] sm:text-3xl">
+              <h2 className="mt-2 font-serif text-2xl font-extrabold tracking-tight text-[#1E1B4B] sm:text-3xl">
                 Featured Tour &amp; Hajj Packages
               </h2>
             </div>
@@ -88,19 +90,19 @@ export default async function PublicHomePage() {
 
       {/* Popular Visa & Immigration Destinations Preview */}
       {countries.length > 0 && (
-        <section className="border-t border-gray-200/80 bg-[#F0F7F3] py-14">
+        <section className="border-t border-gray-200/80 bg-[#F3F5FF] py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="mb-8 flex flex-col justify-between gap-4 border-l-4 border-[#1E1B4B] pl-4 sm:flex-row sm:items-end">
               <div>
-                <span className="inline-block rounded-full border border-[#0A3A23]/20 bg-white px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-[#0A3A23]">
+                <span className="inline-block rounded-full border border-[#1E1B4B]/20 bg-white px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-[#1E1B4B]">
                   Visa Checklists
                 </span>
-                <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#0A3A23] sm:text-3xl">
+                <h2 className="mt-2 font-serif text-2xl font-extrabold tracking-tight text-[#1E1B4B] sm:text-3xl">
                   Popular Visa Destinations
                 </h2>
               </div>
               <Link href="/visa-services">
-                <Button variant="outline">All Countries →</Button>
+                <Button variant="outline">Explore All Countries →</Button>
               </Link>
             </div>
 
@@ -116,8 +118,6 @@ export default async function PublicHomePage() {
           </div>
         </section>
       )}
-
-      <UniversalTravelPillars hasPackages={packages.length > 0} />
 
       <FeaturesSection />
 

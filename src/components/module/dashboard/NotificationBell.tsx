@@ -61,10 +61,10 @@ function getCategoryStyle(item: DashboardNotificationItem): {
   switch (item.category as NotificationCategory) {
     case 'WEB_INQUIRY':
       return {
-        icon: <Inbox className="h-4 w-4 text-[#BF6F1E]" />,
-        iconBg: 'bg-[#FEF3E2] border-[#F7D29E]',
-        accentBar: 'bg-[#D9822B]',
-        pillClass: 'bg-[#FEF3E2] text-[#9A5412] border-[#F7D29E]',
+        icon: <Inbox className="h-4 w-4 text-[#B83B0A]" />,
+        iconBg: 'bg-[#FFF7ED] border-[#FDBA74]',
+        accentBar: 'bg-[#D9480F]',
+        pillClass: 'bg-[#FFF7ED] text-[#9A3412] border-[#FDBA74]',
       };
     case 'FOLLOW_UP':
       return item.priority === 'CRITICAL'
@@ -82,10 +82,10 @@ function getCategoryStyle(item: DashboardNotificationItem): {
           };
     case 'QUOTATION_APPROVAL':
       return {
-        icon: <FileCheck2 className="h-4 w-4 text-[#0A3A23]" />,
-        iconBg: 'bg-[#edf7f1] border-[#b7dec7]',
-        accentBar: 'bg-[#0A3A23]',
-        pillClass: 'bg-[#edf7f1] text-[#0A3A23] border-[#b7dec7]',
+        icon: <FileCheck2 className="h-4 w-4 text-[#1E1B4B]" />,
+        iconBg: 'bg-[#EEF2FF] border-[#C7D2FE]',
+        accentBar: 'bg-[#1E1B4B]',
+        pillClass: 'bg-[#EEF2FF] text-[#1E1B4B] border-[#C7D2FE]',
       };
     case 'LEAD_ACTION':
       return {
@@ -216,11 +216,11 @@ export function NotificationBell() {
         <Link
           href="/dashboard/visa-immigration/inquiries"
           title="Open Unread Web Inquiries"
-          className="hidden items-center gap-1.5 rounded-xl border border-[#F7D29E] bg-[#FEF3E2] px-2.5 py-1.5 text-[11px] font-bold text-[#9A5412] transition hover:bg-[#FDE6C4] sm:inline-flex whitespace-nowrap"
+          className="hidden items-center gap-1.5 rounded-xl border border-[#FDBA74] bg-[#FFF7ED] px-2.5 py-1.5 text-[11px] font-bold text-[#9A3412] transition hover:bg-[#FED7AA] sm:inline-flex whitespace-nowrap"
         >
           <span className="relative flex h-2 w-2 shrink-0">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#D9822B] opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#D9822B]" />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#D9480F] opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#D9480F]" />
           </span>
           <span className="tabular-nums">{counts.unreadWebInquiries}</span>
           <span className="hidden xl:inline">Unread Web Inquiries</span>
@@ -238,7 +238,7 @@ export function NotificationBell() {
         className={cn(
           'relative inline-flex h-9 w-9 items-center justify-center rounded-xl border transition focus:outline-none',
           open
-            ? 'border-[#0A3A23] bg-[#edf7f1] text-[#0A3A23]'
+            ? 'border-[#1E1B4B] bg-[#EEF2FF] text-[#1E1B4B]'
             : 'border-gray-200/90 bg-gray-50/70 text-gray-700 hover:bg-gray-100',
         )}
       >
@@ -249,7 +249,7 @@ export function NotificationBell() {
               'absolute -top-1.5 -right-1.5 flex min-w-[18px] items-center justify-center rounded-full px-1 py-0.5 text-[10px] font-extrabold leading-none text-white ring-2 ring-white tabular-nums',
               counts.overdueFollowUps > 0 || counts.unreadWebInquiries > 0
                 ? 'bg-rose-600'
-                : 'bg-[#D9822B]',
+                : 'bg-[#D9480F]',
             )}
           >
             {counts.totalUnread > 99 ? '99+' : counts.totalUnread}
@@ -261,20 +261,20 @@ export function NotificationBell() {
       {open && (
         <div className="fixed top-16 right-3 left-3 z-50 flex max-h-[calc(100vh-5rem)] flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-2xl sm:absolute sm:top-full sm:right-0 sm:left-auto sm:mt-2 sm:w-[440px]">
           {/* Header */}
-          <div className="flex items-start justify-between gap-3 border-b border-stone-100 bg-[#FAF9F6] px-4 py-3.5">
+          <div className="flex items-start justify-between gap-3 border-b border-stone-100 bg-[#F7F8FC] px-4 py-3.5">
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-sm font-bold text-slate-900">
                   Notifications Center
                 </h2>
                 {counts.totalUnread > 0 && (
-                  <span className="rounded-full bg-[#0A3A23] px-2 py-0.5 text-[10px] font-bold text-white tabular-nums">
+                  <span className="rounded-full bg-[#1E1B4B] px-2 py-0.5 text-[10px] font-bold text-white tabular-nums">
                     {counts.totalUnread} Unread
                   </span>
                 )}
               </div>
               <p className="mt-0.5 text-[11px] text-stone-500">
-                <strong className="text-[#9A5412]">
+                <strong className="text-[#9A3412]">
                   {counts.unreadWebInquiries} unread web{' '}
                   {counts.unreadWebInquiries === 1 ? 'inquiry' : 'inquiries'}
                 </strong>{' '}
@@ -299,7 +299,7 @@ export function NotificationBell() {
                   type="button"
                   onClick={() => void markAllRead()}
                   disabled={isUpdating}
-                  className="inline-flex items-center gap-1 rounded-lg border border-stone-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0A3A23] transition hover:bg-[#edf7f1] disabled:opacity-50"
+                  className="inline-flex items-center gap-1 rounded-lg border border-stone-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#1E1B4B] transition hover:bg-[#EEF2FF] disabled:opacity-50"
                 >
                   <CheckCheck className="h-3.5 w-3.5" />
                   <span>Mark all read</span>
@@ -316,14 +316,14 @@ export function NotificationBell() {
               className={cn(
                 'rounded-xl border px-2.5 py-1.5 text-left transition',
                 counts.unreadWebInquiries > 0
-                  ? 'border-[#F7D29E] bg-[#FEF3E2]/70 hover:bg-[#FEF3E2]'
+                  ? 'border-[#FDBA74] bg-[#FFF7ED]/70 hover:bg-[#FFF7ED]'
                   : 'border-stone-200 bg-stone-50/70 hover:bg-stone-100',
               )}
             >
               <p className="text-[10px] font-semibold uppercase tracking-wider text-stone-500">
                 Unread Web
               </p>
-              <p className="mt-0.5 text-sm font-extrabold text-[#9A5412] tabular-nums">
+              <p className="mt-0.5 text-sm font-extrabold text-[#9A3412] tabular-nums">
                 {counts.unreadWebInquiries}
                 <span className="ml-1 text-[10px] font-medium text-stone-500">
                   / {counts.totalWebInquiries}
@@ -365,14 +365,14 @@ export function NotificationBell() {
               className={cn(
                 'rounded-xl border px-2.5 py-1.5 text-left transition',
                 counts.pendingDraftQuotations > 0
-                  ? 'border-[#b7dec7] bg-[#edf7f1]/80 hover:bg-[#edf7f1]'
+                  ? 'border-[#C7D2FE] bg-[#EEF2FF]/80 hover:bg-[#EEF2FF]'
                   : 'border-stone-200 bg-stone-50/70 hover:bg-stone-100',
               )}
             >
               <p className="text-[10px] font-semibold uppercase tracking-wider text-stone-500">
                 Draft Quotes
               </p>
-              <p className="mt-0.5 text-sm font-extrabold text-[#0A3A23] tabular-nums">
+              <p className="mt-0.5 text-sm font-extrabold text-[#1E1B4B] tabular-nums">
                 {counts.pendingDraftQuotations}
                 <span className="ml-1 text-[10px] font-medium text-stone-500">
                   pending
@@ -419,7 +419,7 @@ export function NotificationBell() {
                   className={cn(
                     'inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-semibold transition',
                     isActive
-                      ? 'bg-[#0A3A23] text-white'
+                      ? 'bg-[#1E1B4B] text-white'
                       : 'text-stone-600 hover:bg-stone-200/70',
                   )}
                 >
@@ -431,7 +431,7 @@ export function NotificationBell() {
                         isActive
                           ? 'bg-white/20 text-white'
                           : tab.highlight
-                            ? 'bg-[#D9822B] text-white'
+                            ? 'bg-[#D9480F] text-white'
                             : 'bg-stone-200 text-stone-700',
                       )}
                     >
@@ -445,15 +445,15 @@ export function NotificationBell() {
 
           {/* Sub-action when viewing Web Inquiries tab */}
           {activeTab === 'WEB' && counts.unreadWebInquiries > 0 && (
-            <div className="flex items-center justify-between border-b border-amber-100 bg-[#FEF3E2]/50 px-3.5 py-2 text-[11px]">
-              <span className="font-medium text-[#9A5412]">
+            <div className="flex items-center justify-between border-b border-amber-100 bg-[#FFF7ED]/50 px-3.5 py-2 text-[11px]">
+              <span className="font-medium text-[#9A3412]">
                 {counts.unreadWebInquiries} unread website inquiry waiting
               </span>
               <button
                 type="button"
                 onClick={() => void markWebInquiriesRead()}
                 disabled={isUpdating}
-                className="font-bold text-[#0A3A23] hover:underline disabled:opacity-50"
+                className="font-bold text-[#1E1B4B] hover:underline disabled:opacity-50"
               >
                 Mark web read
               </button>
@@ -464,7 +464,7 @@ export function NotificationBell() {
           <div className="max-h-[380px] flex-1 divide-y divide-stone-100 overflow-y-auto">
             {filteredItems.length === 0 ? (
               <div className="flex flex-col items-center justify-center px-6 py-12 text-center">
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-stone-200 bg-stone-50 text-[#0A3A23]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-stone-200 bg-stone-50 text-[#1E1B4B]">
                   <Sparkles className="h-5 w-5" />
                 </div>
                 <p className="mt-3 text-sm font-semibold text-slate-900">
@@ -487,7 +487,7 @@ export function NotificationBell() {
                       'group relative flex items-start gap-3 px-4 py-3 transition-colors',
                       item.read
                         ? 'bg-white hover:bg-stone-50/80'
-                        : 'bg-[#FAF9F6] hover:bg-stone-50',
+                        : 'bg-[#F7F8FC] hover:bg-stone-50',
                     )}
                   >
                     {!item.read && (
@@ -521,7 +521,7 @@ export function NotificationBell() {
                       <div className="flex items-start justify-between gap-2">
                         <p
                           className={cn(
-                            'text-xs leading-snug group-hover:text-[#0A3A23]',
+                            'text-xs leading-snug group-hover:text-[#1E1B4B]',
                             item.read
                               ? 'font-medium text-slate-700'
                               : 'font-bold text-slate-900',
@@ -532,7 +532,7 @@ export function NotificationBell() {
                         {!item.read && (
                           <span
                             title="Unread"
-                            className="mt-1 h-2 w-2 shrink-0 rounded-full bg-[#D9822B]"
+                            className="mt-1 h-2 w-2 shrink-0 rounded-full bg-[#D9480F]"
                           />
                         )}
                       </div>
@@ -572,7 +572,7 @@ export function NotificationBell() {
                         }}
                         disabled={isUpdating}
                         title="Mark as read"
-                        className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-stone-200 bg-white text-stone-500 opacity-80 transition hover:border-[#0A3A23] hover:text-[#0A3A23] group-hover:opacity-100"
+                        className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-stone-200 bg-white text-stone-500 opacity-80 transition hover:border-[#1E1B4B] hover:text-[#1E1B4B] group-hover:opacity-100"
                       >
                         <Check className="h-3 w-3" />
                       </button>
@@ -584,11 +584,11 @@ export function NotificationBell() {
           </div>
 
           {/* Footer Quick Links */}
-          <div className="flex items-center justify-between gap-2 border-t border-stone-100 bg-[#FAF9F6] px-4 py-2.5 text-xs">
+          <div className="flex items-center justify-between gap-2 border-t border-stone-100 bg-[#F7F8FC] px-4 py-2.5 text-xs">
             <Link
               href="/dashboard/visa-immigration/inquiries"
               onClick={() => setOpen(false)}
-              className="font-semibold text-[#0A3A23] hover:text-[#D9822B]"
+              className="font-semibold text-[#1E1B4B] hover:text-[#D9480F]"
             >
               Web Visa Inquiries ({counts.unreadWebInquiries} unread) →
             </Link>

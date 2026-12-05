@@ -85,7 +85,7 @@ export default function RootLayout({
       lang="en"
       className={`${jakarta.variable} ${playfair.variable} ${geistMono.variable} h-full scroll-smooth antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#F9FAFB] text-[#1F2937] font-sans">
+      <body className="min-h-full flex flex-col bg-[#F8F9FC] text-[#1F2937] font-sans">
         {children}
       </body>
     </html>

@@ -85,7 +85,7 @@ export default async function VisaServiceDetailPage({
   const steps = service.applicationProcessSteps || [];
 
   return (
-    <div className="min-h-screen bg-[#F9FAFB] py-10">
+    <div className="min-h-screen bg-[#F8F9FC] py-10">
       <JsonLd data={buildVisaServiceJsonLd(service, brand)} />
       <JsonLd
         data={buildBreadcrumbJsonLd([
@@ -101,15 +101,15 @@ export default async function VisaServiceDetailPage({
       <div className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-gray-500">
-          <Link href="/visa-services" className="hover:text-[#0A3A23]">
+          <Link href="/visa-services" className="hover:text-[#1E1B4B]">
             Visa &amp; Immigration
           </Link>
           <span>/</span>
-          <Link href={`/visa-services/${country.slug}`} className="hover:text-[#0A3A23]">
+          <Link href={`/visa-services/${country.slug}`} className="hover:text-[#1E1B4B]">
             {country.name}
           </Link>
           <span>/</span>
-          <span className="text-[#0A3A23]">{service.title}</span>
+          <span className="text-[#1E1B4B]">{service.title}</span>
         </div>
 
         <div className="grid gap-8 lg:grid-cols-12">
@@ -118,7 +118,7 @@ export default async function VisaServiceDetailPage({
             <div className="rounded-2xl border border-gray-200/80 bg-white p-6 shadow-xs sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
-                  <span className="inline-flex h-7 items-center rounded-lg border border-[#0A3A23]/15 bg-[#edf7f1] px-2 font-mono text-xs font-bold text-[#0A3A23]">
+                  <span className="inline-flex h-7 items-center rounded-lg border border-[#1E1B4B]/15 bg-[#EEF2FF] px-2 font-mono text-xs font-bold text-[#1E1B4B]">
                     {country.isoCode || country.name.slice(0, 2)}
                   </span>
                   <span className="text-sm font-bold text-gray-800">{country.name}</span>
@@ -130,22 +130,22 @@ export default async function VisaServiceDetailPage({
                 <AgencyServiceStatusBadge status={service.serviceStatus} />
               </div>
 
-              <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-[#0A3A23] sm:text-3xl">
+              <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-[#1E1B4B] sm:text-3xl">
                 {service.title}
               </h1>
               <p className="mt-2 text-base text-gray-600">{service.shortDescription}</p>
 
               {/* Key Metrics */}
-              <div className="mt-6 grid gap-4 rounded-xl border border-gray-100 bg-[#F9FAFB] p-4 sm:grid-cols-3">
+              <div className="mt-6 grid gap-4 rounded-xl border border-gray-100 bg-[#F8F9FC] p-4 sm:grid-cols-3">
                 <div>
                   <span className="text-xs text-gray-500">Indicative Processing Time</span>
-                  <p className="mt-1 text-sm font-bold text-[#0A3A23]">
+                  <p className="mt-1 text-sm font-bold text-[#1E1B4B]">
                     {service.estimatedProcessingTime || 'Varies by Embassy'}
                   </p>
                 </div>
                 <div>
                   <span className="text-xs text-gray-500">Total Cost</span>
-                  <p className="mt-1 text-sm font-bold text-[#0A3A23] tabular-nums">
+                  <p className="mt-1 text-sm font-bold text-[#1E1B4B] tabular-nums">
                     {service.agencyServiceFee
                       ? `${service.currency} ${Number(service.agencyServiceFee).toLocaleString()}`
                       : 'Contact for Assessment'}
@@ -161,7 +161,7 @@ export default async function VisaServiceDetailPage({
 
               {service.fullDescription && (
                 <div className="mt-6">
-                  <h2 className="text-base font-bold text-[#0A3A23]">
+                  <h2 className="text-base font-bold text-[#1E1B4B]">
                     Service Scope &amp; Overview
                   </h2>
                   <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-gray-700">
@@ -171,11 +171,11 @@ export default async function VisaServiceDetailPage({
               )}
 
               {service.eligibilityInfo && (
-                <div className="mt-6 rounded-xl border border-[#0A3A23]/15 bg-[#edf7f1] p-4">
-                  <h2 className="text-sm font-bold text-[#0A3A23]">
+                <div className="mt-6 rounded-xl border border-[#1E1B4B]/15 bg-[#EEF2FF] p-4">
+                  <h2 className="text-sm font-bold text-[#1E1B4B]">
                     General Eligibility Guidance
                   </h2>
-                  <p className="mt-1.5 whitespace-pre-line text-sm text-[#062416]">
+                  <p className="mt-1.5 whitespace-pre-line text-sm text-[#110E33]">
                     {service.eligibilityInfo}
                   </p>
                 </div>
@@ -184,7 +184,7 @@ export default async function VisaServiceDetailPage({
 
             {/* Required Documents Checklist */}
             <div className="rounded-2xl border border-gray-200/80 bg-white p-6 shadow-xs sm:p-8">
-              <h2 className="text-lg font-bold text-[#0A3A23]">
+              <h2 className="text-lg font-bold text-[#1E1B4B]">
                 Required Documents Checklist ({requirements.length})
               </h2>
               <p className="mt-1 text-xs text-gray-500">
@@ -208,7 +208,7 @@ export default async function VisaServiceDetailPage({
                       <span
                         className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
                           req.isMandatory
-                            ? 'bg-[#0A3A23] text-white'
+                            ? 'bg-[#1E1B4B] text-white'
                             : 'bg-gray-100 text-gray-600'
                         }`}
                       >
@@ -223,13 +223,13 @@ export default async function VisaServiceDetailPage({
             {/* Step-by-Step Application Assistance */}
             {steps.length > 0 && (
               <div className="rounded-2xl border border-gray-200/80 bg-white p-6 shadow-xs sm:p-8">
-                <h2 className="text-lg font-bold text-[#0A3A23]">
+                <h2 className="text-lg font-bold text-[#1E1B4B]">
                   How Our Application Assistance Works
                 </h2>
                 <ol className="mt-4 space-y-3">
                   {steps.map((step: string, index: number) => (
                     <li key={index} className="flex items-start gap-3">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#D9822B] text-xs font-bold text-white">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#D9480F] text-xs font-bold text-white">
                         {index + 1}
                       </span>
                       <span className="pt-0.5 text-sm text-gray-700">{step}</span>
@@ -240,13 +240,13 @@ export default async function VisaServiceDetailPage({
             )}
 
             {/* Compliance Disclaimer */}
-            <div className="space-y-2 rounded-2xl border border-[#F7D29E] bg-[#FEF3E2] p-5 text-xs text-[#BF6F1E]">
+            <div className="space-y-2 rounded-2xl border border-[#FDBA74] bg-[#FFF7ED] p-5 text-xs text-[#B83B0A]">
               <p className="font-bold">Mandatory Immigration &amp; Compliance Disclaimer</p>
               <p>
                 {service.disclaimer ||
                   'Our agency provides visa application consultancy, document review, and appointment guidance only. Visa issuance, processing times, and work/study permit approvals are determined solely by the relevant embassy or immigration authority. No visa is ever guaranteed.'}
               </p>
-              <div className="flex flex-wrap items-center gap-4 pt-2 text-[11px] text-[#BF6F1E]">
+              <div className="flex flex-wrap items-center gap-4 pt-2 text-[11px] text-[#B83B0A]">
                 {service.lastVerifiedAt && (
                   <span>
                     Last Reviewed by Agency Staff:{' '}

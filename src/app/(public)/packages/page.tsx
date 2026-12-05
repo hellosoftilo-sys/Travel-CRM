@@ -118,7 +118,7 @@ export default async function PublicPackagesPage({
   const packageSectors = PACKAGE_CATEGORIES.map((key) => SECTOR_CATALOG[key]);
 
   return (
-    <div className="min-h-screen bg-[#F9FAFB]">
+    <div className="min-h-screen bg-[#F8F9FC]">
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: 'Home', path: '/' },
@@ -138,7 +138,7 @@ export default async function PublicPackagesPage({
         />
       )}
       {/* Compact Photographic Packages Banner */}
-      <section className="relative overflow-hidden border-b border-[#062416] bg-[#062416] pt-8 pb-12 text-white sm:pt-10 sm:pb-14">
+      <section className="relative overflow-hidden border-b border-[#110E33] bg-[#110E33] pt-8 pb-12 text-white sm:pt-10 sm:pb-14">
         <Image
           src="/images/packages-hero-bg.jpg"
           alt="Scenic coastal destination and golden hour travel view"
@@ -148,20 +148,20 @@ export default async function PublicPackagesPage({
           className="object-cover object-center"
         />
 
-        {/* Directional Emerald Scrims for Sharp Readability while Preserving Right-Side Destination View */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#062416]/95 via-[#0A3A23]/80 to-[#062416]/35" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#062416]/80 via-transparent to-[#062416]/45" />
+        {/* Directional Indigo Scrims for Sharp Readability while Preserving Right-Side Destination View */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#110E33]/95 via-[#1E1B4B]/80 to-[#110E33]/35" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#110E33]/80 via-transparent to-[#110E33]/45" />
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#F7D29E]/35 bg-[#062416]/65 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#F7D29E] backdrop-blur-md">
-              <Palmtree className="h-3 w-3 text-[#D9822B]" />
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#FDBA74]/35 bg-[#110E33]/65 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#FDBA74] backdrop-blur-md">
+              <Palmtree className="h-3 w-3 text-[#D9480F]" />
               <span>Verified Packages &amp; Pilgrimage</span>
             </div>
 
             <h1 className="mt-2.5 text-2xl font-extrabold leading-tight tracking-tight text-white drop-shadow-xs sm:text-4xl">
               Tour &amp;{' '}
-              <span className="text-[#F7D29E]">Hajj Packages</span>
+              <span className="text-[#FDBA74]">Hajj Packages</span>
             </h1>
 
             <p className="mt-1.5 max-w-xl text-sm text-slate-200 sm:text-base">
@@ -184,7 +184,7 @@ export default async function PublicPackagesPage({
             <div className="flex items-center gap-2">
               <ClearFiltersButton />
               <span className="text-xs font-medium text-gray-500">
-                Showing <strong className="text-[#0A3A23]">{filteredPackages.length}</strong> active package
+                Showing <strong className="text-[#1E1B4B]">{filteredPackages.length}</strong> active package
                 {filteredPackages.length === 1 ? '' : 's'}
               </span>
             </div>
@@ -195,8 +195,8 @@ export default async function PublicPackagesPage({
               href="/packages"
               className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-all ${
                 !activeCategory
-                  ? 'bg-[#0A3A23] text-white shadow-xs'
-                  : 'border border-gray-200 bg-[#F9FAFB] text-gray-700 hover:bg-gray-100'
+                  ? 'bg-[#1E1B4B] text-white shadow-xs'
+                  : 'border border-gray-200 bg-[#F8F9FC] text-gray-700 hover:bg-gray-100'
               }`}
             >
               <Layers className="h-3.5 w-3.5" />
@@ -211,8 +211,8 @@ export default async function PublicPackagesPage({
                   href={`/packages?category=${sector.key}`}
                   className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-all ${
                     isSelected
-                      ? 'bg-[#D9822B] text-white shadow-xs'
-                      : 'border border-gray-200 bg-[#F9FAFB] text-gray-700 hover:bg-gray-100'
+                      ? 'bg-[#D9480F] text-white shadow-xs'
+                      : 'border border-gray-200 bg-[#F8F9FC] text-gray-700 hover:bg-gray-100'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />
@@ -222,7 +222,7 @@ export default async function PublicPackagesPage({
             })}
             <Link
               href="/visa-services"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#0A3A23]/20 bg-[#edf7f1] px-4 py-2 text-xs font-bold text-[#0A3A23] transition hover:bg-[#0A3A23] hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#1E1B4B]/20 bg-[#EEF2FF] px-4 py-2 text-xs font-bold text-[#1E1B4B] transition hover:bg-[#1E1B4B] hover:text-white"
             >
               <Globe className="h-3.5 w-3.5" />
               Looking for Visa or Work Permits? →
@@ -242,8 +242,8 @@ export default async function PublicPackagesPage({
             </div>
           </section>
         ) : (
-          <div className="space-y-3 rounded-2xl border border-dashed border-[#0A3A23]/25 bg-white p-12 text-center">
-            <p className="text-lg font-bold text-[#0A3A23]">
+          <div className="space-y-3 rounded-2xl border border-dashed border-[#1E1B4B]/25 bg-white p-12 text-center">
+            <p className="text-lg font-bold text-[#1E1B4B]">
               No active packages matched your selection.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">

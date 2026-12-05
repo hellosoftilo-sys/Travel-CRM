@@ -134,7 +134,7 @@ export function FinancesDashboardClient({
       {methodEntries.length > 0 && (
         <div className="flex flex-wrap items-center gap-2 rounded-2xl bg-white px-4 py-3 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 mr-2">
-            <Wallet className="h-3.5 w-3.5 text-[#0A3A23]" />
+            <Wallet className="h-3.5 w-3.5 text-[#1E1B4B]" />
             Collections by Method:
           </span>
           {methodEntries.map(([method, total]) => (
@@ -143,7 +143,7 @@ export function FinancesDashboardClient({
               className="rounded-lg bg-slate-50 px-3 py-1 text-xs font-medium text-slate-800 tabular-nums"
             >
               {method.replace(/_/g, ' ')}:{' '}
-              <strong className="text-[#0A3A23]">{formatCurrency(total)}</strong>
+              <strong className="text-[#1E1B4B]">{formatCurrency(total)}</strong>
             </span>
           ))}
         </div>
@@ -153,16 +153,16 @@ export function FinancesDashboardClient({
       <Card className="border-0 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
         <CardHeader className="pb-3">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap gap-2">
+            <div className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap">
               <button
                 type="button"
                 onClick={() => {
                   setActiveTab('RECEIVABLES');
                   setStatusFilter('ALL');
                 }}
-                className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
+                className={`w-full rounded-xl px-4 py-2 text-xs font-semibold transition sm:w-auto ${
                   activeTab === 'RECEIVABLES'
-                    ? 'bg-[#0A3A23] text-white'
+                    ? 'bg-[#1E1B4B] text-white'
                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200/70'
                 }`}
               >
@@ -174,9 +174,9 @@ export function FinancesDashboardClient({
                   setActiveTab('LEDGER');
                   setStatusFilter('ALL');
                 }}
-                className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
+                className={`w-full rounded-xl px-4 py-2 text-xs font-semibold transition sm:w-auto ${
                   activeTab === 'LEDGER'
-                    ? 'bg-[#0A3A23] text-white'
+                    ? 'bg-[#1E1B4B] text-white'
                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200/70'
                 }`}
               >
@@ -184,21 +184,21 @@ export function FinancesDashboardClient({
               </button>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="relative">
+            <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+              <div className="relative w-full sm:w-56">
                 <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
                 <Input
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search customer, receipt #, ref..."
-                  className="h-9 w-56 bg-slate-50 pl-9 text-xs"
+                  className="h-9 w-full bg-slate-50 pl-9 text-xs"
                 />
               </div>
 
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="h-9 rounded-xl bg-slate-50 px-3 text-xs font-medium text-slate-800 ring-1 ring-inset ring-slate-200/80"
+                className="h-9 w-full rounded-xl bg-slate-50 px-3 text-xs font-medium text-slate-800 ring-1 ring-inset ring-slate-200/80 sm:w-auto"
               >
                 <option value="ALL">All Status</option>
                 {activeTab === 'RECEIVABLES' ? (
@@ -225,7 +225,68 @@ export function FinancesDashboardClient({
 
         <CardContent className="p-0">
           {activeTab === 'RECEIVABLES' ? (
-            <div className="overflow-x-auto">
+            <>
+              <div className="divide-y divide-slate-200/80 md:hidden">
+                {filteredReceivables.length === 0 ? (
+                  <div className="py-10 text-center text-sm text-slate-500">
+                    No billed customer records match your filter.
+                  </div>
+                ) : (
+                  filteredReceivables.map((row) => (
+                    <div key={row.leadId} className="space-y-2.5 p-4">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <div className="truncate font-semibold text-slate-900">
+                            {row.customerName}
+                          </div>
+                          <div className="text-xs text-slate-600">
+                            {row.trackingCode ? `#${row.trackingCode} · ` : ''}
+                            {row.destination || 'Trip / Visa'}
+                          </div>
+                        </div>
+                        <StatusBadge status={row.paymentStatus} />
+                      </div>
+
+                      <div className="grid grid-cols-3 gap-2 rounded-xl bg-slate-50 p-2.5 text-xs tabular-nums">
+                        <div>
+                          <span className="block text-[10px] uppercase text-slate-500">Billed</span>
+                          <strong className="text-slate-900">
+                            {formatCurrency(row.totalBilled, row.currency)}
+                          </strong>
+                        </div>
+                        <div>
+                          <span className="block text-[10px] uppercase text-slate-500">Paid</span>
+                          <strong className="text-emerald-700">
+                            {formatCurrency(row.totalPaid, row.currency)}
+                          </strong>
+                        </div>
+                        <div>
+                          <span className="block text-[10px] uppercase text-slate-500">Due</span>
+                          <strong className={row.dueAmount > 0 ? 'text-amber-700' : 'text-emerald-700'}>
+                            {formatCurrency(row.dueAmount, row.currency)}
+                          </strong>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between gap-2 text-xs">
+                        <span className="text-slate-500">
+                          {row.activeQuoteNumber
+                            ? `${row.activeQuoteNumber} (Rev #${row.activeRevision})`
+                            : '—'}
+                        </span>
+                        <Link
+                          href={`/dashboard/leads/${row.leadId}`}
+                          className="inline-flex items-center rounded-lg bg-[#EEF2FF] px-3 py-1.5 font-semibold text-[#1E1B4B]"
+                        >
+                          Collect / View →
+                        </Link>
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+
+              <div className="hidden overflow-x-auto md:block">
               <table className="w-full border-collapse text-left text-sm">
                 <thead className="border-b border-slate-200 bg-slate-100/70 text-xs font-semibold text-slate-700">
                   <tr>
@@ -249,7 +310,7 @@ export function FinancesDashboardClient({
                     filteredReceivables.map((row, index) => (
                       <tr
                         key={row.leadId}
-                        className={`border-b border-slate-200/80 transition hover:bg-[#edf7f1]/45 ${
+                        className={`border-b border-slate-200/80 transition hover:bg-[#EEF2FF]/45 ${
                           index % 2 === 1 ? 'bg-slate-50/70' : 'bg-white'
                         }`}
                       >
@@ -286,7 +347,7 @@ export function FinancesDashboardClient({
                         <td className="py-3 pl-3 pr-5 text-right whitespace-nowrap">
                           <Link
                             href={`/dashboard/leads/${row.leadId}`}
-                            className="inline-flex items-center rounded-lg px-3 py-1.5 text-xs font-semibold text-[#0A3A23] hover:bg-[#edf7f1]"
+                            className="inline-flex items-center rounded-lg px-3 py-1.5 text-xs font-semibold text-[#1E1B4B] hover:bg-[#EEF2FF]"
                           >
                             Collect / View →
                           </Link>
@@ -297,8 +358,103 @@ export function FinancesDashboardClient({
                 </tbody>
               </table>
             </div>
+            </>
           ) : (
-            <div className="overflow-x-auto">
+            <>
+              <div className="divide-y divide-slate-200/80 md:hidden">
+                {filteredPayments.length === 0 ? (
+                  <div className="py-10 text-center text-sm text-slate-500">
+                    No payment records found.
+                  </div>
+                ) : (
+                  filteredPayments.map((p) => {
+                    const isVoid = p.status === 'VOID';
+                    return (
+                      <div key={p.id} className="space-y-2.5 p-4">
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="min-w-0">
+                            <div className="font-mono text-xs font-bold text-[#1E1B4B]">
+                              {p.receiptNumber} · {formatDate(p.paidAt)}
+                            </div>
+                            <Link
+                              href={`/dashboard/leads/${p.leadId}`}
+                              className="mt-0.5 block truncate font-semibold text-slate-900"
+                            >
+                              {p.lead?.customerName || 'Customer'}
+                            </Link>
+                          </div>
+                          <StatusBadge status={p.status} />
+                        </div>
+
+                        <div className="flex items-center justify-between gap-2 text-xs">
+                          <span className="text-slate-600">
+                            {p.method.replace(/_/g, ' ')} {p.reference ? `· ${p.reference}` : ''}
+                          </span>
+                          <span
+                            className={`text-sm font-bold tabular-nums ${
+                              isVoid ? 'text-slate-400 line-through' : 'text-slate-900'
+                            }`}
+                          >
+                            {formatCurrency(p.amount, p.currency)}
+                          </span>
+                        </div>
+
+                        <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
+                          {!isVoid && (
+                            <a
+                              href={`/api/payments/${p.id}/receipt`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              <Button type="button" size="sm" variant="outline" className="h-8 gap-1 text-xs">
+                                <Receipt className="h-3.5 w-3.5" />
+                                Receipt
+                              </Button>
+                            </a>
+                          )}
+                          {!isVoid && isOwner && (
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="ghost"
+                              onClick={() => {
+                                setVoidTargetId(voidTargetId === p.id ? null : p.id);
+                                setVoidReason('');
+                              }}
+                              className="h-8 gap-1 text-xs text-rose-600 hover:bg-rose-50"
+                            >
+                              <XCircle className="h-3.5 w-3.5" />
+                              Void
+                            </Button>
+                          )}
+                        </div>
+
+                        {voidTargetId === p.id && isOwner && (
+                          <div className="flex items-center gap-2 pt-1">
+                            <Input
+                              value={voidReason}
+                              onChange={(e) => setVoidReason(e.target.value)}
+                              placeholder="Void reason..."
+                              className="h-8 flex-1 bg-white text-xs"
+                            />
+                            <Button
+                              type="button"
+                              size="sm"
+                              disabled={isPending}
+                              onClick={() => handleConfirmVoid(p)}
+                              className="h-8 bg-rose-600 text-xs text-white"
+                            >
+                              Confirm
+                            </Button>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+
+              <div className="hidden overflow-x-auto md:block">
               <table className="w-full border-collapse text-left text-sm">
                 <thead className="border-b border-slate-200 bg-slate-100/70 text-xs font-semibold text-slate-700">
                   <tr>
@@ -323,12 +479,12 @@ export function FinancesDashboardClient({
                       return (
                         <tr
                           key={p.id}
-                          className={`border-b border-slate-200/80 transition hover:bg-[#edf7f1]/45 ${
+                          className={`border-b border-slate-200/80 transition hover:bg-[#EEF2FF]/45 ${
                             index % 2 === 1 ? 'bg-slate-50/70' : 'bg-white'
                           }`}
                         >
                           <td className="py-3 pl-5 pr-3">
-                            <div className="font-mono text-xs font-bold text-[#0A3A23]">
+                            <div className="font-mono text-xs font-bold text-[#1E1B4B]">
                               {p.receiptNumber}
                             </div>
                             <div className="text-xs text-slate-600">
@@ -338,7 +494,7 @@ export function FinancesDashboardClient({
                           <td className="px-3 py-3">
                             <Link
                               href={`/dashboard/leads/${p.leadId}`}
-                              className="font-semibold text-slate-900 hover:text-[#0A3A23] hover:underline"
+                              className="font-semibold text-slate-900 hover:text-[#1E1B4B] hover:underline"
                             >
                               {p.lead?.customerName || 'Customer'}
                             </Link>
@@ -432,6 +588,7 @@ export function FinancesDashboardClient({
                 </tbody>
               </table>
             </div>
+            </>
           )}
         </CardContent>
       </Card>

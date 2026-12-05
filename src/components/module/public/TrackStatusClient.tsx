@@ -120,12 +120,12 @@ export function TrackStatusClient() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F9FAFB]">
-      <section className="relative overflow-hidden border-b border-[#062416] bg-gradient-to-br from-[#062416] via-[#0A3A23] to-[#125734] py-12 text-white">
-        <div className="pointer-events-none absolute -top-20 right-0 h-72 w-72 rounded-full bg-[#D9822B]/20 blur-3xl" />
+    <div className="min-h-screen bg-[#F8F9FC]">
+      <section className="relative overflow-hidden border-b border-[#110E33] bg-gradient-to-br from-[#110E33] via-[#1E1B4B] to-[#312E81] py-12 text-white">
+        <div className="pointer-events-none absolute -top-20 right-0 h-72 w-72 rounded-full bg-[#D9480F]/20 blur-3xl" />
         <div className="pointer-events-none absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px]" />
         <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <span className="inline-flex rounded-full border border-[#D9822B]/40 bg-[#D9822B]/20 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#F7D29E]">
+          <span className="inline-flex rounded-full border border-[#D9480F]/40 bg-[#D9480F]/20 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#FDBA74]">
             24/7 Live File Tracker
           </span>
           <h1 className="mt-3 text-2xl font-extrabold tracking-tight sm:text-4xl">
@@ -166,7 +166,7 @@ export function TrackStatusClient() {
                   setCode('SV-820383');
                   handleLookup('SV-820383');
                 }}
-                className="rounded-lg border border-[#0A3A23]/20 bg-[#edf7f1] px-2.5 py-1 font-mono font-semibold text-[#0A3A23] transition hover:bg-[#0A3A23] hover:text-white"
+                className="rounded-lg border border-[#1E1B4B]/20 bg-[#EEF2FF] px-2.5 py-1 font-mono font-semibold text-[#1E1B4B] transition hover:bg-[#1E1B4B] hover:text-white"
               >
                 SV-820383 (Student)
               </button>
@@ -176,7 +176,7 @@ export function TrackStatusClient() {
                   setCode('WP-102938');
                   handleLookup('WP-102938');
                 }}
-                className="rounded-lg border border-[#F7D29E] bg-[#FEF3E2] px-2.5 py-1 font-mono font-semibold text-[#BF6F1E] transition hover:bg-[#D9822B] hover:text-white"
+                className="rounded-lg border border-[#FDBA74] bg-[#FFF7ED] px-2.5 py-1 font-mono font-semibold text-[#B83B0A] transition hover:bg-[#D9480F] hover:text-white"
               >
                 WP-102938 (Work Permit)
               </button>
@@ -184,7 +184,7 @@ export function TrackStatusClient() {
 
             <Link
               href="/contact"
-              className="font-bold text-[#0A3A23] hover:text-[#D9822B] hover:underline"
+              className="font-bold text-[#1E1B4B] hover:text-[#D9480F] hover:underline"
             >
               Don’t have a Tracking Code? Apply Free →
             </Link>
@@ -202,7 +202,7 @@ export function TrackStatusClient() {
         {!(isPending || isFetchingInitial) && trackedFile && sectorMeta && (
           <div className="space-y-6">
             {/* File Header & Progress */}
-            <Card className="space-y-5 border-[#0A3A23]/20 bg-gradient-to-br from-[#F0F7F3] via-white to-[#F9FAFB] p-6">
+            <Card className="space-y-5 border-[#1E1B4B]/20 bg-gradient-to-br from-[#F3F5FF] via-white to-[#F8F9FC] p-6">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <div className="mb-1.5 flex flex-wrap items-center gap-2">
@@ -211,11 +211,11 @@ export function TrackStatusClient() {
                     >
                       {sectorMeta.label}
                     </span>
-                    <span className="rounded-lg border border-gray-200 bg-white px-2 py-0.5 font-mono text-xs font-extrabold text-[#0A3A23]">
+                    <span className="rounded-lg border border-gray-200 bg-white px-2 py-0.5 font-mono text-xs font-extrabold text-[#1E1B4B]">
                       #{trackedFile.trackingCode}
                     </span>
                   </div>
-                  <h2 className="text-xl font-extrabold text-[#0A3A23] sm:text-2xl">
+                  <h2 className="text-xl font-extrabold text-[#1E1B4B] sm:text-2xl">
                     Applicant: {trackedFile.customerName}
                   </h2>
                   <p className="mt-1 text-xs text-gray-500">
@@ -241,7 +241,7 @@ export function TrackStatusClient() {
                   >
                     {copiedLink ? (
                       <>
-                        <Check className="h-3.5 w-3.5 text-[#0A3A23]" />
+                        <Check className="h-3.5 w-3.5 text-[#1E1B4B]" />
                         Link Copied
                       </>
                     ) : (
@@ -256,7 +256,7 @@ export function TrackStatusClient() {
 
               <div className="space-y-2 rounded-xl border border-gray-200/80 bg-white p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span className="font-bold text-[#0A3A23]">
+                  <span className="font-bold text-[#1E1B4B]">
                     Overall Application Progress: {milestonePct}% Complete
                   </span>
                   <span className="tabular-nums text-gray-500">
@@ -266,7 +266,7 @@ export function TrackStatusClient() {
                 </div>
                 <div className="h-2.5 w-full overflow-hidden rounded-full bg-gray-100">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#0A3A23] to-[#D9822B] transition-all"
+                    className="h-full rounded-full bg-gradient-to-r from-[#1E1B4B] to-[#D9480F] transition-all"
                     style={{
                       width: `${Math.max(doneMilestones > 0 ? 8 : 3, milestonePct)}%`,
                     }}
@@ -277,15 +277,15 @@ export function TrackStatusClient() {
 
             {/* Pending Documents Alert */}
             {pendingDocs.length > 0 ? (
-              <div className="space-y-2 rounded-2xl border border-[#F7D29E] bg-[#FEF3E2] p-5">
+              <div className="space-y-2 rounded-2xl border border-[#FDBA74] bg-[#FFF7ED] p-5">
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="flex items-center gap-1.5 text-sm font-bold text-[#BF6F1E]">
-                    <AlertCircle className="h-4 w-4 text-[#D9822B]" />
+                  <h3 className="flex items-center gap-1.5 text-sm font-bold text-[#B83B0A]">
+                    <AlertCircle className="h-4 w-4 text-[#D9480F]" />
                     Pending Documents ({pendingDocs.length})
                   </h3>
                   <a
                     href={`tel:${brand.phone.replace(/\s+/g, '')}`}
-                    className="text-xs font-bold text-[#0A3A23] underline"
+                    className="text-xs font-bold text-[#1E1B4B] underline"
                   >
                     Call {brand.phone}
                   </a>
@@ -294,7 +294,7 @@ export function TrackStatusClient() {
                   {pendingDocs.map((d, i) => (
                     <span
                       key={d.key || i}
-                      className="rounded-lg border border-[#F7D29E] bg-white px-2.5 py-1 text-xs font-semibold text-[#BF6F1E]"
+                      className="rounded-lg border border-[#FDBA74] bg-white px-2.5 py-1 text-xs font-semibold text-[#B83B0A]"
                     >
                       • {d.title || `Document ${i + 1}`}
                     </span>
@@ -303,8 +303,8 @@ export function TrackStatusClient() {
               </div>
             ) : (
               docs.length > 0 && (
-                <div className="flex items-center gap-2 rounded-2xl border border-[#0A3A23]/20 bg-[#edf7f1] p-4 text-xs font-semibold text-[#0A3A23]">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0A3A23]" />
+                <div className="flex items-center gap-2 rounded-2xl border border-[#1E1B4B]/20 bg-[#EEF2FF] p-4 text-xs font-semibold text-[#1E1B4B]">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1E1B4B]" />
                   Great news! All required documents for your file have been received or verified by our team.
                 </div>
               )
@@ -313,11 +313,11 @@ export function TrackStatusClient() {
             {/* Milestones */}
             <Card className="p-6">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                <h3 className="flex items-center gap-2 text-base font-bold text-[#0A3A23]">
-                  <Rocket className="h-4 w-4 text-[#D9822B]" />
+                <h3 className="flex items-center gap-2 text-base font-bold text-[#1E1B4B]">
+                  <Rocket className="h-4 w-4 text-[#D9480F]" />
                   Processing Milestones
                 </h3>
-                <span className="rounded-full border border-[#0A3A23]/20 bg-[#edf7f1] px-2.5 py-0.5 text-xs font-bold text-[#0A3A23]">
+                <span className="rounded-full border border-[#1E1B4B]/20 bg-[#EEF2FF] px-2.5 py-0.5 text-xs font-bold text-[#1E1B4B]">
                   {doneMilestones} of {milestones.length} Completed
                 </span>
               </div>
@@ -330,9 +330,9 @@ export function TrackStatusClient() {
                       key={m.key || idx}
                       className={`flex items-center justify-between rounded-xl border p-3.5 ${
                         isDone
-                          ? 'border-[#0A3A23]/20 bg-[#edf7f1]/70'
+                          ? 'border-[#1E1B4B]/20 bg-[#EEF2FF]/70'
                           : isInProgress
-                            ? 'border-[#F7D29E] bg-[#FEF3E2]/50'
+                            ? 'border-[#FDBA74] bg-[#FFF7ED]/50'
                             : 'border-gray-200 bg-white'
                       }`}
                     >
@@ -340,9 +340,9 @@ export function TrackStatusClient() {
                         <span
                           className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
                             isDone
-                              ? 'bg-[#0A3A23] text-white'
+                              ? 'bg-[#1E1B4B] text-white'
                               : isInProgress
-                                ? 'bg-[#D9822B] text-white'
+                                ? 'bg-[#D9480F] text-white'
                                 : 'bg-gray-200 text-gray-600'
                           }`}
                         >
@@ -362,10 +362,10 @@ export function TrackStatusClient() {
                       <span
                         className={`shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
                           isDone
-                            ? 'border-[#0A3A23]/20 bg-[#edf7f1] text-[#0A3A23]'
+                            ? 'border-[#1E1B4B]/20 bg-[#EEF2FF] text-[#1E1B4B]'
                             : isInProgress
-                              ? 'border-[#F7D29E] bg-[#FEF3E2] text-[#BF6F1E]'
-                              : 'border-gray-200 bg-[#F9FAFB] text-gray-600'
+                              ? 'border-[#FDBA74] bg-[#FFF7ED] text-[#B83B0A]'
+                              : 'border-gray-200 bg-[#F8F9FC] text-gray-600'
                         }`}
                       >
                         {(m.status || 'PENDING').replace(/_/g, ' ')}
@@ -379,8 +379,8 @@ export function TrackStatusClient() {
             {/* Document Checklist */}
             <Card className="p-6">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                <h3 className="flex items-center gap-2 text-base font-bold text-[#0A3A23]">
-                  <ClipboardCheck className="h-4 w-4 text-[#D9822B]" />
+                <h3 className="flex items-center gap-2 text-base font-bold text-[#1E1B4B]">
+                  <ClipboardCheck className="h-4 w-4 text-[#D9480F]" />
                   Document Checklist
                 </h3>
                 <span className="text-xs text-gray-500">
@@ -399,12 +399,12 @@ export function TrackStatusClient() {
                     <span
                       className={`shrink-0 rounded-full border px-2.5 py-0.5 font-semibold ${
                         doc.status === 'VERIFIED'
-                          ? 'border-[#0A3A23]/20 bg-[#edf7f1] text-[#0A3A23]'
+                          ? 'border-[#1E1B4B]/20 bg-[#EEF2FF] text-[#1E1B4B]'
                           : doc.status === 'RECEIVED'
                             ? 'border-gray-300 bg-white text-gray-800'
                             : doc.status === 'REJECTED'
                               ? 'border-rose-200 bg-rose-50 text-rose-700'
-                              : 'border-[#F7D29E] bg-[#FEF3E2] text-[#BF6F1E]'
+                              : 'border-[#FDBA74] bg-[#FFF7ED] text-[#B83B0A]'
                       }`}
                     >
                       {doc.status || 'PENDING'}
@@ -420,21 +420,21 @@ export function TrackStatusClient() {
           <div className="flex flex-wrap items-center gap-4">
             <a
               href={`tel:${brand.phone.replace(/\s+/g, '')}`}
-              className="inline-flex items-center gap-1.5 font-semibold text-[#0A3A23] hover:text-[#D9822B]"
+              className="inline-flex items-center gap-1.5 font-semibold text-[#1E1B4B] hover:text-[#D9480F]"
             >
-              <Phone className="h-3.5 w-3.5 text-[#D9822B]" />
+              <Phone className="h-3.5 w-3.5 text-[#D9480F]" />
               {brand.phone}
             </a>
             <a
               href={`mailto:${brand.email}`}
-              className="inline-flex items-center gap-1.5 font-semibold text-[#0A3A23] hover:text-[#D9822B]"
+              className="inline-flex items-center gap-1.5 font-semibold text-[#1E1B4B] hover:text-[#D9480F]"
             >
-              <Mail className="h-3.5 w-3.5 text-[#D9822B]" />
+              <Mail className="h-3.5 w-3.5 text-[#D9480F]" />
               {brand.email}
             </a>
           </div>
           <span className="inline-flex items-center gap-1.5 text-gray-500">
-            <MapPin className="h-3.5 w-3.5 shrink-0 text-[#D9822B]" />
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-[#D9480F]" />
             {brand.address}
           </span>
         </div>

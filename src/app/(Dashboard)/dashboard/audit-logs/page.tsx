@@ -18,7 +18,34 @@ export default async function AuditLogsPage() {
 
       <Card>
         <CardContent className="pt-6">
-          <div className="overflow-x-auto">
+          {/* Mobile Cards */}
+          <div className="divide-y divide-slate-100 md:hidden">
+            {logsRes.data.map((log) => (
+              <div key={log.id} className="space-y-2 py-3 first:pt-0 last:pb-0">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-medium text-slate-900">
+                    {log.actor?.name || 'System'}
+                  </span>
+                  <Badge variant="info">{log.action}</Badge>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                  <span>
+                    {log.entityType} {log.entityId ? `(${log.entityId.slice(0, 8)}...)` : ''}
+                  </span>
+                  <span>
+                    {formatDate(log.createdAt)} {formatTime(log.createdAt)}
+                  </span>
+                </div>
+              </div>
+            ))}
+            {logsRes.data.length === 0 && (
+              <div className="py-10 text-center text-sm text-slate-500">
+                No audit events recorded yet.
+              </div>
+            )}
+          </div>
+
+          <div className="hidden overflow-x-auto md:block">
             <table className="w-full text-left text-sm">
               <thead className="border-b border-slate-200 text-xs uppercase text-slate-500">
                 <tr>

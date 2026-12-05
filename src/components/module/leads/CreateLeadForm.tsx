@@ -178,7 +178,7 @@ export function CreateLeadForm({
   };
 
   const selectClass =
-    'flex h-10.5 w-full rounded-xl bg-slate-50/95 px-3.5 py-2 text-sm text-slate-900 ring-1 ring-inset ring-slate-200/80 transition focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0A3A23]/30';
+    'flex h-10.5 w-full rounded-xl bg-slate-50/95 px-3.5 py-2 text-sm text-slate-900 ring-1 ring-inset ring-slate-200/80 transition focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1E1B4B]/30';
 
   return (
     <Card className="border-0 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
@@ -201,7 +201,7 @@ export function CreateLeadForm({
           )}
 
           {/* Primary Visa Service / Package Selector */}
-          <div className="space-y-2.5 rounded-2xl bg-[#F4F9F6] p-4 sm:p-5">
+          <div className="space-y-2.5 rounded-2xl bg-[#F5F7FF] p-4 sm:p-5">
             <div>
               <Label htmlFor="catalogOffering">
                 Visa Service or Tour Package *
@@ -210,7 +210,7 @@ export function CreateLeadForm({
                 id="catalogOffering"
                 value={selectedOffering}
                 onChange={(e) => setSelectedOffering(e.target.value)}
-                className="flex h-11 w-full rounded-xl bg-white px-3.5 py-2 text-sm font-medium text-slate-900 shadow-2xs ring-1 ring-inset ring-slate-200/80 transition focus:outline-none focus:ring-2 focus:ring-[#0A3A23]/30"
+                className="flex h-11 w-full rounded-xl bg-white px-3.5 py-2 text-sm font-medium text-slate-900 shadow-2xs ring-1 ring-inset ring-slate-200/80 transition focus:outline-none focus:ring-2 focus:ring-[#1E1B4B]/30"
               >
                 {activeVisaServices.length > 0 && (
                   <optgroup label="Visa & Immigration Services">
@@ -252,7 +252,7 @@ export function CreateLeadForm({
             {!isCustom && (
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-700">
                 <span>
-                  Sector: <strong className="text-[#0A3A23]">{sectorLabel}</strong>
+                  Sector: <strong className="text-[#1E1B4B]">{sectorLabel}</strong>
                 </span>
                 <span>
                   Destination:{' '}

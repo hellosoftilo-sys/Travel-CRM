@@ -98,7 +98,44 @@ export function StaffManagementClient({ staff }: { staff: StaffUser[] }) {
           <CardTitle className="text-base">Authorized Agency Staff</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="overflow-x-auto">
+          {/* Mobile Staff Cards */}
+          <div className="divide-y divide-slate-100 md:hidden">
+            {staff.map((u) => (
+              <div key={u.id} className="space-y-2.5 py-3.5 first:pt-0 last:pb-0">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="truncate font-semibold text-slate-900">{u.name}</p>
+                    <p className="truncate text-xs text-slate-500">{u.email}</p>
+                  </div>
+                  <StatusBadge status={u.status} />
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                  <div className="flex items-center gap-2">
+                    <StatusBadge status={u.role} />
+                    <span>Last login: {formatDate(u.lastLoginAt)}</span>
+                  </div>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={isPending}
+                    onClick={() =>
+                      startTransition(async () => {
+                        const res = await updateStaff(u.id, {
+                          status: u.status === 'ACTIVE' ? 'INACTIVE' : 'ACTIVE',
+                        });
+                        if (!res.success) setError(res.message);
+                      })
+                    }
+                  >
+                    {u.status === 'ACTIVE' ? 'Deactivate' : 'Activate'}
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="hidden overflow-x-auto md:block">
             <table className="w-full text-left text-sm">
               <thead className="border-b border-slate-200 text-xs uppercase text-slate-500">
                 <tr>

@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f9fafb;
+  --background: #F8F9FC;
   --foreground: #1f2937;
-  --brand-green: #0a3a23;
-  --brand-green-dark: #062416;
-  --brand-green-light: #125734;
-  --brand-green-subtle: #edf7f1;
-  --brand-gold: #d9822b;
-  --brand-gold-hover: #bf6f1e;
-  --brand-gold-light: #fef3e2;
-  --brand-gold-border: #f7d29e;
-  --brand-bg: #f9fafb;
+  --brand-green: #1E1B4B;
+  --brand-green-dark: #110E33;
+  --brand-green-light: #312E81;
+  --brand-green-subtle: #EEF2FF;
+  --brand-gold: #D9480F;
+  --brand-gold-hover: #B83B0A;
+  --brand-gold-light: #FFF7ED;
+  --brand-gold-border: #FDBA74;
+  --brand-bg: #F8F9FC;
   --brand-text: #1f2937;
 }
 
@@ -22,15 +22,15 @@
   --font-serif: var(--font-playfair), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --color-brand-green: #0a3a23;
-  --color-brand-green-dark: #062416;
-  --color-brand-green-light: #125734;
-  --color-brand-green-subtle: #edf7f1;
-  --color-brand-gold: #d9822b;
-  --color-brand-gold-hover: #bf6f1e;
-  --color-brand-gold-light: #fef3e2;
-  --color-brand-gold-border: #f7d29e;
-  --color-brand-bg: #f9fafb;
+  --color-brand-green: #1E1B4B;
+  --color-brand-green-dark: #110E33;
+  --color-brand-green-light: #312E81;
+  --color-brand-green-subtle: #EEF2FF;
+  --color-brand-gold: #D9480F;
+  --color-brand-gold-hover: #B83B0A;
+  --color-brand-gold-light: #FFF7ED;
+  --color-brand-gold-border: #FDBA74;
+  --color-brand-bg: #F8F9FC;
   --color-brand-text: #1f2937;
 }
 
@@ -53,7 +53,7 @@
 }
 
 ::selection {
-  background: #0a3a23;
+  background: #1E1B4B;
   color: #ffffff;
 }
 
@@ -99,11 +99,11 @@ select:not(:disabled),
   background: #f1f5f9;
 }
 ::-webkit-scrollbar-thumb {
-  background: #0a3a23;
+  background: #1E1B4B;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #d9822b;
+  background: #D9480F;
 }
 
 @layer utilities {

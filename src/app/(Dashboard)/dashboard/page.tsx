@@ -92,7 +92,7 @@ export default async function DashboardOverviewPage() {
       {/* Interactive Stage Pipeline & Upcoming Follow-ups */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <Card className="border-0 shadow-[0_1px_3px_rgba(15,23,42,0.04)] lg:col-span-7">
-          <CardHeader className="flex flex-row items-center justify-between px-4 pt-4 pb-2.5">
+          <CardHeader className="flex flex-wrap items-center justify-between gap-2 px-4 pt-4 pb-2.5">
             <CardTitle className="text-base">Lead Pipeline</CardTitle>
             <Link href="/dashboard/leads">
               <Button variant="ghost" size="sm">
@@ -110,11 +110,11 @@ export default async function DashboardOverviewPage() {
                   <Link
                     key={st.key}
                     href={`/dashboard/leads?stage=${st.key}`}
-                    className="group flex flex-col justify-between rounded-xl bg-slate-50/90 p-3 transition hover:bg-[#edf7f1]/70"
+                    className="group flex flex-col justify-between rounded-xl bg-slate-50/90 p-3 transition hover:bg-[#EEF2FF]/70"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <StatusBadge status={st.key} />
-                      <span className="text-xs font-medium text-slate-600 group-hover:text-[#0A3A23] tabular-nums">
+                      <span className="text-xs font-medium text-slate-600 group-hover:text-[#1E1B4B] tabular-nums">
                         {pct}%
                       </span>
                     </div>
@@ -124,7 +124,7 @@ export default async function DashboardOverviewPage() {
                       </p>
                       <div className="h-1.5 w-16 overflow-hidden rounded-full bg-slate-200/80">
                         <div
-                          className="h-full rounded-full bg-[#0A3A23] transition-all"
+                          className="h-full rounded-full bg-[#1E1B4B] transition-all"
                           style={{ width: `${Math.max(count > 0 ? 10 : 0, pct)}%` }}
                         />
                       </div>
@@ -137,7 +137,7 @@ export default async function DashboardOverviewPage() {
         </Card>
 
         <Card className="border-0 shadow-[0_1px_3px_rgba(15,23,42,0.04)] lg:col-span-5">
-          <CardHeader className="flex flex-row items-center justify-between px-4 pt-4 pb-2.5">
+          <CardHeader className="flex flex-wrap items-center justify-between gap-2 px-4 pt-4 pb-2.5">
             <CardTitle className="text-base">Upcoming Follow-Ups</CardTitle>
             <Link href="/dashboard/leads">
               <Button variant="ghost" size="sm">
@@ -201,7 +201,7 @@ export default async function DashboardOverviewPage() {
 
       {/* Recent Customer Files */}
       <Card className="overflow-hidden border-0 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
-        <CardHeader className="flex flex-row items-center justify-between px-4 pt-4 pb-2.5">
+        <CardHeader className="flex flex-wrap items-center justify-between gap-2 px-4 pt-4 pb-2.5">
           <CardTitle className="text-base">Recent Customer Files</CardTitle>
           <Link href="/dashboard/leads">
             <Button variant="ghost" size="sm">
@@ -210,7 +210,78 @@ export default async function DashboardOverviewPage() {
           </Link>
         </CardHeader>
         <CardContent className="p-0">
-          <div className="overflow-x-auto">
+          {/* Mobile Card List */}
+          <div className="divide-y divide-slate-100 md:hidden">
+            {recentLeads.map((lead) => {
+              const cat = lead.category ?? 'TOUR';
+              const sectorMeta = SECTOR_CATALOG[cat] ?? SECTOR_CATALOG.TOUR;
+              const milestones = lead.milestoneChecklist || [];
+              const doneMilestones = milestones.filter(
+                (m) => m.status === 'DONE',
+              ).length;
+              const docs = lead.documentChecklist || [];
+              const verifiedDocs = docs.filter(
+                (d) => d.status === 'VERIFIED' || d.status === 'RECEIVED',
+              ).length;
+
+              return (
+                <div key={lead.id} className="space-y-2.5 p-4">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <Link
+                        href={`/dashboard/leads/${lead.id}`}
+                        className="block truncate font-semibold text-slate-900 hover:text-[#1E1B4B]"
+                      >
+                        {lead.customerName}
+                      </Link>
+                      <p className="mt-0.5 truncate text-xs text-slate-600">
+                        {lead.customerPhone || lead.customerEmail || 'No contact'}
+                      </p>
+                    </div>
+                    <StatusBadge status={lead.stage} />
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <span
+                      className={`inline-flex items-center rounded-full px-2 py-0.5 font-medium ${sectorMeta.badgeColor}`}
+                    >
+                      {sectorMeta.shortLabel}
+                    </span>
+                    <span className="text-slate-700">
+                      {lead.destination || 'TBD'}
+                    </span>
+                    {lead.trackingCode && (
+                      <Link
+                        href={`/track-status?code=${lead.trackingCode}`}
+                        target="_blank"
+                        className="rounded-md bg-slate-100 px-1.5 py-0.5 font-mono font-medium text-slate-700"
+                      >
+                        #{lead.trackingCode}
+                      </Link>
+                    )}
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 pt-1 text-xs text-slate-600">
+                    <span>
+                      Steps <strong className="text-slate-900">{doneMilestones}</strong>/{milestones.length} · Docs <strong className="text-slate-900">{verifiedDocs}</strong>/{docs.length}
+                    </span>
+                    <Link href={`/dashboard/leads/${lead.id}`}>
+                      <Button variant="outline" size="sm">
+                        Open →
+                      </Button>
+                    </Link>
+                  </div>
+                </div>
+              );
+            })}
+            {recentLeads.length === 0 && (
+              <div className="py-6 text-center text-sm text-slate-600">
+                No customer files recorded yet.
+              </div>
+            )}
+          </div>
+
+          <div className="hidden overflow-x-auto md:block">
             <table className="w-full text-left text-sm">
               <thead className="bg-slate-50/90 text-xs font-semibold uppercase tracking-wider text-slate-600">
                 <tr>
@@ -248,7 +319,7 @@ export default async function DashboardOverviewPage() {
                             <Link
                               href={`/track-status?code=${lead.trackingCode}`}
                               target="_blank"
-                              className="rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-xs font-medium text-slate-700 hover:text-[#0A3A23]"
+                              className="rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-xs font-medium text-slate-700 hover:text-[#1E1B4B]"
                             >
                               #{lead.trackingCode}
                             </Link>

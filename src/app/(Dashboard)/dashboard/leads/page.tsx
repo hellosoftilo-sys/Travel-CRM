@@ -107,47 +107,166 @@ export default async function DashboardLeadsPage({
       <Card className="overflow-hidden border-0 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
         <CardContent className="p-0">
           {/* Clean Search & Filter Toolbar */}
-          <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-100 bg-white px-5 py-3.5">
-            <div className="flex flex-1 flex-wrap items-center gap-2">
+          <div className="flex flex-col gap-3 border-b border-slate-100 bg-white px-4 py-3.5 sm:px-5">
+            <div className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:items-center">
               <SearchFilter
                 paramName="search"
                 placeholder="Search name, phone, #code, destination..."
-                className="min-w-[220px] max-w-sm"
+                className="sm:max-w-sm"
               />
-              <SelectFilter
-                paramName="category"
-                placeholder="All Sectors"
-                options={CATEGORY_OPTIONS}
-              />
-              <SelectFilter
-                paramName="stage"
-                placeholder="All Stages"
-                options={STAGE_OPTIONS}
-              />
-              <SelectFilter
-                paramName="eligibilityStatus"
-                placeholder="All Eligibility"
-                options={ELIGIBILITY_OPTIONS}
-              />
-              <SelectFilter
-                paramName="source"
-                placeholder="All Sources"
-                options={SOURCE_OPTIONS}
-              />
-              <SelectFilter
-                paramName="sortBy"
-                placeholder="Sort By"
-                options={SORT_BY_OPTIONS}
-              />
-              <ClearFiltersButton />
+              <div className="grid grid-cols-2 gap-2 sm:contents">
+                <SelectFilter
+                  paramName="category"
+                  placeholder="All Sectors"
+                  options={CATEGORY_OPTIONS}
+                />
+                <SelectFilter
+                  paramName="stage"
+                  placeholder="All Stages"
+                  options={STAGE_OPTIONS}
+                />
+                <SelectFilter
+                  paramName="eligibilityStatus"
+                  placeholder="All Eligibility"
+                  options={ELIGIBILITY_OPTIONS}
+                />
+                <SelectFilter
+                  paramName="source"
+                  placeholder="All Sources"
+                  options={SOURCE_OPTIONS}
+                />
+                <SelectFilter
+                  paramName="sortBy"
+                  placeholder="Sort By"
+                  options={SORT_BY_OPTIONS}
+                />
+                <div className="flex items-center">
+                  <ClearFiltersButton />
+                </div>
+              </div>
             </div>
 
-            <span className="text-xs font-medium text-slate-600 whitespace-nowrap tabular-nums">
-              {leadsRes.data.length} of <strong className="text-slate-900">{leadsRes.meta.total}</strong> files
-            </span>
+            <div className="flex items-center justify-end">
+              <span className="text-xs font-medium text-slate-600 whitespace-nowrap tabular-nums">
+                {leadsRes.data.length} of <strong className="text-slate-900">{leadsRes.meta.total}</strong> files
+              </span>
+            </div>
           </div>
 
-          <div className="overflow-x-auto">
+          {/* Mobile Card View */}
+          <div className="divide-y divide-slate-200/80 md:hidden">
+            {leadsRes.data.map((lead) => {
+              const cat = lead.category ?? 'TOUR';
+              const sectorMeta = SECTOR_CATALOG[cat] ?? SECTOR_CATALOG.TOUR;
+              const milestones = lead.milestoneChecklist || [];
+              const doneMilestones = milestones.filter(
+                (m) => m.status === 'DONE',
+              ).length;
+              const docs = lead.documentChecklist || [];
+              const verifiedDocs = docs.filter(
+                (d) => d.status === 'VERIFIED' || d.status === 'RECEIVED',
+              ).length;
+              const milestonePct =
+                milestones.length > 0
+                  ? Math.round((doneMilestones / milestones.length) * 100)
+                  : 0;
+
+              return (
+                <div key={lead.id} className="space-y-3 p-4">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <Link
+                        href={`/dashboard/leads/${lead.id}`}
+                        className="block truncate font-bold text-slate-900 hover:text-[#1E1B4B]"
+                      >
+                        {lead.customerName}
+                      </Link>
+                      <p className="mt-0.5 truncate text-xs text-slate-600">
+                        {lead.customerPhone || lead.customerEmail || 'No contact'}
+                      </p>
+                    </div>
+                    <StatusBadge status={lead.stage} />
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <span
+                      className={`inline-flex items-center rounded-full px-2 py-0.5 font-medium ${sectorMeta.badgeColor}`}
+                    >
+                      {sectorMeta.shortLabel}
+                    </span>
+                    <span className="font-medium text-slate-700">
+                      {lead.destination || 'TBD'}
+                    </span>
+                    {lead.trackingCode && (
+                      <Link
+                        href={`/track-status?code=${lead.trackingCode}`}
+                        target="_blank"
+                        className="rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-slate-700"
+                      >
+                        #{lead.trackingCode}
+                      </Link>
+                    )}
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between text-xs text-slate-700 tabular-nums">
+                      <span>
+                        {doneMilestones}/{milestones.length} steps · {verifiedDocs}/{docs.length} docs
+                      </span>
+                      <span className="font-semibold text-slate-900">
+                        {lead.financialSummary && lead.financialSummary.totalBilled > 0
+                          ? formatCurrency(
+                              lead.financialSummary.totalBilled,
+                              lead.financialSummary.currency,
+                            )
+                          : formatCurrency(lead.budget)}
+                      </span>
+                    </div>
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80">
+                      <div
+                        className="h-full rounded-full bg-[#1E1B4B]"
+                        style={{ width: `${milestonePct}%` }}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 pt-1">
+                    {lead.financialSummary && lead.financialSummary.totalBilled > 0 ? (
+                      <span
+                        className={`text-xs font-semibold tabular-nums ${
+                          lead.financialSummary.dueAmount > 0
+                            ? 'text-amber-700'
+                            : 'text-emerald-700'
+                        }`}
+                      >
+                        {lead.financialSummary.dueAmount > 0
+                          ? `Due ${formatCurrency(
+                              lead.financialSummary.dueAmount,
+                              lead.financialSummary.currency,
+                            )}`
+                          : 'Paid ✓'}
+                      </span>
+                    ) : (
+                      <span className="text-xs text-slate-500">Est. Budget</span>
+                    )}
+                    <Link
+                      href={`/dashboard/leads/${lead.id}`}
+                      className="inline-flex items-center rounded-xl bg-[#EEF2FF] px-3.5 py-2 text-xs font-bold text-[#1E1B4B] hover:bg-[#E0E7FF]"
+                    >
+                      Open Workspace →
+                    </Link>
+                  </div>
+                </div>
+              );
+            })}
+            {leadsRes.data.length === 0 && (
+              <div className="py-12 text-center text-sm text-slate-600">
+                No customer files matched your current filters.
+              </div>
+            )}
+          </div>
+
+          <div className="hidden overflow-x-auto md:block">
             <table className="w-full border-collapse text-left text-sm">
               <thead className="border-b border-slate-200 bg-slate-100/70 text-xs font-semibold text-slate-700">
                 <tr>
@@ -179,14 +298,14 @@ export default async function DashboardLeadsPage({
                   return (
                     <tr
                       key={lead.id}
-                      className="group border-b border-slate-200/80 odd:bg-white even:bg-slate-50/65 transition-colors hover:bg-[#edf7f1]/45 align-middle last:border-b-0"
+                      className="group border-b border-slate-200/80 odd:bg-white even:bg-slate-50/65 transition-colors hover:bg-[#EEF2FF]/45 align-middle last:border-b-0"
                     >
                       {/* 1. Customer */}
                       <td className="py-3.5 pl-5 pr-3 min-w-[220px]">
                         <div className="flex items-center gap-2">
                           <Link
                             href={`/dashboard/leads/${lead.id}`}
-                            className="truncate max-w-[190px] font-semibold text-slate-900 group-hover:text-[#0A3A23]"
+                            className="truncate max-w-[190px] font-semibold text-slate-900 group-hover:text-[#1E1B4B]"
                           >
                             {lead.customerName}
                           </Link>
@@ -195,7 +314,7 @@ export default async function DashboardLeadsPage({
                               href={`/track-status?code=${lead.trackingCode}`}
                               target="_blank"
                               title="Open Public Client Tracker"
-                              className="font-mono text-xs text-slate-500 hover:text-[#0A3A23]"
+                              className="font-mono text-xs text-slate-500 hover:text-[#1E1B4B]"
                             >
                               #{lead.trackingCode}
                             </Link>
@@ -226,7 +345,7 @@ export default async function DashboardLeadsPage({
                         </p>
                         <div className="mt-1.5 h-1.5 w-28 overflow-hidden rounded-full bg-slate-200/80">
                           <div
-                            className="h-full rounded-full bg-[#0A3A23] transition-all"
+                            className="h-full rounded-full bg-[#1E1B4B] transition-all"
                             style={{ width: `${milestonePct}%` }}
                           />
                         </div>
@@ -273,7 +392,7 @@ export default async function DashboardLeadsPage({
                       <td className="py-3.5 pl-3 pr-5 text-right whitespace-nowrap">
                         <Link
                           href={`/dashboard/leads/${lead.id}`}
-                          className="inline-flex items-center rounded-lg px-3 py-1.5 text-xs font-semibold text-[#0A3A23] transition-colors hover:bg-[#edf7f1]"
+                          className="inline-flex items-center rounded-lg px-3 py-1.5 text-xs font-semibold text-[#1E1B4B] transition-colors hover:bg-[#EEF2FF]"
                         >
                           Open →
                         </Link>
@@ -295,7 +414,7 @@ export default async function DashboardLeadsPage({
             </table>
           </div>
 
-          <div className="px-5 pb-4">
+          <div className="px-4 pb-4 sm:px-5">
             <TablePagination
               page={leadsRes.meta.page}
               limit={leadsRes.meta.limit}

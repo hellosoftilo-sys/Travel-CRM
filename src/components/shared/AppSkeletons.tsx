@@ -16,7 +16,7 @@ function PackageCardSkeleton() {
         <Skeleton className="mt-2 h-4 w-full rounded-md" />
         <Skeleton className="mt-1.5 h-4 w-5/6 rounded-md" />
 
-        <div className="mt-5 space-y-2 rounded-xl border border-gray-100 bg-[#F9FAFB] p-3.5">
+        <div className="mt-5 space-y-2 rounded-xl border border-gray-100 bg-[#F8F9FC] p-3.5">
           <Skeleton className="h-3 w-24 rounded-md" />
           {Array.from({ length: 3 }).map((_, idx) => (
             <Skeleton key={idx} className="h-4 w-full rounded-md" />
@@ -78,7 +78,7 @@ function ServiceCardSkeleton() {
         </div>
         <Skeleton className="mt-4 h-6 w-3/4 rounded-lg" />
         <Skeleton className="mt-2 h-4 w-full rounded-md" />
-        <div className="mt-4 grid grid-cols-2 gap-3 rounded-xl border border-gray-100 bg-[#F9FAFB] p-3.5">
+        <div className="mt-4 grid grid-cols-2 gap-3 rounded-xl border border-gray-100 bg-[#F8F9FC] p-3.5">
           <div className="space-y-1.5">
             <Skeleton className="h-3 w-24 rounded-md" />
             <Skeleton className="h-4 w-28 rounded-md" />
@@ -89,7 +89,7 @@ function ServiceCardSkeleton() {
           </div>
         </div>
       </div>
-      <div className="flex items-center justify-between border-t border-gray-100 bg-[#F9FAFB]/80 px-6 py-4">
+      <div className="flex items-center justify-between border-t border-gray-100 bg-[#F8F9FC]/80 px-6 py-4">
         <Skeleton className="h-4 w-28 rounded-md" />
         <Skeleton className="h-8 w-36 rounded-xl" />
       </div>
@@ -100,7 +100,7 @@ function ServiceCardSkeleton() {
 function CompactBannerSkeleton({ withCategoryTabs = false }: { withCategoryTabs?: boolean }) {
   return (
     <>
-      <section className="border-b border-[#062416] bg-[#062416] pt-8 pb-12 sm:pt-10 sm:pb-14">
+      <section className="border-b border-[#110E33] bg-[#110E33] pt-8 pb-12 sm:pt-10 sm:pb-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl space-y-3">
             <Skeleton tone="dark" className="h-6 w-48 rounded-full" />
@@ -153,7 +153,7 @@ function StatCardSkeleton() {
 
 export function RootLoadingSkeleton() {
   return (
-    <div className="min-h-screen bg-[#F9FAFB] p-6 sm:p-10">
+    <div className="min-h-screen bg-[#F8F9FC] p-6 sm:p-10">
       <div className="mx-auto max-w-6xl space-y-6">
         <div className="flex items-center justify-between">
           <Skeleton tone="emerald" className="h-9 w-40 rounded-xl" />
@@ -172,9 +172,9 @@ export function RootLoadingSkeleton() {
 
 export function PublicHomeSkeleton() {
   return (
-    <div className="bg-[#F9FAFB]">
+    <div className="bg-[#F8F9FC]">
       {/* Hero Skeleton */}
-      <section className="border-b border-gray-200/70 bg-gradient-to-br from-[#F4FAF6] via-white to-[#FFF9F2] py-14 sm:py-16 lg:py-20">
+      <section className="border-b border-gray-200/70 bg-gradient-to-br from-[#F5F7FF] via-white to-[#FFF8F3] py-14 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-7">
@@ -246,7 +246,7 @@ export function PublicHomeSkeleton() {
       </section>
 
       {/* Popular Visa Destinations Skeleton */}
-      <section className="border-t border-gray-200/80 bg-[#F0F7F3] py-14">
+      <section className="border-t border-gray-200/80 bg-[#F3F5FF] py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="space-y-2">
@@ -268,7 +268,7 @@ export function PublicHomeSkeleton() {
 
 export function PublicPackagesSkeleton() {
   return (
-    <div className="min-h-screen bg-[#F9FAFB]">
+    <div className="min-h-screen bg-[#F8F9FC]">
       <CompactBannerSkeleton />
       <div className="mx-auto max-w-7xl px-4 pt-8 pb-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -283,7 +283,7 @@ export function PublicPackagesSkeleton() {
 
 export function PublicPackageDetailSkeleton() {
   return (
-    <div className="min-h-screen bg-[#F9FAFB]">
+    <div className="min-h-screen bg-[#F8F9FC]">
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
         <Skeleton className="h-5 w-40 rounded-md" />
         <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-3">
@@ -325,7 +325,7 @@ export function PublicPackageDetailSkeleton() {
 
 export function PublicVisaServicesSkeleton() {
   return (
-    <div className="min-h-screen bg-[#F9FAFB]">
+    <div className="min-h-screen bg-[#F8F9FC]">
       <CompactBannerSkeleton withCategoryTabs />
       <div className="mx-auto max-w-7xl space-y-12 px-4 pt-10 pb-12 sm:px-6 lg:px-8">
         <section>
@@ -351,7 +351,7 @@ export function PublicVisaServicesSkeleton() {
 
 export function PublicCountryDetailSkeleton() {
   return (
-    <div className="min-h-screen bg-[#F9FAFB] py-10">
+    <div className="min-h-screen bg-[#F8F9FC] py-10">
       <div className="mx-auto max-w-6xl space-y-8 px-4 sm:px-6 lg:px-8">
         <Skeleton className="h-4 w-48 rounded-md" />
         <div className="rounded-2xl border border-gray-200/80 bg-white p-8 space-y-5">
@@ -379,7 +379,7 @@ export function PublicCountryDetailSkeleton() {
 
 export function PublicVisaServiceDetailSkeleton() {
   return (
-    <div className="min-h-screen bg-[#F9FAFB] py-10">
+    <div className="min-h-screen bg-[#F8F9FC] py-10">
       <div className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
         <Skeleton className="h-4 w-64 rounded-md" />
         <div className="grid gap-8 lg:grid-cols-12">
@@ -394,7 +394,7 @@ export function PublicVisaServiceDetailSkeleton() {
               </div>
               <Skeleton className="h-9 w-3/4 rounded-xl" />
               <Skeleton className="h-4 w-full rounded-md" />
-              <div className="grid gap-4 rounded-xl border border-gray-100 bg-[#F9FAFB] p-4 sm:grid-cols-3">
+              <div className="grid gap-4 rounded-xl border border-gray-100 bg-[#F8F9FC] p-4 sm:grid-cols-3">
                 {Array.from({ length: 3 }).map((_, idx) => (
                   <div key={idx} className="space-y-1.5">
                     <Skeleton className="h-3 w-24 rounded-md" />
@@ -477,7 +477,7 @@ export function TrackStatusResultSkeleton() {
 
 export function TrackStatusPageSkeleton() {
   return (
-    <div className="min-h-screen bg-[#F9FAFB]">
+    <div className="min-h-screen bg-[#F8F9FC]">
       <section className="border-b border-gray-200/80 bg-white py-12">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 text-center space-y-3">
           <Skeleton tone="emerald" className="mx-auto h-6 w-44 rounded-full" />
@@ -500,8 +500,8 @@ export function TrackStatusPageSkeleton() {
 
 export function ContactPageSkeleton() {
   return (
-    <div className="min-h-screen bg-[#F9FAFB]">
-      <section className="border-b border-[#062416] bg-[#062416] py-12">
+    <div className="min-h-screen bg-[#F8F9FC]">
+      <section className="border-b border-[#110E33] bg-[#110E33] py-12">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 space-y-3">
           <Skeleton tone="dark" className="h-6 w-56 rounded-full" />
           <Skeleton tone="dark" className="h-10 w-80 sm:w-96 rounded-xl" />
@@ -809,8 +809,8 @@ export function DashboardVisaOverviewSkeleton() {
 
 export function AboutPageSkeleton() {
   return (
-    <div className="min-h-screen bg-[#F9FAFB]">
-      <section className="border-b border-[#062416] bg-[#062416] pt-7 pb-12 sm:pt-9 sm:pb-14">
+    <div className="min-h-screen bg-[#F8F9FC]">
+      <section className="border-b border-[#110E33] bg-[#110E33] pt-7 pb-12 sm:pt-9 sm:pb-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-3">
           <Skeleton tone="dark" className="h-3.5 w-28 rounded-md" />
           <Skeleton tone="dark" className="h-6 w-44 rounded-full" />

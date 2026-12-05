@@ -87,9 +87,9 @@ export function PackageForm({
           )}
 
           {mode === 'edit' && (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#0A3A23]/15 bg-[#edf7f1]/60 px-4 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#1E1B4B]/15 bg-[#EEF2FF]/60 px-4 py-3">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#0A3A23]">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#1E1B4B]">
                   Website Visibility Status
                 </p>
                 <p className="mt-0.5 text-xs text-gray-600">
@@ -104,7 +104,7 @@ export function PackageForm({
                   onClick={() => setIsPublic(true)}
                   className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                     isPublic
-                      ? 'bg-[#0A3A23] text-white shadow-xs'
+                      ? 'bg-[#1E1B4B] text-white shadow-xs'
                       : 'text-gray-600 hover:text-gray-900'
                   }`}
                 >
@@ -115,7 +115,7 @@ export function PackageForm({
                   onClick={() => setIsPublic(false)}
                   className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                     !isPublic
-                      ? 'bg-[#D9822B] text-white shadow-xs'
+                      ? 'bg-[#D9480F] text-white shadow-xs'
                       : 'text-gray-600 hover:text-gray-900'
                   }`}
                 >
@@ -132,7 +132,7 @@ export function PackageForm({
                 id="category"
                 name="category"
                 defaultValue={initialData?.category || 'TOUR'}
-                className="flex h-10 w-full rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 focus:border-[#0A3A23] focus:outline-none focus:ring-2 focus:ring-[#0A3A23]/15"
+                className="flex h-10 w-full rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 focus:border-[#1E1B4B] focus:outline-none focus:ring-2 focus:ring-[#1E1B4B]/15"
               >
                 <option value="TOUR">Holiday Tour Package</option>
                 <option value="HAJJ_UMRAH">Hajj &amp; Umrah Package</option>
@@ -142,7 +142,7 @@ export function PackageForm({
                   For Student Visa or Work Permits,{' '}
                   <Link
                     href="/dashboard/visa-immigration/services/create"
-                    className="font-semibold text-[#0A3A23] hover:text-[#D9822B] hover:underline"
+                    className="font-semibold text-[#1E1B4B] hover:text-[#D9480F] hover:underline"
                   >
                     create a Visa Service instead →
                   </Link>
@@ -204,7 +204,7 @@ export function PackageForm({
                 id="currency"
                 name="currency"
                 defaultValue={initialData?.currency || 'BDT'}
-                className="flex h-10 w-full rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 focus:border-[#0A3A23] focus:outline-none focus:ring-2 focus:ring-[#0A3A23]/15"
+                className="flex h-10 w-full rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 focus:border-[#1E1B4B] focus:outline-none focus:ring-2 focus:ring-[#1E1B4B]/15"
               >
                 <option value="BDT">BDT (৳)</option>
                 <option value="USD">USD ($)</option>

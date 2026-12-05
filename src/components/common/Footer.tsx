@@ -27,7 +27,7 @@ export function Footer() {
   const cleanWhatsapp = brand.whatsapp.replace(/[^0-9]/g, '');
 
   return (
-    <footer className="border-t border-white/10 bg-[#062416] text-slate-300">
+    <footer className="border-t border-white/10 bg-[#110E33] text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
           <div className="md:col-span-1">
@@ -50,36 +50,36 @@ export function Footer() {
               <li>
                 <Link
                   href="/packages?category=TOUR"
-                  className="inline-flex items-center gap-2 transition hover:text-[#F7D29E]"
+                  className="inline-flex items-center gap-2 transition hover:text-[#FDBA74]"
                 >
-                  <Palmtree className="h-4 w-4 shrink-0 text-[#D9822B]" />
+                  <Palmtree className="h-4 w-4 shrink-0 text-[#D9480F]" />
                   Holiday &amp; Group Tours
                 </Link>
               </li>
               <li>
                 <Link
                   href="/packages?category=HAJJ_UMRAH"
-                  className="inline-flex items-center gap-2 transition hover:text-[#F7D29E]"
+                  className="inline-flex items-center gap-2 transition hover:text-[#FDBA74]"
                 >
-                  <Landmark className="h-4 w-4 shrink-0 text-[#D9822B]" />
+                  <Landmark className="h-4 w-4 shrink-0 text-[#D9480F]" />
                   Hajj &amp; Umrah Packages
                 </Link>
               </li>
               <li>
                 <Link
                   href="/visa-services?category=STUDENT_VISA"
-                  className="inline-flex items-center gap-2 transition hover:text-[#F7D29E]"
+                  className="inline-flex items-center gap-2 transition hover:text-[#FDBA74]"
                 >
-                  <GraduationCap className="h-4 w-4 shrink-0 text-[#D9822B]" />
+                  <GraduationCap className="h-4 w-4 shrink-0 text-[#D9480F]" />
                   Study Abroad &amp; Student Visa
                 </Link>
               </li>
               <li>
                 <Link
                   href="/visa-services?category=WORK_PERMIT"
-                  className="inline-flex items-center gap-2 transition hover:text-[#F7D29E]"
+                  className="inline-flex items-center gap-2 transition hover:text-[#FDBA74]"
                 >
-                  <Briefcase className="h-4 w-4 shrink-0 text-[#D9822B]" />
+                  <Briefcase className="h-4 w-4 shrink-0 text-[#D9480F]" />
                   Work Permit &amp; Job Visa
                 </Link>
               </li>
@@ -94,45 +94,45 @@ export function Footer() {
               <li>
                 <Link
                   href="/about"
-                  className="inline-flex items-center gap-2 transition hover:text-[#F7D29E]"
+                  className="inline-flex items-center gap-2 transition hover:text-[#FDBA74]"
                 >
-                  <Building2 className="h-4 w-4 shrink-0 text-[#D9822B]" />
+                  <Building2 className="h-4 w-4 shrink-0 text-[#D9480F]" />
                   About Us &amp; Leadership
                 </Link>
               </li>
               <li>
                 <Link
                   href="/track-status"
-                  className="inline-flex items-center gap-2 font-semibold text-[#F7D29E] transition hover:text-white"
+                  className="inline-flex items-center gap-2 font-semibold text-[#FDBA74] transition hover:text-white"
                 >
-                  <Search className="h-4 w-4 shrink-0 text-[#D9822B]" />
+                  <Search className="h-4 w-4 shrink-0 text-[#D9480F]" />
                   Live File Status Tracker
                 </Link>
               </li>
               <li>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 transition hover:text-[#F7D29E]"
+                  className="inline-flex items-center gap-2 transition hover:text-[#FDBA74]"
                 >
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#D9822B]" />
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#D9480F]" />
                   Free Eligibility Assessment
                 </Link>
               </li>
               <li>
                 <Link
                   href="/visa-services"
-                  className="inline-flex items-center gap-2 transition hover:text-[#F7D29E]"
+                  className="inline-flex items-center gap-2 transition hover:text-[#FDBA74]"
                 >
-                  <Globe className="h-4 w-4 shrink-0 text-[#D9822B]" />
+                  <Globe className="h-4 w-4 shrink-0 text-[#D9480F]" />
                   Country Visa Checklists
                 </Link>
               </li>
               <li>
                 <Link
                   href="/packages"
-                  className="inline-flex items-center gap-2 transition hover:text-[#F7D29E]"
+                  className="inline-flex items-center gap-2 transition hover:text-[#FDBA74]"
                 >
-                  <Plane className="h-4 w-4 shrink-0 text-[#D9822B]" />
+                  <Plane className="h-4 w-4 shrink-0 text-[#D9480F]" />
                   All Verified Packages
                 </Link>
               </li>
@@ -149,7 +149,7 @@ export function Footer() {
                   href={`tel:${cleanPhone}`}
                   className="inline-flex items-center gap-2 transition hover:text-white"
                 >
-                  <Phone className="h-4 w-4 shrink-0 text-[#D9822B]" />
+                  <Phone className="h-4 w-4 shrink-0 text-[#D9480F]" />
                   {brand.phone}
                 </a>
               </li>
@@ -158,9 +158,9 @@ export function Footer() {
                   href={`https://wa.me/${cleanWhatsapp}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 transition hover:text-[#F7D29E]"
+                  className="inline-flex items-center gap-2 transition hover:text-[#FDBA74]"
                 >
-                  <MessageSquare className="h-4 w-4 shrink-0 text-[#D9822B]" />
+                  <MessageSquare className="h-4 w-4 shrink-0 text-[#D9480F]" />
                   WhatsApp Consultation ↗
                 </a>
               </li>
@@ -169,16 +169,16 @@ export function Footer() {
                   href={`mailto:${brand.email}`}
                   className="inline-flex items-center gap-2 break-all transition hover:text-white"
                 >
-                  <Mail className="h-4 w-4 shrink-0 text-[#D9822B]" />
+                  <Mail className="h-4 w-4 shrink-0 text-[#D9480F]" />
                   {brand.email}
                 </a>
               </li>
               <li className="flex items-start gap-2 text-xs leading-relaxed text-slate-400">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D9822B]" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D9480F]" />
                 <span>{brand.address}</span>
               </li>
               <li className="flex items-center gap-2 text-xs text-slate-400">
-                <Clock className="h-4 w-4 shrink-0 text-[#D9822B]" />
+                <Clock className="h-4 w-4 shrink-0 text-[#D9480F]" />
                 <span>{brand.officeHours}</span>
               </li>
             </ul>
@@ -198,7 +198,7 @@ export function Footer() {
                 href="https://softilo.io"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-[#F7D29E] underline-offset-4 transition hover:text-white hover:underline"
+                className="font-semibold text-[#FDBA74] underline-offset-4 transition hover:text-white hover:underline"
               >
                 softilo.io
               </a>

@@ -35,7 +35,7 @@ export default async function EditVisaServicePage({
         <div className="space-y-1.5">
           <Link
             href="/dashboard/visa-immigration/services"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0A3A23] transition-colors hover:text-[#062416]"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E1B4B] transition-colors hover:text-[#110E33]"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Visa Services
@@ -52,7 +52,7 @@ export default async function EditVisaServicePage({
           <Link
             href={`/visa-services/${service.country.slug}/${service.slug}`}
             target="_blank"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-[#0A3A23] shadow-sm transition-colors hover:bg-[#edf7f1]"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-[#1E1B4B] shadow-sm transition-colors hover:bg-[#EEF2FF]"
           >
             View Public Service Page
             <ExternalLink className="h-4 w-4" />

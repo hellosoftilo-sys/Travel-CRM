@@ -117,7 +117,7 @@ export default async function PublicVisaServicesPage({
   const services = servicesRes?.data || [];
 
   return (
-    <div className="min-h-screen bg-[#F9FAFB]">
+    <div className="min-h-screen bg-[#F8F9FC]">
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: 'Home', path: '/' },
@@ -137,7 +137,7 @@ export default async function PublicVisaServicesPage({
         />
       )}
       {/* Compact Photographic Visa & Immigration Banner */}
-      <section className="relative overflow-hidden border-b border-[#062416] bg-[#062416] pt-8 pb-12 text-white sm:pt-10 sm:pb-14">
+      <section className="relative overflow-hidden border-b border-[#110E33] bg-[#110E33] pt-8 pb-12 text-white sm:pt-10 sm:pb-14">
         <Image
           src="/images/visa-hero-bg.jpg"
           alt="International airport departure lounge and aircraft at twilight"
@@ -147,20 +147,20 @@ export default async function PublicVisaServicesPage({
           className="object-cover object-center"
         />
 
-        {/* Directional Emerald Scrims for Sharp Readability while Preserving Right-Side Aircraft Scene */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#062416]/95 via-[#0A3A23]/80 to-[#062416]/35" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#062416]/80 via-transparent to-[#062416]/45" />
+        {/* Directional Indigo Scrims for Sharp Readability while Preserving Right-Side Aircraft Scene */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#110E33]/95 via-[#1E1B4B]/80 to-[#110E33]/35" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#110E33]/80 via-transparent to-[#110E33]/45" />
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#F7D29E]/35 bg-[#062416]/65 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#F7D29E] backdrop-blur-md">
-              <Globe className="h-3 w-3 text-[#D9822B]" />
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#FDBA74]/35 bg-[#110E33]/65 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#FDBA74] backdrop-blur-md">
+              <Globe className="h-3 w-3 text-[#D9480F]" />
               <span>Visa &amp; Immigration Portal</span>
             </div>
 
             <h1 className="mt-2.5 text-2xl font-extrabold leading-tight tracking-tight text-white drop-shadow-xs sm:text-4xl">
               Destination Countries &amp;{' '}
-              <span className="text-[#F7D29E]">Visa Services</span>
+              <span className="text-[#FDBA74]">Visa Services</span>
             </h1>
 
             <p className="mt-1.5 max-w-xl text-sm text-slate-200 sm:text-base">
@@ -190,8 +190,8 @@ export default async function PublicVisaServicesPage({
                   href={href}
                   className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
                     isSelected
-                      ? 'bg-[#0A3A23] text-white shadow-xs'
-                      : 'border border-gray-200 bg-[#F9FAFB] text-gray-700 hover:bg-gray-100'
+                      ? 'bg-[#1E1B4B] text-white shadow-xs'
+                      : 'border border-gray-200 bg-[#F8F9FC] text-gray-700 hover:bg-gray-100'
                   }`}
                 >
                   <TabIcon className="h-3.5 w-3.5" />
@@ -223,14 +223,14 @@ export default async function PublicVisaServicesPage({
         {/* Destination Countries Grid */}
         <section>
           <div className="mb-6 flex items-center justify-between">
-            <h2 className="text-2xl font-bold text-[#0A3A23]">
+            <h2 className="text-2xl font-bold text-[#1E1B4B]">
               Destination Countries ({countries.length})
             </h2>
           </div>
 
           {countries.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[#0A3A23]/25 bg-white p-12 text-center">
-              <p className="text-base font-bold text-[#0A3A23]">
+            <div className="rounded-2xl border border-dashed border-[#1E1B4B]/25 bg-white p-12 text-center">
+              <p className="text-base font-bold text-[#1E1B4B]">
                 No matching destination countries found.
               </p>
               <p className="mt-1 text-sm text-gray-500">
@@ -254,13 +254,13 @@ export default async function PublicVisaServicesPage({
         {/* Published Visa Services Directory */}
         <section>
           <div className="mb-6">
-            <h2 className="text-2xl font-bold text-[#0A3A23]">
+            <h2 className="text-2xl font-bold text-[#1E1B4B]">
               Published Visa Services ({services.length})
             </h2>
           </div>
 
           {services.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[#0A3A23]/25 bg-white p-12 text-center">
+            <div className="rounded-2xl border border-dashed border-[#1E1B4B]/25 bg-white p-12 text-center">
               <p className="text-base font-medium text-gray-700">
                 No visa services match the selected filter criteria.
               </p>

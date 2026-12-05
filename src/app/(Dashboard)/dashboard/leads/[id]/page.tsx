@@ -46,7 +46,7 @@ export default async function LeadDetailsPage({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/dashboard/leads"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0A3A23] transition hover:text-[#062416]"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E1B4B] transition hover:text-[#110E33]"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Leads &amp; Visa Files

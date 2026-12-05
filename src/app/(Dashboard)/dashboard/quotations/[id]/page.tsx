@@ -42,7 +42,7 @@ export default async function QuotationDetailPage({
       </ManagementPageHeader>
 
       <Card>
-        <CardHeader className="flex flex-row items-center justify-between border-b border-stone-100">
+        <CardHeader className="flex flex-col gap-2 border-b border-stone-100 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <CardTitle className="text-lg">
               Itemized Pricing Breakdown (Server-Verified)
@@ -54,7 +54,8 @@ export default async function QuotationDetailPage({
           <StatusBadge status={quotation.status} />
         </CardHeader>
         <CardContent className="pt-6 space-y-6">
-          <table className="w-full text-left text-sm">
+          <div className="overflow-x-auto">
+          <table className="w-full min-w-[520px] text-left text-sm">
             <thead className="border-b border-stone-200 text-xs uppercase text-stone-500">
               <tr>
                 <th className="py-2.5">Description</th>
@@ -83,6 +84,7 @@ export default async function QuotationDetailPage({
               ))}
             </tbody>
           </table>
+          </div>
 
           <div className="flex justify-end">
             <div className="w-full max-w-xs space-y-2 text-sm border-t border-stone-200 pt-4">
@@ -142,7 +144,7 @@ export default async function QuotationDetailPage({
           </div>
 
           {(quotation.terms || quotation.termsAndConditions) && (
-            <div className="rounded-xl border border-stone-200/80 bg-[#FAF9F6] p-4 text-xs text-stone-600 whitespace-pre-line">
+            <div className="rounded-xl border border-stone-200/80 bg-[#F7F8FC] p-4 text-xs text-stone-600 whitespace-pre-line">
               <strong className="block text-slate-800 mb-1">
                 Terms & Conditions Snapshot:
               </strong>

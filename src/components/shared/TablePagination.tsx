@@ -38,8 +38,8 @@ export function TablePagination({
   const endItem = Math.min(total, page * limit);
 
   return (
-    <div className="flex flex-col gap-3 border-t border-slate-200 pt-4 mt-4 sm:flex-row sm:items-center sm:justify-between">
-      <div className="flex items-center gap-3 text-sm text-slate-700">
+    <div className="mt-4 flex flex-col gap-3 border-t border-slate-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-wrap items-center gap-2 text-xs text-slate-700 sm:gap-3 sm:text-sm">
         <span>
           Showing <strong className="text-slate-900">{startItem}</strong> to{' '}
           <strong className="text-slate-900">{endItem}</strong> of{' '}
@@ -55,7 +55,7 @@ export function TablePagination({
             onChange={(e) =>
               updateParams({ limit: e.target.value, page: '1' })
             }
-            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-sm text-slate-900"
+            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs text-slate-900 sm:text-sm"
           >
             {pageSizeOptions.map((size) => (
               <option key={size} value={String(size)}>
@@ -66,7 +66,7 @@ export function TablePagination({
         </div>
       </div>
 
-      <div className="flex items-center gap-1.5">
+      <div className="flex items-center justify-between gap-1.5 sm:justify-end">
         <Button
           type="button"
           variant="outline"

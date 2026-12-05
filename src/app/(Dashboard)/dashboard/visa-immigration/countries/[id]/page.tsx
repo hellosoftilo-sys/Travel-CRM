@@ -49,7 +49,7 @@ export default async function EditCountryPage({
           <Link
             href={`/visa-services/${country.slug}`}
             target="_blank"
-            className="rounded-xl border border-[#0A3A23]/25 bg-[#edf7f1] px-3.5 py-2 text-xs font-bold text-[#0A3A23] transition hover:bg-[#0A3A23] hover:text-white"
+            className="rounded-xl border border-[#1E1B4B]/25 bg-[#EEF2FF] px-3.5 py-2 text-xs font-bold text-[#1E1B4B] transition hover:bg-[#1E1B4B] hover:text-white"
           >
             Preview Public Page ↗
           </Link>
@@ -61,12 +61,12 @@ export default async function EditCountryPage({
       {/* Associated Visa Services */}
       <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-bold text-[#0A3A23]">
+          <h2 className="text-lg font-bold text-[#1E1B4B]">
             Visa Services for {country.name} ({services.length})
           </h2>
           <Link
             href="/dashboard/visa-immigration/services/create"
-            className="rounded-xl bg-[#0A3A23] px-3.5 py-2 text-xs font-bold text-white transition hover:bg-[#062416]"
+            className="rounded-xl bg-[#1E1B4B] px-3.5 py-2 text-xs font-bold text-white transition hover:bg-[#110E33]"
           >
             + Add Service
           </Link>
@@ -98,7 +98,7 @@ export default async function EditCountryPage({
                   <AgencyServiceStatusBadge status={svc.serviceStatus} />
                   <Link
                     href={`/dashboard/visa-immigration/services/${svc.id}`}
-                    className="text-xs font-bold text-[#0A3A23] hover:text-[#D9822B] hover:underline"
+                    className="text-xs font-bold text-[#1E1B4B] hover:text-[#D9480F] hover:underline"
                   >
                     Edit →
                   </Link>

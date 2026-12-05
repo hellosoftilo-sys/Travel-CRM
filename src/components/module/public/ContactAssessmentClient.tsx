@@ -106,12 +106,12 @@ export function ContactAssessmentClient() {
   const cleanWhatsapp = brand.whatsapp.replace(/[^0-9]/g, '');
 
   return (
-    <div className="min-h-screen bg-[#F9FAFB]">
-      <section className="relative overflow-hidden border-b border-[#062416] bg-gradient-to-br from-[#062416] via-[#0A3A23] to-[#125734] py-12 text-white">
-        <div className="pointer-events-none absolute -top-20 right-0 h-72 w-72 rounded-full bg-[#D9822B]/20 blur-3xl" />
+    <div className="min-h-screen bg-[#F8F9FC]">
+      <section className="relative overflow-hidden border-b border-[#110E33] bg-gradient-to-br from-[#110E33] via-[#1E1B4B] to-[#312E81] py-12 text-white">
+        <div className="pointer-events-none absolute -top-20 right-0 h-72 w-72 rounded-full bg-[#D9480F]/20 blur-3xl" />
         <div className="pointer-events-none absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px]" />
         <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <span className="inline-block rounded-full border border-[#D9822B]/40 bg-[#D9822B]/20 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#F7D29E]">
+          <span className="inline-block rounded-full border border-[#D9480F]/40 bg-[#D9480F]/20 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#FDBA74]">
             Free • Instant Tracking ID
           </span>
           <h1 className="mt-3 text-2xl font-extrabold tracking-tight sm:text-4xl">
@@ -127,15 +127,15 @@ export function ContactAssessmentClient() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2">
             {result ? (
-              <Card className="space-y-5 border-[#0A3A23]/25 bg-[#edf7f1] p-6 sm:p-8">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#0A3A23]/15 pb-4">
+              <Card className="space-y-5 border-[#1E1B4B]/25 bg-[#EEF2FF] p-6 sm:p-8">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#1E1B4B]/15 pb-4">
                   <div>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase text-[#0A3A23]">
-                      <CheckCircle2 className="h-4 w-4 text-[#D9822B]" />
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase text-[#1E1B4B]">
+                      <CheckCircle2 className="h-4 w-4 text-[#D9480F]" />
                       Inquiry Recorded
                     </span>
                     <div className="mt-1 flex flex-wrap items-center gap-2.5">
-                      <h2 className="font-mono text-2xl font-extrabold text-[#0A3A23]">
+                      <h2 className="font-mono text-2xl font-extrabold text-[#1E1B4B]">
                         #{result.trackingCode}
                       </h2>
                       <button
@@ -147,11 +147,11 @@ export function ContactAssessmentClient() {
                             setTimeout(() => setCopiedCode(false), 2500);
                           }
                         }}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#0A3A23]/25 bg-white px-2.5 py-1 text-xs font-semibold text-[#0A3A23] hover:bg-[#F0F7F3]"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#1E1B4B]/25 bg-white px-2.5 py-1 text-xs font-semibold text-[#1E1B4B] hover:bg-[#F3F5FF]"
                       >
                         {copiedCode ? (
                           <>
-                            <Check className="h-3.5 w-3.5 text-[#0A3A23]" />
+                            <Check className="h-3.5 w-3.5 text-[#1E1B4B]" />
                             Copied
                           </>
                         ) : (
@@ -163,7 +163,7 @@ export function ContactAssessmentClient() {
                       </button>
                     </div>
                   </div>
-                  <span className="rounded-full bg-[#D9822B] px-4 py-1.5 text-xs font-bold text-white">
+                  <span className="rounded-full bg-[#D9480F] px-4 py-1.5 text-xs font-bold text-white">
                     Match Score: {result.eligibility?.score ?? 70}% (
                     {String(result.eligibility?.status || 'CONDITIONAL_MATCH').replace(
                       /_/g,
@@ -173,8 +173,8 @@ export function ContactAssessmentClient() {
                   </span>
                 </div>
 
-                <div className="space-y-2 rounded-xl border border-[#0A3A23]/15 bg-white p-4">
-                  <p className="text-sm font-bold text-[#0A3A23]">
+                <div className="space-y-2 rounded-xl border border-[#1E1B4B]/15 bg-white p-4">
+                  <p className="text-sm font-bold text-[#1E1B4B]">
                     {result.eligibility?.summary}
                   </p>
                   <ul className="space-y-1 text-xs text-gray-600">
@@ -211,8 +211,8 @@ export function ContactAssessmentClient() {
                           onClick={() => setCategory(s.key)}
                           className={`rounded-xl border p-3 text-left transition-all ${
                             category === s.key
-                              ? 'border-[#0A3A23] bg-[#edf7f1] text-[#0A3A23] ring-2 ring-[#0A3A23]/15'
-                              : 'border-gray-200 bg-white text-gray-700 hover:bg-[#F9FAFB]'
+                              ? 'border-[#1E1B4B] bg-[#EEF2FF] text-[#1E1B4B] ring-2 ring-[#1E1B4B]/15'
+                              : 'border-gray-200 bg-white text-gray-700 hover:bg-[#F8F9FC]'
                           }`}
                         >
                           <p className="text-xs font-bold">{s.shortLabel}</p>
@@ -279,8 +279,8 @@ export function ContactAssessmentClient() {
                   </div>
 
                   {category === 'WORK_PERMIT' && (
-                    <div className="space-y-4 rounded-xl border border-gray-200 bg-[#F9FAFB] p-4">
-                      <p className="text-xs font-bold uppercase text-[#0A3A23]">
+                    <div className="space-y-4 rounded-xl border border-gray-200 bg-[#F8F9FC] p-4">
+                      <p className="text-xs font-bold uppercase text-[#1E1B4B]">
                         Work Permit Pre-Eligibility Check
                       </p>
                       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -323,8 +323,8 @@ export function ContactAssessmentClient() {
                   )}
 
                   {category === 'STUDENT_VISA' && (
-                    <div className="space-y-4 rounded-xl border border-gray-200 bg-[#F9FAFB] p-4">
-                      <p className="text-xs font-bold uppercase text-[#0A3A23]">
+                    <div className="space-y-4 rounded-xl border border-gray-200 bg-[#F8F9FC] p-4">
+                      <p className="text-xs font-bold uppercase text-[#1E1B4B]">
                         Academic &amp; IELTS Eligibility Profile
                       </p>
                       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -368,8 +368,8 @@ export function ContactAssessmentClient() {
                   )}
 
                   {category === 'HAJJ_UMRAH' && (
-                    <div className="space-y-3 rounded-xl border border-gray-200 bg-[#F9FAFB] p-4">
-                      <p className="text-xs font-bold uppercase text-[#0A3A23]">
+                    <div className="space-y-3 rounded-xl border border-gray-200 bg-[#F8F9FC] p-4">
+                      <p className="text-xs font-bold uppercase text-[#1E1B4B]">
                         Hajj &amp; Umrah Pilgrim Readiness
                       </p>
                       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -410,7 +410,7 @@ export function ContactAssessmentClient() {
                       value={requirements}
                       onChange={(e) => setRequirements(e.target.value)}
                       placeholder="Mention preferred intake, work experience, room sharing preference, or number of family members..."
-                      className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:border-[#0A3A23] focus:ring-2 focus:ring-[#0A3A23]/15 focus:outline-none"
+                      className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:border-[#1E1B4B] focus:ring-2 focus:ring-[#1E1B4B]/15 focus:outline-none"
                     />
                   </div>
 
@@ -437,8 +437,8 @@ export function ContactAssessmentClient() {
 
           {/* Sidebar */}
           <div className="space-y-5">
-            <Card className="border-[#062416] bg-[#0A3A23] p-6 text-white">
-              <h3 className="text-sm font-bold uppercase text-[#F7D29E]">
+            <Card className="border-[#110E33] bg-[#1E1B4B] p-6 text-white">
+              <h3 className="text-sm font-bold uppercase text-[#FDBA74]">
                 Already Applied With Us?
               </h3>
               <p className="mt-2 text-xs leading-relaxed text-slate-200">
@@ -453,23 +453,23 @@ export function ContactAssessmentClient() {
             </Card>
 
             <Card className="space-y-3 p-6">
-              <h3 className="text-sm font-bold uppercase text-[#0A3A23]">
+              <h3 className="text-sm font-bold uppercase text-[#1E1B4B]">
                 Talk to a Counselor Directly
               </h3>
               <a
                 href={`tel:${brand.phone.replace(/\s+/g, '')}`}
-                className="inline-flex items-center gap-2 text-lg font-bold text-[#0A3A23] transition hover:text-[#D9822B]"
+                className="inline-flex items-center gap-2 text-lg font-bold text-[#1E1B4B] transition hover:text-[#D9480F]"
               >
-                <Phone className="h-4 w-4 text-[#D9822B]" />
+                <Phone className="h-4 w-4 text-[#D9480F]" />
                 {brand.phone}
               </a>
               <a
                 href={`https://wa.me/${cleanWhatsapp}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#0A3A23] px-3 py-2.5 text-xs font-bold text-white transition hover:bg-[#062416]"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#1E1B4B] px-3 py-2.5 text-xs font-bold text-white transition hover:bg-[#110E33]"
               >
-                <MessageSquare className="h-3.5 w-3.5 text-[#D9822B]" />
+                <MessageSquare className="h-3.5 w-3.5 text-[#D9480F]" />
                 Message on WhatsApp ↗
               </a>
               <p className="text-xs text-gray-500">
@@ -478,7 +478,7 @@ export function ContactAssessmentClient() {
             </Card>
 
             <Card className="p-6">
-              <h3 className="text-sm font-bold uppercase text-[#0A3A23]">
+              <h3 className="text-sm font-bold uppercase text-[#1E1B4B]">
                 Visit Our Office
               </h3>
               <p className="mt-2 text-sm font-medium text-gray-900">
@@ -486,9 +486,9 @@ export function ContactAssessmentClient() {
               </p>
               <a
                 href={`mailto:${brand.email}`}
-                className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A3A23] hover:text-[#D9822B] hover:underline"
+                className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#1E1B4B] hover:text-[#D9480F] hover:underline"
               >
-                <Mail className="h-3.5 w-3.5 text-[#D9822B]" />
+                <Mail className="h-3.5 w-3.5 text-[#D9480F]" />
                 {brand.email}
               </a>
             </Card>

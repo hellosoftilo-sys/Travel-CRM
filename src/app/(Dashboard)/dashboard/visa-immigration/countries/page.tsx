@@ -67,10 +67,69 @@ export default async function AdminCountriesListPage({
         </div>
       </div>
 
-      {/* Table */}
-      <div className="overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-2xs">
+      {/* Mobile Cards + Scrollable Desktop Table */}
+      <div className="divide-y divide-stone-100 overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-2xs md:hidden">
+        {countries.length === 0 ? (
+          <div className="px-4 py-8 text-center text-sm text-stone-500">
+            No countries found.
+          </div>
+        ) : (
+          countries.map((country: Country) => (
+            <div key={country.id} className="space-y-3 p-4">
+              <div className="flex items-start justify-between gap-2">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  {country.coverImageUrl ? (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img
+                      src={country.coverImageUrl}
+                      alt={country.name}
+                      className="h-10 w-14 shrink-0 rounded-lg border border-stone-200 object-cover"
+                    />
+                  ) : (
+                    <span className="inline-flex h-10 w-14 shrink-0 items-center justify-center rounded-lg border border-stone-200 bg-[#F7F8FC] text-xs font-bold uppercase text-stone-700">
+                      {country.isoCode || country.name.slice(0, 2)}
+                    </span>
+                  )}
+                  <div className="min-w-0">
+                    <p className="truncate font-semibold text-slate-900">{country.name}</p>
+                    <p className="text-xs text-stone-500 font-mono">
+                      {country.isoCode} · /{country.slug}
+                    </p>
+                  </div>
+                </div>
+                <CountryCoverageBadge status={country.coverageStatus} />
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600 tabular-nums">
+                <span>
+                  {country._count?.visaServices ?? 0} Services · {country._count?.visaInquiries ?? 0} Inquiries
+                </span>
+                {country.isFeatured && (
+                  <span className="rounded-lg border border-amber-200 bg-amber-50/70 px-2 py-0.5 font-semibold text-amber-800">
+                    Featured (#{country.displayOrder})
+                  </span>
+                )}
+              </div>
+
+              <div className="flex items-center justify-end gap-3 border-t border-stone-100 pt-2.5">
+                <Link
+                  href={`/dashboard/visa-immigration/countries/${country.id}`}
+                  className="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 hover:border-[#1E1B4B]"
+                >
+                  Edit
+                </Link>
+                {country.coverageStatus !== 'ARCHIVED' && (
+                  <ArchiveCountryButton countryId={country.id} />
+                )}
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+
+      <div className="hidden overflow-x-auto rounded-2xl border border-stone-200/90 bg-white shadow-2xs md:block">
         <table className="min-w-full divide-y divide-stone-200 text-left text-sm">
-          <thead className="bg-[#FAF9F6] text-[11px] font-bold uppercase tracking-wider text-stone-500">
+          <thead className="bg-[#F7F8FC] text-[11px] font-bold uppercase tracking-wider text-stone-500">
             <tr>
               <th className="px-4 py-3">Country</th>
               <th className="px-4 py-3">ISO / Slug</th>
@@ -89,7 +148,7 @@ export default async function AdminCountriesListPage({
               </tr>
             ) : (
               countries.map((country: Country) => (
-                <tr key={country.id} className="hover:bg-[#FAF9F6]/70">
+                <tr key={country.id} className="hover:bg-[#F7F8FC]/70">
                   <td className="px-4 py-3 font-medium text-slate-900">
                     <div className="flex items-center gap-2.5">
                       {country.coverImageUrl ? (
@@ -100,7 +159,7 @@ export default async function AdminCountriesListPage({
                           className="h-9 w-13 shrink-0 rounded-lg border border-stone-200 object-cover"
                         />
                       ) : (
-                        <span className="inline-flex h-9 w-13 shrink-0 items-center justify-center rounded-lg border border-stone-200 bg-[#FAF9F6] text-xs font-bold uppercase text-stone-700">
+                        <span className="inline-flex h-9 w-13 shrink-0 items-center justify-center rounded-lg border border-stone-200 bg-[#F7F8FC] text-xs font-bold uppercase text-stone-700">
                           {country.isoCode || country.name.slice(0, 2)}
                         </span>
                       )}

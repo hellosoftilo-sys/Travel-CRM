@@ -40,8 +40,8 @@ export function VisaSubNav() {
   const unreadWebInquiries = notifications.counts.unreadWebInquiries;
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-stone-200/90 bg-white p-2.5 shadow-2xs">
-      <div className="flex flex-wrap items-center gap-1">
+    <div className="flex flex-col gap-3 rounded-2xl border border-stone-200/90 bg-white p-2.5 shadow-2xs lg:flex-row lg:items-center lg:justify-between">
+      <div className="grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap sm:items-center sm:gap-1">
         {VISA_TABS.map((tab) => {
           const isActive = tab.exact
             ? pathname === tab.href
@@ -55,21 +55,21 @@ export function VisaSubNav() {
               key={tab.href}
               href={tab.href}
               className={cn(
-                'inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium transition',
+                'inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium transition sm:justify-start sm:gap-2 sm:px-3.5 sm:text-sm',
                 isActive
-                  ? 'bg-[#0A3A23] text-white font-semibold shadow-2xs'
+                  ? 'bg-[#1E1B4B] text-white font-semibold shadow-2xs'
                   : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900',
               )}
             >
-              <Icon className="h-4 w-4" />
-              <span>{tab.label}</span>
+              <Icon className="h-4 w-4 shrink-0" />
+              <span className="truncate">{tab.label}</span>
               {isInquiriesTab && unreadWebInquiries > 0 && (
                 <span
                   className={cn(
                     'rounded-full px-2 py-0.5 text-xs font-bold leading-none tabular-nums',
                     isActive
                       ? 'bg-white/25 text-white'
-                      : 'bg-[#D9822B] text-white',
+                      : 'bg-[#D9480F] text-white',
                   )}
                 >
                   {unreadWebInquiries}
@@ -80,7 +80,7 @@ export function VisaSubNav() {
         })}
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2 border-t border-stone-100 pt-2.5 lg:border-t-0 lg:pt-0">
         <Link
           href="/dashboard/visa-immigration/countries/create"
           className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-200/80"
@@ -90,7 +90,7 @@ export function VisaSubNav() {
         </Link>
         <Link
           href="/dashboard/visa-immigration/services/create"
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#edf7f1] px-3 py-2 text-sm font-semibold text-[#0A3A23] hover:bg-[#dceee3]"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#EEF2FF] px-3 py-2 text-sm font-semibold text-[#1E1B4B] hover:bg-[#E0E7FF]"
         >
           <Plus className="h-3.5 w-3.5" />
           Visa Service

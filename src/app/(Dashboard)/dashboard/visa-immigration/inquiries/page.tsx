@@ -75,10 +75,79 @@ export default async function AdminVisaInquiriesPage({
         </div>
       </div>
 
-      {/* Table */}
-      <div className="overflow-x-auto rounded-2xl border border-stone-200/90 bg-white shadow-2xs">
+      {/* Mobile Cards + Desktop Table */}
+      <div className="divide-y divide-stone-100 overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-2xs md:hidden">
+        {inquiries.length === 0 ? (
+          <div className="px-4 py-8 text-center text-sm text-stone-500">
+            No visa inquiries found.
+          </div>
+        ) : (
+          inquiries.map((inq: VisaInquiry) => (
+            <div key={inq.id} className="space-y-2.5 p-4">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="font-semibold text-slate-900">
+                      {inq.fullName}
+                    </span>
+                    <InquiryUnreadBadge inquiryId={inq.id} leadId={inq.leadId} />
+                  </div>
+                  <p className="mt-0.5 truncate text-xs text-stone-500">
+                    {inq.phone} {inq.email ? `• ${inq.email}` : ''}
+                  </p>
+                </div>
+                <VisaCategoryBadge category={inq.category} />
+              </div>
+
+              <div className="text-xs text-slate-700">
+                <span className="font-semibold">{inq.country?.name}</span>
+                {inq.visaService?.title ? ` · ${inq.visaService.title}` : ''}
+              </div>
+
+              {inq.message && (
+                <p className="line-clamp-2 text-xs text-stone-600">
+                  “{inq.message}”
+                </p>
+              )}
+
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-2.5 text-xs">
+                <div className="flex flex-wrap items-center gap-2">
+                  {inq.lead ? (
+                    <>
+                      <span className="inline-flex items-center gap-1 rounded-full border border-stone-200 bg-white px-2 py-0.5 font-semibold text-slate-700">
+                        {inq.lead.stage}
+                      </span>
+                      {inq.lead.trackingCode && (
+                        <Link
+                          href={`/track-status?code=${inq.lead.trackingCode}`}
+                          target="_blank"
+                          className="font-mono font-semibold text-[#1E1B4B] hover:underline"
+                        >
+                          #{inq.lead.trackingCode}
+                        </Link>
+                      )}
+                    </>
+                  ) : (
+                    <span className="text-stone-400">Unlinked</span>
+                  )}
+                </div>
+                {inq.leadId && (
+                  <Link
+                    href={`/dashboard/leads/${inq.leadId}`}
+                    className="inline-flex items-center rounded-xl border border-stone-300 bg-white px-3 py-1.5 font-semibold text-slate-800 hover:border-[#1E1B4B]"
+                  >
+                    Open in CRM →
+                  </Link>
+                )}
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+
+      <div className="hidden overflow-x-auto rounded-2xl border border-stone-200/90 bg-white shadow-2xs md:block">
         <table className="min-w-full divide-y divide-stone-200 text-left text-sm">
-          <thead className="bg-[#FAF9F6] text-[11px] font-bold uppercase tracking-wider text-stone-500">
+          <thead className="bg-[#F7F8FC] text-[11px] font-bold uppercase tracking-wider text-stone-500">
             <tr>
               <th className="px-4 py-3">Applicant</th>
               <th className="px-4 py-3">Country & Service</th>
@@ -97,7 +166,7 @@ export default async function AdminVisaInquiriesPage({
               </tr>
             ) : (
               inquiries.map((inq: VisaInquiry) => (
-                <tr key={inq.id} className="hover:bg-[#FAF9F6]/70">
+                <tr key={inq.id} className="hover:bg-[#F7F8FC]/70">
                   <td className="px-4 py-3">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-semibold text-slate-900">

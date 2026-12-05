@@ -33,21 +33,21 @@ export const SECTOR_CATALOG: Record<ServiceCategory, SectorMetaConfig> = {
     key: 'TOUR',
     label: 'Holiday Tours & Air Tickets',
     shortLabel: 'Holiday Tour',
-    badgeColor: 'bg-[#edf7f1] text-[#0A3A23] border-[#0A3A23]/20',
+    badgeColor: 'bg-[#EEF2FF] text-[#1E1B4B] border-[#1E1B4B]/20',
     description: 'Domestic & international holiday packages, air tickets, hotels, and tourist visas.',
   },
   HAJJ_UMRAH: {
     key: 'HAJJ_UMRAH',
     label: 'Hajj & Umrah Packages',
     shortLabel: 'Hajj & Umrah',
-    badgeColor: 'bg-[#0A3A23] text-white border-[#0A3A23]',
+    badgeColor: 'bg-[#1E1B4B] text-white border-[#1E1B4B]',
     description: 'Nusuk-verified Hajj & Umrah packages with walking-distance Haram hotels.',
   },
   WORK_PERMIT: {
     key: 'WORK_PERMIT',
     label: 'Europe & Global Work Permits',
     shortLabel: 'Work Permit',
-    badgeColor: 'bg-[#FEF3E2] text-[#BF6F1E] border-[#F7D29E]',
+    badgeColor: 'bg-[#FFF7ED] text-[#B83B0A] border-[#FDBA74]',
     description: 'Verified overseas employment permits (Albania, Romania, Croatia & GCC) with BMET processing.',
   },
   STUDENT_VISA: {
@@ -137,8 +137,8 @@ export const brandConfig: BrandConfig = {
     locale: 'en-BD',
   },
   theme: {
-    primaryHex: '#0A3A23', // Brand Forest Green
-    accentHex: '#D9822B',  // Brand Warm Gold
+    primaryHex: '#1E1B4B', // Brand Midnight Indigo
+    accentHex: '#D9480F',  // Brand Sunset Coral
   },
   seo: {
     titleTemplate: '%s | Softilo Fly',

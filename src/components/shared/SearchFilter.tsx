@@ -52,7 +52,7 @@ export function SearchFilter({
   }, [value, currentSearch, debounceMs, paramName, pathname, router, searchParams]);
 
   return (
-    <div className={`relative min-w-[220px] flex-1 ${className}`}>
+    <div className={`relative w-full min-w-0 flex-1 sm:min-w-[220px] ${className}`}>
       <svg
         className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-gray-400"
         viewBox="0 0 24 24"
@@ -72,7 +72,7 @@ export function SearchFilter({
       />
       <div className="absolute top-1/2 right-2.5 flex -translate-y-1/2 items-center gap-1.5">
         {isPending && (
-          <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#0A3A23] border-t-transparent" />
+          <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#1E1B4B] border-t-transparent" />
         )}
         {value && (
           <button

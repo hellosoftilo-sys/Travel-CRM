@@ -39,7 +39,7 @@ export function PackageTableRowActions({
             href={`/packages/${id}`}
             target="_blank"
             title="Preview public package page"
-            className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-gray-700 transition hover:border-[#0A3A23]/40 hover:bg-[#F9FAFB] hover:text-[#0A3A23]"
+            className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-gray-700 transition hover:border-[#1E1B4B]/40 hover:bg-[#F8F9FC] hover:text-[#1E1B4B]"
           >
             <span>Preview</span>
             <ExternalLink className="h-3 w-3 text-gray-400" />
@@ -58,7 +58,7 @@ export function PackageTableRowActions({
             <Link
               href={`/dashboard/packages/${id}/edit`}
               title="Edit package details"
-              className="inline-flex items-center gap-1 rounded-lg border border-[#0A3A23]/25 bg-[#edf7f1] px-2.5 py-1.5 text-xs font-bold text-[#0A3A23] transition hover:bg-[#0A3A23] hover:text-white"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#1E1B4B]/25 bg-[#EEF2FF] px-2.5 py-1.5 text-xs font-bold text-[#1E1B4B] transition hover:bg-[#1E1B4B] hover:text-white"
             >
               <Pencil className="h-3 w-3" />
               <span>Edit</span>
@@ -75,8 +75,8 @@ export function PackageTableRowActions({
               }
               className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-bold transition disabled:opacity-50 ${
                 isArchived
-                  ? 'border-[#0A3A23] bg-[#0A3A23] text-white hover:bg-[#062416]'
-                  : 'border-[#F7D29E] bg-[#FEF3E2] text-[#BF6F1E] hover:bg-[#D9822B] hover:text-white'
+                  ? 'border-[#1E1B4B] bg-[#1E1B4B] text-white hover:bg-[#110E33]'
+                  : 'border-[#FDBA74] bg-[#FFF7ED] text-[#B83B0A] hover:bg-[#D9480F] hover:text-white'
               }`}
             >
               {isArchived ? (

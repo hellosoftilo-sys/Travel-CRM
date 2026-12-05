@@ -87,7 +87,7 @@ export default async function PublicPackageDetailsPage({
   );
 
   return (
-    <div className="min-h-screen bg-[#F9FAFB]">
+    <div className="min-h-screen bg-[#F8F9FC]">
       <JsonLd data={buildPackageJsonLd(pkg, brand)} />
       <JsonLd
         data={buildBreadcrumbJsonLd([
@@ -103,7 +103,7 @@ export default async function PublicPackageDetailsPage({
               ? `/packages?category=${category}`
               : `/visa-services?category=${category}`
           }
-          className="text-sm font-bold text-[#0A3A23] hover:text-[#D9822B] hover:underline"
+          className="text-sm font-bold text-[#1E1B4B] hover:text-[#D9480F] hover:underline"
         >
           ← Back to {sectorMeta.label}
         </Link>
@@ -122,13 +122,13 @@ export default async function PublicPackageDetailsPage({
                   {pkg.durationDays} Days
                 </span>
               </div>
-              <h1 className="text-3xl font-extrabold tracking-tight text-[#0A3A23]">
+              <h1 className="text-3xl font-extrabold tracking-tight text-[#1E1B4B]">
                 {pkg.title}
               </h1>
             </div>
 
             <Card className="p-6">
-              <h2 className="mb-3 text-lg font-bold text-[#0A3A23]">
+              <h2 className="mb-3 text-lg font-bold text-[#1E1B4B]">
                 Program &amp; Package Overview
               </h2>
               <p className="whitespace-pre-line text-sm leading-relaxed text-gray-700">
@@ -138,19 +138,19 @@ export default async function PublicPackageDetailsPage({
 
             {specEntries.length > 0 && (
               <Card className="p-6">
-                <h2 className="mb-4 text-lg font-bold text-[#0A3A23]">
+                <h2 className="mb-4 text-lg font-bold text-[#1E1B4B]">
                   Verified {sectorMeta.shortLabel} Specifications
                 </h2>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {specEntries.map(([key, val]) => (
                     <div
                       key={key}
-                      className="rounded-xl border border-gray-200 bg-[#F9FAFB] p-3"
+                      className="rounded-xl border border-gray-200 bg-[#F8F9FC] p-3"
                     >
                       <p className="text-xs font-semibold uppercase text-gray-400">
                         {key.replace(/([A-Z])/g, ' $1').trim()}
                       </p>
-                      <p className="mt-1 text-sm font-bold text-[#0A3A23]">
+                      <p className="mt-1 text-sm font-bold text-[#1E1B4B]">
                         {typeof val === 'boolean' ? (val ? 'Yes' : 'No') : String(val)}
                       </p>
                     </div>
@@ -160,9 +160,9 @@ export default async function PublicPackageDetailsPage({
             )}
 
             {pkg.requiredDocuments && pkg.requiredDocuments.length > 0 && (
-              <Card className="border-[#0A3A23]/20 bg-[#edf7f1] p-6">
-                <h2 className="mb-2 flex items-center gap-2 text-lg font-bold text-[#0A3A23]">
-                  <ClipboardList className="h-5 w-5 text-[#D9822B]" />
+              <Card className="border-[#1E1B4B]/20 bg-[#EEF2FF] p-6">
+                <h2 className="mb-2 flex items-center gap-2 text-lg font-bold text-[#1E1B4B]">
+                  <ClipboardList className="h-5 w-5 text-[#D9480F]" />
                   Required Documents Checklist
                 </h2>
                 <p className="mb-4 text-xs text-gray-600">
@@ -172,9 +172,9 @@ export default async function PublicPackageDetailsPage({
                   {pkg.requiredDocuments.map((doc, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-2 rounded-xl border border-[#0A3A23]/15 bg-white p-2.5"
+                      className="flex items-start gap-2 rounded-xl border border-[#1E1B4B]/15 bg-white p-2.5"
                     >
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0A3A23]" />
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#1E1B4B]" />
                       <span>{doc}</span>
                     </li>
                   ))}
@@ -184,8 +184,8 @@ export default async function PublicPackageDetailsPage({
 
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <Card className="p-5">
-                <h2 className="mb-3 flex items-center gap-1.5 text-sm font-bold uppercase text-[#0A3A23]">
-                  <Check className="h-4 w-4 text-[#0A3A23]" />
+                <h2 className="mb-3 flex items-center gap-1.5 text-sm font-bold uppercase text-[#1E1B4B]">
+                  <Check className="h-4 w-4 text-[#1E1B4B]" />
                   What Is Included
                 </h2>
                 <ul className="space-y-2 text-sm text-gray-700">
@@ -209,14 +209,14 @@ export default async function PublicPackageDetailsPage({
           </div>
 
           <div>
-            <Card className="sticky top-24 space-y-5 border-[#0A3A23]/20 p-6 shadow-md">
+            <Card className="sticky top-24 space-y-5 border-[#1E1B4B]/20 p-6 shadow-md">
               <div>
                 <p className="text-xs font-bold uppercase text-gray-400">
                   {category === 'STUDENT_VISA'
                     ? 'Processing & File Charge'
                     : 'Starting Package Price'}
                 </p>
-                <p className="mt-1 text-3xl font-extrabold text-[#0A3A23] tabular-nums">
+                <p className="mt-1 text-3xl font-extrabold text-[#1E1B4B] tabular-nums">
                   {formatCurrency(pkg.basePrice, pkg.currency)}
                 </p>
               </div>
@@ -232,7 +232,7 @@ export default async function PublicPackageDetailsPage({
                 </Link>
                 <a
                   href={`tel:${brand.phone.replace(/\s+/g, '')}`}
-                  className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#0A3A23]/25 bg-[#edf7f1] py-2.5 text-xs font-bold text-[#0A3A23] transition hover:bg-[#0A3A23] hover:text-white"
+                  className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#1E1B4B]/25 bg-[#EEF2FF] py-2.5 text-xs font-bold text-[#1E1B4B] transition hover:bg-[#1E1B4B] hover:text-white"
                 >
                   <Phone className="h-3.5 w-3.5" />
                   Call Desk: {brand.phone}
@@ -245,7 +245,7 @@ export default async function PublicPackageDetailsPage({
                   Email:{' '}
                   <a
                     href={`mailto:${brand.email}`}
-                    className="font-semibold text-[#0A3A23] hover:text-[#D9822B] hover:underline"
+                    className="font-semibold text-[#1E1B4B] hover:text-[#D9480F] hover:underline"
                   >
                     {brand.email}
                   </a>
