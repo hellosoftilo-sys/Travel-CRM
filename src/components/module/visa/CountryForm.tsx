@@ -283,7 +283,7 @@ export default function CountryForm({ initialData }: CountryFormProps) {
                   onChange={(e) =>
                     setFormData({ ...formData, shortIntro: e.target.value })
                   }
-                  placeholder="Concise summary of Daily Fly's visa assistance for this country..."
+                  placeholder="Concise summary of Softilo Fly's visa assistance for this country..."
                   className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-[#0A3A23] focus:ring-2 focus:ring-[#0A3A23]/15 focus:outline-none"
                 />
               </div>

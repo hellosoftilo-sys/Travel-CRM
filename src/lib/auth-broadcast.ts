@@ -1,7 +1,7 @@
 'use client';
 
-export const AUTH_SYNC_CHANNEL = 'dailyfly-auth-sync';
-export const AUTH_SYNC_STORAGE_KEY = 'dailyfly_auth_sync_event';
+export const AUTH_SYNC_CHANNEL = 'softilofly-auth-sync';
+export const AUTH_SYNC_STORAGE_KEY = 'softilofly_auth_sync_event';
 
 export type AuthSyncEvent =
   | {

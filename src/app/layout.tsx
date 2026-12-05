@@ -59,7 +59,6 @@ export const metadata: Metadata = {
     : {}),
   icons: {
     icon: '/favicon.ico',
-    apple: '/logo.png',
   },
   openGraph: {
     title: brandConfig.seo.defaultTitle,

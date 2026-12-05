@@ -200,7 +200,7 @@ export async function proxy(request: NextRequest) {
     );
   }
 
-  // 2a. Canonicalize bare apex daily-fly.com GET/HEAD traffic to https://www.daily-fly.com
+  // 2a. Canonicalize bare apex softilofly.com GET/HEAD traffic to https://www.softilofly.com
   const hostHeader = (
     request.headers.get('x-forwarded-host') ||
     request.headers.get('host') ||
@@ -209,11 +209,11 @@ export async function proxy(request: NextRequest) {
     .split(':')[0]
     .toLowerCase();
   if (
-    hostHeader === 'daily-fly.com' &&
+    hostHeader === 'softilofly.com' &&
     (request.method === 'GET' || request.method === 'HEAD')
   ) {
     return NextResponse.redirect(
-      new URL(`${pathname}${search}`, 'https://www.daily-fly.com'),
+      new URL(`${pathname}${search}`, 'https://www.softilofly.com'),
       308,
     );
   }

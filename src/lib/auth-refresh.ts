@@ -49,17 +49,17 @@ const RECENT_REFRESH_DEDUP_MS = 3000;
 const MAX_CACHE_SIZE = 50;
 
 const globalRefreshState = globalThis as unknown as {
-  __dailyFlyInFlightRefresh?: Map<string, Promise<RefreshTokenOutcome>>;
-  __dailyFlyRecentRefresh?: Map<string, RecentRefreshCacheEntry>;
+  __softiloFlyInFlightRefresh?: Map<string, Promise<RefreshTokenOutcome>>;
+  __softiloFlyRecentRefresh?: Map<string, RecentRefreshCacheEntry>;
 };
 
 const inFlightMap =
-  globalRefreshState.__dailyFlyInFlightRefresh ??
-  (globalRefreshState.__dailyFlyInFlightRefresh = new Map());
+  globalRefreshState.__softiloFlyInFlightRefresh ??
+  (globalRefreshState.__softiloFlyInFlightRefresh = new Map());
 
 const recentMap =
-  globalRefreshState.__dailyFlyRecentRefresh ??
-  (globalRefreshState.__dailyFlyRecentRefresh = new Map());
+  globalRefreshState.__softiloFlyRecentRefresh ??
+  (globalRefreshState.__softiloFlyRecentRefresh = new Map());
 
 function hashRefreshToken(token: string): string {
   return crypto.createHash('sha256').update(token).digest('hex');

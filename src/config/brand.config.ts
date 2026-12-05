@@ -108,22 +108,21 @@ export interface BrandConfig {
 }
 
 export const brandConfig: BrandConfig = {
-  agencyName: 'Daily Fly Travel & Tours',
-  shortName: 'Daily Fly',
+  agencyName: 'Softilo Fly',
+  shortName: 'Softilo Fly',
   tagline: 'Explore the world with us',
-  legalName: 'Daily Fly Travel & Tours',
+  legalName: 'Softilo Fly',
   establishedYear: 2026,
   enabledCategories: ['TOUR', 'HAJJ_UMRAH', 'WORK_PERMIT', 'STUDENT_VISA'],
   logo: {
-    primaryText: 'Daily ',
+    primaryText: 'Softilo ',
     accentText: 'Fly',
-    imageUrl: '/logo.png',
     faviconUrl: '/favicon.ico',
   },
   contact: {
     phone: '01355-289399',
     whatsapp: '+8801355289399',
-    email: 'dailyflytraveltours@gmail.com',
+    email: 'info@softilofly.com',
     address: 'Feni Center, 5th floor, Lift (4), Post Office Road, Feni, Bangladesh, 3900',
     officeHours: 'Saturday – Thursday: 9:30 AM – 8:00 PM',
   },
@@ -142,19 +141,20 @@ export const brandConfig: BrandConfig = {
     accentHex: '#D9822B',  // Brand Warm Gold
   },
   seo: {
-    titleTemplate: '%s | Daily Fly Travel & Tours',
+    titleTemplate: '%s | Softilo Fly',
     defaultTitle:
-      'Daily Fly Travel & Tours — Best Travel Agency in Bangladesh | Air Tickets, Tours & Visas',
+      'Softilo Fly — Best Travel Agency in Bangladesh | Air Tickets, Tours & Visas',
     description:
-      'Daily Fly Travel & Tours (daily-fly.com) — Leading & trusted travel agency in Bangladesh for International Air Ticket Booking, Holiday & Group Tour Packages, VIP & Economy Hajj & Umrah, Student Visas, and Europe Work Permits.',
+      'Softilo Fly (softilofly.com) — Leading & trusted travel agency in Bangladesh for International Air Ticket Booking, Holiday & Group Tour Packages, VIP & Economy Hajj & Umrah, Student Visas, and Europe Work Permits.',
     keywords: [
       'Best Travel Agency in Bangladesh',
       'Top Travel Agency in Bangladesh',
       'Trusted Travel Agency Bangladesh',
       'Travel Agency in Dhaka Bangladesh',
       'Best Travel Agency in Feni',
-      'Daily Fly Travel & Tours',
-      'daily-fly.com',
+      'Softilo Fly',
+      'Softilo Fly Travel & Tours',
+      'softilofly.com',
       'Air Ticket Booking Bangladesh',
       'Holiday Tour Packages Bangladesh',
       'Hajj and Umrah Agency Bangladesh',

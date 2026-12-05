@@ -183,7 +183,7 @@ const serverFetchHelper = async (
     return new Response(
       JSON.stringify({
         code: 'SERVICE_UNAVAILABLE',
-        message: 'Unable to reach TravelPilot backend server',
+        message: 'Unable to reach Softilo Fly backend server',
       }),
       {
         status: 503,

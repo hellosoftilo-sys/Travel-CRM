@@ -91,29 +91,18 @@ function deriveLogoParts(agencyName: string): {
       logoPrimary: brandConfig.logo.primaryText,
       logoAccent: brandConfig.logo.accentText,
       logoSubtitle: 'Travel & Tours',
-      initials: 'DF',
+      initials: 'SF',
     };
   }
 
-  // Exact two-tone split for Daily Fly brand identity
-  if (clean.toLowerCase().startsWith('daily fly')) {
-    const rest = clean.slice('daily fly'.length).trim();
+  // Exact two-tone split for Softilo Fly brand identity
+  if (clean.toLowerCase().startsWith('softilo fly')) {
+    const rest = clean.slice('softilo fly'.length).trim();
     return {
-      logoPrimary: 'Daily ',
+      logoPrimary: 'Softilo ',
       logoAccent: 'Fly',
       logoSubtitle: rest || 'Travel & Tours',
-      initials: 'DF',
-    };
-  }
-
-  // Keep exact brand split if using TravelPilot fallback
-  if (clean.toLowerCase().startsWith('travelpilot')) {
-    const rest = clean.slice('travelpilot'.length).trim();
-    return {
-      logoPrimary: 'Travel',
-      logoAccent: rest ? `Pilot ${rest}` : 'Pilot',
-      logoSubtitle: '',
-      initials: 'TP',
+      initials: 'SF',
     };
   }
 
@@ -176,7 +165,7 @@ export function buildLiveBrandInfo(
     cityLabel,
     officeHours: brandConfig.contact.officeHours,
     website: settings?.website || undefined,
-    logoUrl: settings?.logoUrl || brandConfig.logo.imageUrl,
+    logoUrl: undefined,
     defaultCurrency,
     taxRate: Number(settings?.taxRate ?? 0),
     quotationValidityDays: Number(settings?.quotationValidityDays ?? 7),

@@ -11,7 +11,7 @@ export interface StaffNotificationReadState {
 type NotificationsStoreDocument = Record<string, StaffNotificationReadState>;
 
 const STORE_PATH = process.env.VERCEL
-  ? path.join('/tmp', 'dailyfly-notification-reads.json')
+  ? path.join('/tmp', 'softilofly-notification-reads.json')
   : path.join(process.cwd(), '.next', 'notification-reads.json');
 
 const MAX_READ_IDS_PER_USER = 500;

@@ -13,7 +13,7 @@ import {
 import { AgencySettings } from '@/types/api';
 
 const SETTINGS_CACHE_PATH = process.env.VERCEL
-  ? path.join('/tmp', 'dailyfly-agency-settings-cache.json')
+  ? path.join('/tmp', 'softilofly-agency-settings-cache.json')
   : path.join(process.cwd(), '.next', 'agency-settings-cache.json');
 
 async function writeSettingsCache(settings: AgencySettings): Promise<void> {

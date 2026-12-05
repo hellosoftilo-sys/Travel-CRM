@@ -55,7 +55,7 @@ export default function OpenGraphImage() {
               color: '#F7D29E',
             }}
           >
-            www.daily-fly.com
+            www.softilofly.com
           </div>
         </div>
 
@@ -71,7 +71,7 @@ export default function OpenGraphImage() {
               lineHeight: 1.08,
             }}
           >
-            <span style={{ color: '#FFFFFF' }}>Daily</span>
+            <span style={{ color: '#FFFFFF' }}>Softilo</span>
             <span style={{ color: '#D9822B' }}>Fly</span>
             <span style={{ color: '#FFFFFF', fontSize: 44, fontWeight: 700 }}>
               Travel &amp; Tours

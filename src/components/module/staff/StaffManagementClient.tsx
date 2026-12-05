@@ -57,7 +57,7 @@ export function StaffManagementClient({ staff }: { staff: StaffUser[] }) {
               <Input
                 name="email"
                 type="email"
-                placeholder="agent@travelpilot.internal"
+                placeholder="agent@softilofly.com"
                 required
               />
             </div>

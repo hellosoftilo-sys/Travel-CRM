@@ -3,15 +3,15 @@ import { brandConfig, SECTOR_CATALOG } from '@/config/brand.config';
 import type { LiveBrandInfo } from '@/lib/brand';
 import type { TourPackage, VisaService } from '@/types/api';
 
-export const PRODUCTION_SITE_URL = 'https://www.daily-fly.com';
+export const PRODUCTION_SITE_URL = 'https://www.softilofly.com';
 
 function normalizeSiteUrl(raw: string): string {
   const withProto = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
   const cleaned = withProto.replace(/\/+$/, '');
   try {
     const parsed = new URL(cleaned);
-    if (parsed.hostname.toLowerCase() === 'daily-fly.com') {
-      parsed.hostname = 'www.daily-fly.com';
+    if (parsed.hostname.toLowerCase() === 'softilofly.com') {
+      parsed.hostname = 'www.softilofly.com';
     }
     return parsed.origin;
   } catch {
@@ -158,17 +158,14 @@ export function buildTravelAgencyJsonLd(brand: LiveBrandInfo) {
     name: brand.agencyName,
     legalName: brand.legalName,
     alternateName: [
-      'Daily Fly',
-      'Daily Fly Tours',
-      'Daily Fly Travel Agency',
+      'Softilo Fly',
+      'Softilo Fly Tours',
+      'Softilo Fly Travel & Tours',
+      'Softilo Fly Travel Agency',
     ],
     slogan: brand.tagline,
     description: `${brand.agencyName} is a trusted travel agency in Bangladesh providing International & Domestic Air Ticket Booking, Holiday Tour Packages, VIP & Economy Hajj & Umrah Packages, Student Visa Consultancy, and Europe Work Permits.`,
     url: siteUrl,
-    logo: {
-      '@type': 'ImageObject',
-      url: toAbsoluteUrl(brand.logoUrl || '/logo.png'),
-    },
     image: [
       toAbsoluteUrl('/opengraph-image'),
       toAbsoluteUrl('/images/packages-hero-bg.jpg'),
@@ -191,8 +188,8 @@ export function buildTravelAgencyJsonLd(brand: LiveBrandInfo) {
     ],
     knowsAbout: [
       'Travel Agency',
-      'Daily Fly',
-      'Daily Fly Travel and Tours',
+      'Softilo Fly',
+      'Softilo Fly Travel and Tours',
       'Travel Agency Services',
       'International Air Ticket Booking',
       'Holiday & Group Tour Packages',

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { publicContentConfig } from '@/config/public-content.config';
+import { getLiveBrandInfo } from '@/services/settings/settings.service';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 
@@ -21,7 +22,8 @@ const HOW_IT_WORKS = [
   },
 ];
 
-export function FeaturesSection() {
+export async function FeaturesSection() {
+  const brand = await getLiveBrandInfo();
   return (
     <>
       {/* How It Works */}
@@ -69,7 +71,7 @@ export function FeaturesSection() {
                 Trusted Travel Agency in Bangladesh
               </span>
               <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#0A3A23]">
-                Why Travelers Choose Daily Fly Travel &amp; Tours
+                Why Travelers Choose {brand.agencyName}
               </h2>
             </div>
             <Link

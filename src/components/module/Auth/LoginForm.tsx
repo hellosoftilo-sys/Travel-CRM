@@ -61,7 +61,7 @@ export function LoginForm() {
               id="email"
               name="email"
               type="email"
-              placeholder="counselor@dailyflytravel.com"
+              placeholder="counselor@softilofly.com"
               autoComplete="email"
               required
             />

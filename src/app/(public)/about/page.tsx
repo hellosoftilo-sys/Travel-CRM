@@ -96,7 +96,7 @@ export default async function AboutUsPage() {
       <section className="relative overflow-hidden border-b border-[#062416] bg-[#062416] pt-7 pb-12 text-white sm:pt-9 sm:pb-14">
         <Image
           src="/images/pillar-air-ticket.jpg"
-          alt="Aircraft wing flying above golden clouds representing Daily Fly Travel & Tours"
+          alt={`Aircraft wing flying above golden clouds representing ${brand.agencyName}`}
           fill
           priority
           sizes="100vw"
